@@ -1,0 +1,73 @@
+/* ============================================================
+   Intro Video Overlay
+   Plays fullscreen on first load, then fades out.
+   ============================================================ */
+
+/* Desactivado temporalmente — quitar esta regla al reactivar */
+#intro-video-overlay { display: none !important; }
+
+#intro-video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /* Initial state: visible */
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#intro-video-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#intro-video-overlay video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Skip button – subtle, bottom-right corner */
+#intro-skip-btn {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  padding: 0.7rem 1.6rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+  z-index: 100000;
+  font-family: inherit;
+}
+
+#intro-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.04);
+}
+
+/* Progress bar at the bottom */
+#intro-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #e63946, #f4a261);
+  transition: width 0.1s linear;
+  z-index: 100000;
+}

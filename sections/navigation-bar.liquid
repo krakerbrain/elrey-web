@@ -1,0 +1,106 @@
+{{ 'navigation-bar.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign current_path = request.path | default: '/'
+  assign is_index_page = false
+  if request.page_type == 'index' or current_path == '/' or current_path == routes.root_url
+    assign is_index_page = true
+  endif
+
+  assign nav_menu = section.settings.menu | default: linklists['main-menu']
+-%}
+
+<div class="custom-navbar-wrapper">
+  <div class="custom-navbar-container page-width">
+    <nav class="custom-navbar" aria-label="Navegación Principal">
+      <ul class="custom-navbar__list" role="list">
+        {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+          {%- for link in nav_menu.links -%}
+            {%- liquid
+              assign target_url = link.url | strip
+              assign link_title_lower = link.title | downcase | strip
+
+              # Mapeo explícito de rutas de navegación
+              if link_title_lower contains 'neumatic' or link_title_lower contains 'catálogo' or link_title_lower contains 'catalogo'
+                assign target_url = routes.collections_url
+              elsif target_url == '#' or target_url == ''
+                if link_title_lower contains 'servicio'
+                  assign target_url = '/pages/servicios'
+                elsif link_title_lower contains 'nosotros' or link_title_lower contains 'empresa'
+                  assign target_url = '/pages/nosotros'
+                elsif link_title_lower contains 'contacto'
+                  assign target_url = '/pages/contacto'
+                elsif link_title_lower contains 'inicio' or link_title_lower contains 'home'
+                  assign target_url = routes.root_url
+                endif
+              endif
+
+              # Estado activo estricto sin falsos positivos
+              assign is_active = false
+              if is_index_page
+                if target_url == '/' or target_url == routes.root_url
+                  if forloop.first
+                    assign is_active = true
+                  endif
+                endif
+              else
+                if target_url != '/' and target_url != routes.root_url and target_url != '#' and target_url != ''
+                  if current_path == target_url
+                    assign is_active = true
+                  endif
+                endif
+              endif
+            -%}
+            <li class="custom-navbar__item">
+              <a
+                href="{{ target_url }}"
+                class="custom-navbar__link{% if is_active %} custom-navbar__link--active{% endif %}"
+                {% if is_active %}aria-current="page"{% endif %}
+              >
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- comment -%} Lista por defecto si el menú está vacío {%- endcomment -%}
+          <li class="custom-navbar__item">
+            <a href="{{ routes.root_url }}" class="custom-navbar__link{% if is_index_page %} custom-navbar__link--active{% endif %}"{% if is_index_page %} aria-current="page"{% endif %}>Inicio</a>
+          </li>
+          <li class="custom-navbar__item">
+            <a href="{{ routes.collections_url }}" class="custom-navbar__link{% if current_path == routes.collections_url or current_path == '/collections' %} custom-navbar__link--active{% endif %}"{% if current_path == routes.collections_url or current_path == '/collections' %} aria-current="page"{% endif %}>Neumáticos</a>
+          </li>
+          <li class="custom-navbar__item">
+            <a href="/pages/servicios" class="custom-navbar__link{% if current_path == '/pages/servicios' %} custom-navbar__link--active{% endif %}"{% if current_path == '/pages/servicios' %} aria-current="page"{% endif %}>Servicios</a>
+          </li>
+          <li class="custom-navbar__item">
+            <a href="/pages/nosotros" class="custom-navbar__link{% if current_path == '/pages/nosotros' %} custom-navbar__link--active{% endif %}"{% if current_path == '/pages/nosotros' %} aria-current="page"{% endif %}>Nosotros</a>
+          </li>
+          <li class="custom-navbar__item">
+            <a href="/pages/contacto" class="custom-navbar__link{% if current_path == '/pages/contacto' %} custom-navbar__link--active{% endif %}"{% if current_path == '/pages/contacto' %} aria-current="page"{% endif %}>Contacto</a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Barra de Navegación",
+  "tag": "section",
+  "class": "section-navigation-bar",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú de Navegación",
+      "default": "main-menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Barra de Navegación"
+    }
+  ]
+}
+{% endschema %}

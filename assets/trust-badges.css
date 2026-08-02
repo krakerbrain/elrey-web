@@ -1,0 +1,91 @@
+/* =============================================
+   Trust Badges Section
+   ============================================= */
+
+.trust-badges {
+  background-color: #f3f4f6;
+  padding: 48px 24px;
+}
+
+.trust-badges__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
+}
+
+/* ---- Single card ---- */
+.trust-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 0; /* no background, no border */
+}
+
+/* ---- Icon column ---- */
+.trust-badge__icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e7eb;
+  border-radius: 12px;
+  color: #dc2626;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.trust-badge:hover .trust-badge__icon {
+  background: #fecaca;
+  transform: scale(1.08);
+}
+
+.trust-badge__icon svg {
+  width: 26px;
+  height: 26px;
+  fill: #dc2626;
+  transition: fill 0.25s ease;
+}
+
+/* ---- Text column ---- */
+.trust-badge__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trust-badge__title {
+  margin: 0;
+  font-size: 1.6rem; /* 16px */
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.trust-badge__desc {
+  margin: 0;
+  font-size: 1.4rem; /* 14px */
+  color: #6b7280;
+  line-height: 1.55;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .trust-badges__container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .trust-badges {
+    padding: 36px 16px;
+  }
+
+  .trust-badges__container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

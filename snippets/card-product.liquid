@@ -1,0 +1,137 @@
+{% comment %}
+  Renders a product card using the Neumáticos El Rey tire-card style
+{% endcomment %}
+{%- if card_product and card_product != empty -%}
+  {%- assign medida = card_product.variants.first.title -%}
+  {%- if medida == 'Default Title' -%}
+    {%- assign medida = '' -%}
+  {%- endif -%}
+
+  <div class="card-wrapper product-card-wrapper underline-links-hover">
+    <div class="tire-card">
+      <!-- Badge descuento -->
+      {%- if card_product.compare_at_price > card_product.price -%}
+        {%- assign savings = card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price -%}
+        <span class="tire-card__badge">-{{ savings }}%</span>
+      {%- endif -%}
+
+      <!-- Imagen -->
+      <a href="{{ card_product.url }}" class="tire-card__media">
+        {%- if card_product.featured_media != blank -%}
+          <img
+            src="{{ card_product.featured_media | image_url: width: 480 }}"
+            alt="{{ card_product.featured_media.alt | escape | default: card_product.title }}"
+            class="tire-card__img"
+            loading="lazy"
+            width="480"
+            height="480"
+          >
+        {%- else -%}
+          <div class="tire-card__img-placeholder">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="3"/>
+              <circle cx="50" cy="50" r="32" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+              <circle cx="50" cy="50" r="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="50" cy="50" r="9" fill="#cbd5e1" stroke="#dc2626" stroke-width="2"/>
+            </svg>
+          </div>
+        {%- endif -%}
+      </a>
+
+      <!-- Info -->
+      <div class="tire-card__info">
+        <!-- Modelo -->
+        <h3 class="tire-card__model">
+          <a href="{{ card_product.url }}" style="color: inherit; text-decoration: none;">
+            {{ card_product.title }}
+          </a>
+        </h3>
+
+        <!-- Medida (primer variant title) -->
+        {%- if medida != blank -%}
+          <p class="tire-card__medida">{{ medida }}</p>
+        {%- endif -%}
+
+        <!-- Precio -->
+        <div class="tire-card__price-row">
+          {%- if card_product.compare_at_price > card_product.price -%}
+            <span class="tire-card__price tire-card__price--sale">{{ card_product.price | money }}</span>
+            <span class="tire-card__compare-price">{{ card_product.compare_at_price | money }}</span>
+          {%- else -%}
+            <span class="tire-card__price">{{ card_product.price | money }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="tire-card__actions">
+        {%- assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id -%}
+        <product-form data-section-id="{{ section_id | default: section.id }}">
+          {%- form 'product',
+            card_product,
+            id: product_form_id,
+            class: 'form',
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form'
+          -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ card_product.selected_or_first_available_variant.id }}"
+              {% if card_product.selected_or_first_available_variant.available == false %}
+                disabled
+              {% endif %}
+            >
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              class="tire-card__btn tire-card__btn--cart"
+              aria-label="Agregar {{ card_product.title }} al carrito"
+              {% if card_product.selected_or_first_available_variant.available == false %}
+                disabled
+              {% endif %}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2zm-8.9-5h7.45c.75 0 1.41-.41 1.75-1.03l3.24-5.88A1 1 0 0 0 19.66 4H5.21L4.27 2H1v2h2l3.6 7.59L5.25 14c-.16.28-.25.61-.25.96C5 16.1 5.9 17 7 17h12v-2H7.42c-.13 0-.25-.11-.25-.25l.03-.12.9-1.63z"/>
+              </svg>
+              {%- if card_product.selected_or_first_available_variant.available -%}
+                Agregar al carro
+              {%- else -%}
+                Agotado
+              {%- endif -%}
+            </button>
+          {%- endform -%}
+        </product-form>
+        <a
+          href="{{ card_product.url }}"
+          class="tire-card__btn tire-card__btn--view"
+          aria-label="Ver {{ card_product.title }}"
+        >
+          Ver producto
+        </a>
+      </div>
+    </div>
+  </div>
+{%- else -%}
+  <div class="card-wrapper product-card-wrapper">
+    <div class="tire-card">
+      <div class="tire-card__media">
+        <div class="tire-card__img-placeholder">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="3"/>
+            <circle cx="50" cy="50" r="32" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+            <circle cx="50" cy="50" r="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="50" cy="50" r="9" fill="#cbd5e1" stroke="#dc2626" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="tire-card__info">
+        <h3 class="tire-card__model">{{ 'onboarding.product_title' | t }}</h3>
+        <div class="tire-card__price-row">
+          <span class="tire-card__price">{{ 19990 | money }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

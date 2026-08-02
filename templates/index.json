@@ -1,0 +1,93 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "navigation_bar": {
+      "type": "navigation-bar",
+      "settings": {
+        "menu": "main-menu"
+      }
+    },
+    "tire_finder_hero": {
+      "type": "tire-finder-hero",
+      "settings": {
+        "menu": "main-menu",
+        "bg_image": "shopify://shop_images/ChatGPT_Image_30_jul_2026_12_29_24_p.m..png",
+        "heading_part_1": "COMPRA ONLINE",
+        "heading_red": "E INSTALA",
+        "heading_part_2": "TUS NEUMÁTICOS",
+        "subtitle": "En Quilpué, con la mejor atención y servicios incluidos.",
+        "whatsapp_phone": "56927078803",
+        "padding_top": 72,
+        "padding_bottom": 52
+      }
+    },
+    "trust_badges": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge_shipping": {
+          "type": "badge",
+          "settings": {
+            "icon": "shipping",
+            "title": "Envío Gratis",
+            "description": "Despacho sin costo a todo Chile en pedidos seleccionados."
+          }
+        },
+        "badge_wrench": {
+          "type": "badge",
+          "settings": {
+            "icon": "wrench",
+            "title": "Instalación en Taller",
+            "description": "Montaje e instalación profesional incluida en nuestro taller en Quilpué."
+          }
+        },
+        "badge_shield": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Garantía",
+            "description": "Todos nuestros neumáticos cuentan con garantía de fábrica respaldada."
+          }
+        },
+        "badge_lock": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "title": "Compra Segura",
+            "description": "Pago 100% protegido con cifrado SSL. Tu información siempre segura."
+          }
+        }
+      },
+      "block_order": [
+        "badge_shipping",
+        "badge_wrench",
+        "badge_shield",
+        "badge_lock"
+      ],
+      "settings": {}
+    },
+    "featured_tires": {
+      "type": "featured-tires",
+      "settings": {
+        "title": "Neumáticos Destacados",
+        "subtitle": "Los mejores precios con instalación incluida",
+        "collection": "ofertas-del-mes",
+        "products_limit": 4,
+        "show_view_all": true
+      }
+    }
+  },
+  "order": [
+    "navigation_bar",
+    "tire_finder_hero",
+    "trust_badges",
+    "featured_tires"
+  ]
+}

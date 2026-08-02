@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Sección Independiente de Navegación (Neumáticos El Rey)
+   ========================================================================== */
+
+.custom-navbar-wrapper {
+  width: 100%;
+  background-color: var(--elrey-dark-bg, #0f172a);
+  border-bottom: none;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+/* Integración transparente sobre la portada */
+body.template-index .custom-navbar-wrapper {
+  background: transparent;
+  margin-bottom: -6.5rem;
+  border-bottom: none;
+}
+
+.custom-navbar-container {
+  padding-top: 1.2rem;
+  padding-bottom: 1.2rem;
+}
+
+.custom-navbar {
+  width: 100%;
+}
+
+.custom-navbar__list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .custom-navbar__list {
+    justify-content: center;
+    gap: 0.8rem;
+  }
+}
+
+.custom-navbar__item {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+}
+
+.custom-navbar__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.4rem; /* 14px en escala 1rem = 10px */
+  font-weight: 600;
+  color: #f8fafc;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: transparent;
+  border-radius: 6px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+/* Estado Hover: Fondo rojo brillante + animación de elevación visible */
+.custom-navbar__link:hover {
+  color: #ffffff;
+  background-color: var(--elrey-red, #dc2626);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+}
+
+/* Estado Activo: Subrayado/borde inferior rojo distintivo */
+.custom-navbar__link--active {
+  color: #ffffff;
+  border-bottom-color: var(--elrey-red, #dc2626);
+  background-color: rgba(220, 38, 38, 0.15);
+}
+
+/* Cuando se hace hover sobre un item activo, también resalta al rojo completo */
+.custom-navbar__link--active:hover {
+  background-color: var(--elrey-red, #dc2626);
+  border-bottom-color: transparent;
+}

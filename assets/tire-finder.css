@@ -1,0 +1,651 @@
+/* Tire Finder Hero Section CSS - Neumáticos El Rey Mockup Exact Style */
+
+:root {
+  --elrey-red: #dc2626;
+  --elrey-red-hover: #b91c1c;
+  --elrey-dark-bg: #0f172a;
+  --elrey-card-bg: #1e293b;
+}
+
+.tire-finder-hero {
+  position: relative;
+  width: 100%;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--elrey-dark-bg);
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  padding: 12.5rem 2.4rem 4rem 2.4rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .tire-finder-hero {
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+@media (max-width: 750px) {
+  .tire-finder-hero {
+    padding: 9.5rem 1.6rem 3.2rem 1.6rem;
+  }
+}
+
+.tire-finder-hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.72) 48%, rgba(15, 23, 42, 0.15) 85%, rgba(15, 23, 42, 0.05) 100%);
+  z-index: 1;
+}
+
+.tire-finder-hero__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* ==========================================================================
+   Hero Section Navigation Bar Links (Opción 1: Menú integrado en Hero)
+   ========================================================================== */
+.tire-finder-hero__nav {
+  width: 100%;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
+}
+
+.tire-finder-hero__nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .tire-finder-hero__nav {
+    margin: 0 0 1.5rem 0;
+  }
+
+  .tire-finder-hero__nav-list {
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+.tire-finder-hero__nav-item {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+}
+
+.tire-finder-hero__nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.4rem;
+  font-size: 1.4rem; /* 14px en escala 1rem = 10px */
+  font-weight: 600;
+  color: #f8fafc;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: transparent;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.tire-finder-hero__nav-link:hover {
+  color: #ffffff;
+  background-color: var(--elrey-red);
+}
+
+.tire-finder-hero__nav-link--active {
+  color: #ffffff;
+  background-color: var(--elrey-red);
+}
+
+/* Two-column layout */
+.tire-finder-hero__main {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+  margin: 2rem 0 0 0;
+}
+
+@media (max-width: 900px) {
+  .tire-finder-hero__main {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+/* Content Left */
+.tire-finder-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .tire-finder-hero__content {
+    align-items: center;
+  }
+}
+
+.tire-finder-hero__title {
+  font-size: 6rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px 0;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.tire-finder-hero__title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.tire-finder-hero__line-1 {
+  letter-spacing: 0.085em;
+}
+
+.tire-finder-hero__title-red.tire-finder-hero__line-2 {
+  color: var(--elrey-red);
+  font-size: 1.7em;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 0.05em;
+  margin: 2px 0;
+  text-shadow: 0 0 1.5px var(--elrey-red);
+}
+
+.tire-finder-hero__line-3 {
+  letter-spacing: 0.04em;
+}
+
+.tire-finder-hero__subtitle {
+  font-size: 2rem;
+  color: #cbd5e1;
+  margin: 0 0 28px 0;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* 3 Free Service Badges */
+.tire-finder-hero__features {
+  display: flex;
+  gap: 7.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .tire-finder-hero__features {
+    justify-content: center;
+    gap: 2rem;
+  }
+}
+
+.tire-finder-feature-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 0;
+}
+
+.tire-finder-feature-badge__icon {
+  width: 36px;
+  height: 36px;
+  background: var(--elrey-red);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.tire-finder-feature-badge__icon svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.tire-finder-feature-badge__text {
+  font-size: 1.4rem; /* 14px */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+/* Hero Media (Right Column) */
+.tire-finder-hero__media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tire-finder-hero__image {
+  max-width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
+}
+
+/* Search Container Bar (Bottom of Hero) */
+.tire-finder-card {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 16px 0 0 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.tire-finder-card__bottom-bar {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 1000px) {
+  .tire-finder-card__bottom-bar {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.tire-finder-card__heading-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+@media (max-width: 1000px) {
+  .tire-finder-card__heading-group {
+    text-align: center;
+  }
+}
+
+.tire-finder-card__headline {
+  font-size: 1.8rem; /* 18px */
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.tire-finder-card__subline {
+  font-size: 1.4rem; /* 14px */
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* Dropdowns & Search Form Row */
+.tire-finder-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  .tire-finder-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tire-finder-field {
+  position: relative;
+  width: 100%;
+}
+
+.tire-finder-field__select {
+  width: 100%;
+  height: 48px;
+  padding: 0 36px 0 14px;
+  font-size: 1.5rem; /* 15px */
+  font-weight: 700;
+  color: #1f2937;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.tire-finder-field__select:hover:not(:disabled) {
+  border-color: var(--elrey-red);
+}
+
+.tire-finder-field__select:focus {
+  outline: none;
+  border-color: var(--elrey-red);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+.tire-finder-field__select:disabled {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.tire-finder-field__chevron {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  fill: #6b7280;
+}
+
+/* Solid Red Submit Button */
+.tire-finder-btn {
+  height: 48px;
+  padding: 0 32px;
+  background: var(--elrey-red);
+  color: #ffffff;
+  font-size: 1.6rem; /* 16px */
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, transform 0.15s;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.tire-finder-btn:hover:not(:disabled) {
+  background: var(--elrey-red-hover);
+  transform: translateY(-1px);
+}
+
+.tire-finder-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Sub-links (Helper + WhatsApp) below search bar */
+.tire-finder-card__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: none;
+  font-size: 1.4rem; /* 14px */
+}
+
+@media (max-width: 700px) {
+  .tire-finder-card__actions {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+}
+
+.tire-finder-card__help-btn {
+  background: transparent;
+  border: none;
+  color: #38bdf8;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* =============================================
+   Floating WhatsApp Action Button (FAB)
+   ============================================= */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  overflow: hidden;
+
+  /* Pill shape */
+  border-radius: 50px;
+  padding: 0;
+  text-decoration: none;
+
+  /* Green gradient */
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.5rem; /* 15px */
+  white-space: nowrap;
+
+  /* Shadow + glow */
+  box-shadow:
+    0 4px 20px rgba(34, 197, 94, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+
+  /* Smooth expand on hover */
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    background 0.3s ease;
+
+  /* Pulse animation */
+  animation: whatsapp-fab-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes whatsapp-fab-pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(34, 197, 94, 0.45), 0 2px 8px rgba(0,0,0,0.25); }
+  50%       { box-shadow: 0 4px 28px rgba(34, 197, 94, 0.75), 0 2px 8px rgba(0,0,0,0.25); }
+}
+
+.whatsapp-fab:hover {
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  box-shadow:
+    0 6px 30px rgba(34, 197, 94, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px) scale(1.03);
+  animation: none; /* stop pulse while hovering */
+}
+
+/* Icon circle */
+.whatsapp-fab__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.whatsapp-fab__icon svg {
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+}
+
+/* Label — hidden by default, slides in on hover */
+.whatsapp-fab__label {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-right: 0;
+  transition:
+    max-width 0.35s ease,
+    opacity 0.25s ease,
+    padding-right 0.35s ease;
+}
+
+.whatsapp-fab:hover .whatsapp-fab__label {
+  max-width: 220px;
+  opacity: 1;
+  padding-right: 20px;
+}
+
+/* Mobile: always show the label */
+@media (max-width: 480px) {
+  .whatsapp-fab {
+    bottom: 20px;
+    right: 16px;
+  }
+
+  .whatsapp-fab__label {
+    max-width: 200px;
+    opacity: 1;
+    padding-right: 18px;
+  }
+}
+
+/* Modal Helper */
+.tire-helper-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.tire-helper-modal.is-open {
+  display: flex;
+  animation: fadeInModal 0.2s ease-out forwards;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tire-helper-modal__content {
+  background: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  max-width: 540px;
+  width: 100%;
+  padding: 28px;
+  color: #f9fafb;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+.tire-helper-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #d1d5db;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.8rem; /* 18px */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tire-helper-modal__close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.tire-helper-modal__diagram {
+  background: #111827;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 16px 0;
+  text-align: center;
+  border: 1px dashed #374151;
+}
+
+.tire-helper-modal__spec-badge {
+  display: inline-block;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--elrey-red);
+  background: rgba(220, 38, 38, 0.12);
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  margin-bottom: 8px;
+}
+
+.tire-helper-modal__legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  font-size: 1.4rem; /* 14px */
+  text-align: center;
+  margin-top: 14px;
+}
+
+.tire-helper-modal__legend-item strong {
+  display: block;
+  color: #fef08a;
+  font-size: 1.5rem; /* 15px */
+  margin-bottom: 2px;
+}
