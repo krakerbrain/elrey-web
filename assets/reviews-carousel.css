@@ -1,0 +1,365 @@
+/* ==========================================================================
+   Reviews Carousel Section (Reseñas Google - Neumáticos El Rey)
+   Cumple estrictamente con CSS_GUIDELINES.md:
+   - CERO !important
+   - Escala REM 1rem = 10px (Dawn standard)
+   - Variables de color del sistema (--elrey-red, --elrey-red-dark)
+   - Estilos estrictamente acotados a .reviews-carousel
+   ========================================================================== */
+
+.reviews-carousel {
+  position: relative;
+  background-color: #000000;
+  color: #ffffff;
+  padding-top: var(--reviews-pt, 7rem);
+  padding-bottom: var(--reviews-pb, 8rem);
+  overflow: hidden;
+  font-family: var(--font-body-family, sans-serif);
+}
+
+.reviews-carousel__inner {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+.reviews-carousel__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8rem;
+}
+
+@media screen and (min-width: 990px) {
+  .reviews-carousel__layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6.4rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Columna Izquierda: Identidad y Puntuación General
+   -------------------------------------------------------------------------- */
+.reviews-carousel__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .reviews-carousel__summary {
+    width: 38%;
+    max-width: 40rem;
+  }
+}
+
+/* Corona Roja superior */
+.reviews-carousel__crown-icon {
+  width: 5.6rem;
+  height: auto;
+  color: var(--elrey-red, #e31c24);
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+/* Título RESEÑAS en cursiva gruesa */
+.reviews-carousel__title {
+  margin: 0 0 3.2rem 0;
+  color: #ffffff;
+  font-size: 3.8rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+@media screen and (min-width: 750px) {
+  .reviews-carousel__title {
+    font-size: 4.4rem;
+  }
+}
+
+/* Puntuación (ej: 4.8/5 (148)) */
+.reviews-carousel__score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.reviews-carousel__score-value {
+  color: #ffffff;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.reviews-carousel__score-count {
+  color: #d1d5db;
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* 5 Estrellas rojas de la columna izquierda */
+.reviews-carousel__summary-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--elrey-red, #e31c24);
+  margin-bottom: 2.8rem;
+}
+
+.reviews-carousel__summary-star {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: block;
+  fill: currentColor;
+}
+
+/* Botón Rojo: DÉJANOS TU OPINIÓN */
+.reviews-carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  padding: 1.2rem 2.6rem;
+  border-radius: 1rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 14px rgba(227, 28, 36, 0.35);
+}
+
+.reviews-carousel__btn:hover {
+  background-color: var(--elrey-red-dark, #c5161d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(227, 28, 36, 0.5);
+  color: #ffffff;
+}
+
+.reviews-carousel__btn:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Columna Derecha: Slider / Tarjetas de Reseñas
+   -------------------------------------------------------------------------- */
+.reviews-carousel__content {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .reviews-carousel__content {
+    flex: 1;
+  }
+}
+
+/* Viewport y Track del Slider */
+.reviews-carousel__viewport {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 3.2rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.reviews-carousel__viewport:active {
+  cursor: grabbing;
+}
+
+.reviews-carousel__track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews-carousel__slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  max-width: 100%;
+}
+
+/* Tarjeta Blanca Individual */
+.reviews-card {
+  background-color: #ffffff;
+  color: #111827;
+  border-radius: 3.2rem;
+  padding: 3.2rem 2.8rem 3.6rem;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 24rem;
+}
+
+@media screen and (min-width: 750px) {
+  .reviews-card {
+    padding: 3.8rem 4.2rem 4rem;
+  }
+}
+
+/* Encabezado de la Tarjeta */
+.reviews-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-bottom: 2rem;
+}
+
+.reviews-card__author {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+/* Avatar del Usuario */
+.reviews-card__avatar-wrap {
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 50%;
+  border: 2px solid #e5e7eb;
+  overflow: hidden;
+  background-color: #f3f4f6;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reviews-card__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reviews-card__avatar-fallback {
+  width: 3rem;
+  height: 3rem;
+  color: #9ca3af;
+}
+
+/* Nombre y Badge de Local Guide */
+.reviews-card__author-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviews-card__author-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.reviews-card__author-badge {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #6b7280;
+  line-height: 1.3;
+  margin-top: 0.2rem;
+}
+
+/* Corona Negra en la esquina superior derecha */
+.reviews-card__crown {
+  width: 3.4rem;
+  height: auto;
+  color: #000000;
+  flex-shrink: 0;
+}
+
+/* Fila de Calificación (Estrellas + Tiempo) */
+.reviews-card__rating-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.reviews-card__stars {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--elrey-red, #e31c24);
+}
+
+.reviews-card__star {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+  display: block;
+}
+
+.reviews-card__date {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+/* Texto de la Reseña */
+.reviews-card__text {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.65;
+  color: #374151;
+  font-weight: 400;
+}
+
+@media screen and (min-width: 750px) {
+  .reviews-card__text {
+    font-size: 1.6rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Dots de Navegación Inferiores
+   -------------------------------------------------------------------------- */
+.reviews-carousel__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 2.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews-carousel__dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  opacity: 0.5;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.reviews-carousel__dot:hover {
+  opacity: 0.85;
+}
+
+/* Dot Activo: Rojo Neumáticos El Rey */
+.reviews-carousel__dot.is-active {
+  background-color: var(--elrey-red, #e31c24);
+  opacity: 1;
+  transform: scale(1.15);
+}

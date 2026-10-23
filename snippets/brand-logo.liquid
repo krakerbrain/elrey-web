@@ -1,0 +1,51 @@
+{% comment %}
+  Renders the brand logo image in place of tire-card__vendor-badge
+  Accepts:
+  - vendor: {String} Product vendor/brand name
+
+  Usage:
+  {% render 'brand-logo', vendor: product.vendor %}
+{% endcomment %}
+
+{%- if vendor != blank -%}
+  {%- assign vendor_handle = vendor | handleize -%}
+  {%- assign vendor_clean = vendor | downcase | replace: ' ', '' | replace: '-', '' | replace: '_', '' -%}
+
+  {%- capture fallbacks_list -%}
+    {{- 'marca-' | append: vendor_handle | append: '.png' | asset_url -}},
+    {{- vendor_handle | append: '.jpg' | asset_url -}},
+    {{- 'marca-' | append: vendor_handle | append: '.jpg' | asset_url -}},
+    {{- vendor_clean | append: '.png' | asset_url -}},
+    {{- 'marca-' | append: vendor_clean | append: '.png' | asset_url -}},
+    {{- vendor_handle | append: '.svg' | asset_url -}}
+  {%- endcapture -%}
+
+  <img
+    src="{{ vendor_handle | append: '.png' | asset_url }}"
+    data-fallbacks="{{ fallbacks_list | strip_newlines | replace: ' ', '' }}"
+    data-step="0"
+    alt="{{ vendor | escape }}"
+    class="tire-card__vendor-logo"
+    loading="lazy"
+    width="120"
+    height="40"
+    onerror="
+      var f = (this.getAttribute('data-fallbacks') || '').split(',');
+      var s = parseInt(this.getAttribute('data-step') || '0', 10);
+      if (s < f.length && f[s]) {
+        this.setAttribute('data-step', (s + 1).toString());
+        this.src = f[s].trim();
+      } else {
+        this.style.display = 'none';
+        if (this.nextElementSibling) this.nextElementSibling.style.display = 'inline-block';
+      }
+    "
+  >
+  <span class="tire-card__vendor-badge" style="display: none;">
+    {{ vendor | upcase }}
+  </span>
+{%- else -%}
+  <span class="tire-card__vendor-badge">
+    MARCA
+  </span>
+{%- endif -%}

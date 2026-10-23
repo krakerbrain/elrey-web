@@ -1,195 +1,373 @@
 {{ 'footer-elrey.css' | asset_url | stylesheet_tag }}
 
-<section class="footer-elrey" id="footer-elrey">
+{%- style -%}
+  #footer-elrey {
+    --footer-pt: {{ section.settings.padding_top | default: 56 }}px;
+    --footer-pb: {{ section.settings.padding_bottom | default: 48 }}px;
+  }
+{%- endstyle -%}
 
-  {%- comment -%} ── GRID 3 columnas: Mapa | Texto | Contacto ── {%- endcomment -%}
+<footer class="footer-elrey" id="footer-elrey" role="contentinfo">
   <div class="footer-elrey__inner">
-  <div class="footer-elrey__grid">
+    <div class="footer-elrey__container">
+      
+      <!-- COLUMNA IZQUIERDA: Marca, Descripción y Contacto -->
+      <div class="footer-elrey__col-left">
+        <div class="footer-elrey__brand-wrap">
+          <a href="{{ routes.root_url }}" class="footer-elrey__logo-link" aria-label="{{ shop.name }}">
+            {%- if section.settings.logo != blank -%}
+              {{
+                section.settings.logo
+                | image_url: width: 600
+                | image_tag:
+                  class: 'footer-elrey__logo',
+                  loading: 'lazy',
+                  alt: shop.name
+              }}
+            {%- else -%}
+              <img
+                src="{{ 'Neumaticos-el-rey-RRSS-13blanco.png' | asset_url }}"
+                alt="{{ shop.name }} - Quilpué"
+                class="footer-elrey__logo"
+                loading="lazy"
+                width="230"
+                height="64"
+              >
+            {%- endif -%}
+          </a>
 
-    {%- comment -%} ── Columna 1: Google Maps ── {%- endcomment -%}
-    <div class="footer-elrey__map">
-      <iframe
-        src="{{ section.settings.map_url }}"
-        title="Ubicación de Neumáticos El Rey en Google Maps"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
+          {%- if section.settings.description != blank -%}
+            <p class="footer-elrey__description">{{ section.settings.description }}</p>
+          {%- endif -%}
+        </div>
+
+        <!-- Contacto con iconos rojos -->
+        <div class="footer-elrey__contact">
+          {%- if section.settings.address_line1 != blank -%}
+            <a
+              href="{{ section.settings.address_url | default: 'https://maps.google.com/?q=Cumming+1554%2C+Quilpu%C3%A9%2C+Valpara%C3%ADso%2C+Chile' }}"
+              target="_blank"
+              rel="noopener"
+              class="footer-elrey__contact-item"
+              aria-label="Dirección de Neumáticos El Rey en Google Maps"
+            >
+              <span class="footer-elrey__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                </svg>
+              </span>
+              <span class="footer-elrey__contact-text">
+                <span>{{ section.settings.address_line1 }}</span>
+                {%- if section.settings.address_line2 != blank -%}
+                  <span>{{ section.settings.address_line2 }}</span>
+                {%- endif -%}
+              </span>
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.phone != blank -%}
+            <a
+              href="{{ section.settings.phone_url | default: 'tel:+56949877603' }}"
+              class="footer-elrey__contact-item"
+              aria-label="Llamar o contactar por teléfono"
+            >
+              <span class="footer-elrey__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.79 14.07c-.24.68-1.39 1.3-1.92 1.38-.49.07-1.12.1-3.23-.77-2.7-1.12-4.43-3.87-4.57-4.05-.13-.18-1.1-1.46-1.1-2.79 0-1.32.69-1.97.94-2.24.25-.26.54-.33.72-.33.18 0 .36 0 .52.01.17.01.4.06.6.53.22.51.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.13.29-.26.44-.13.15-.28.34-.4.46-.13.13-.27.27-.12.53.15.26.68 1.12 1.46 1.81 1.01.89 1.85 1.17 2.11 1.3.26.13.42.11.57-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.55.73 1.82.86.26.13.44.2.5.31.07.11.07.64-.17 1.32z"/>
+                </svg>
+              </span>
+              <span class="footer-elrey__contact-text">
+                <span>{{ section.settings.phone }}</span>
+              </span>
+            </a>
+          {%- endif -%}
+
+          {%- if section.settings.hours_line1 != blank -%}
+            <div class="footer-elrey__contact-item">
+              <span class="footer-elrey__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.2 3.1.8-1.3-4.5-2.7V7z"/>
+                </svg>
+              </span>
+              <span class="footer-elrey__contact-text">
+                <span>{{ section.settings.hours_line1 }}</span>
+                {%- if section.settings.hours_line2 != blank -%}
+                  <span>{{ section.settings.hours_line2 }}</span>
+                {%- endif -%}
+              </span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: Menús de Enlaces + Redes Sociales -->
+      <div class="footer-elrey__col-right">
+        
+        <div class="footer-elrey__nav">
+          <!-- Columna 1: ENLACES -->
+          <div class="footer-elrey__nav-col">
+            <h3 class="footer-elrey__heading">{{ section.settings.menu_1_heading | default: 'ENLACES' }}</h3>
+            <ul class="footer-elrey__linklist" role="list">
+              {%- if section.settings.menu_1 != blank -%}
+                {%- for link in section.settings.menu_1.links -%}
+                  <li><a href="{{ link.url }}" class="footer-elrey__link">{{ link.title }}</a></li>
+                {%- endfor -%}
+              {%- else -%}
+                <li><a href="{{ routes.root_url }}" class="footer-elrey__link">Inicio</a></li>
+                <li><a href="{{ routes.collections_url }}/neumaticos" class="footer-elrey__link">Neumáticos</a></li>
+                <li><a href="{{ routes.collections_url }}/ofertas-del-mes" class="footer-elrey__link">Ofertas</a></li>
+                <li><a href="#nuestros-servicios" class="footer-elrey__link">Servicios</a></li>
+                <li><a href="#AboutWhyUs-about_why_us" class="footer-elrey__link">Nosotros</a></li>
+                <li><a href="/pages/contacto" class="footer-elrey__link">Contacto</a></li>
+              {%- endif -%}
+            </ul>
+          </div>
+
+          <!-- Columna 2: SERVICIO AL CLIENTE -->
+          <div class="footer-elrey__nav-col">
+            <h3 class="footer-elrey__heading">{{ section.settings.menu_2_heading | default: 'SERVICIO AL CLIENTE' }}</h3>
+            <ul class="footer-elrey__linklist" role="list">
+              {%- if section.settings.menu_2 != blank -%}
+                {%- for link in section.settings.menu_2.links -%}
+                  <li><a href="{{ link.url }}" class="footer-elrey__link">{{ link.title }}</a></li>
+                {%- endfor -%}
+              {%- else -%}
+                <li><a href="/policies/terms-of-service" class="footer-elrey__link">Términos y condiciones</a></li>
+                <li><a href="/policies/privacy-policy" class="footer-elrey__link">Política y privacidad</a></li>
+                <li><a href="/policies/refund-policy" class="footer-elrey__link">Cambios y devoluciones</a></li>
+                <li><a href="/pages/formas-de-pago" class="footer-elrey__link">Formas de pago</a></li>
+                <li><a href="/pages/preguntas-frecuentes" class="footer-elrey__link">Preguntas frecuentes</a></li>
+              {%- endif -%}
+            </ul>
+          </div>
+
+          <!-- Columna 3: TIENDA -->
+          <div class="footer-elrey__nav-col">
+            <h3 class="footer-elrey__heading">{{ section.settings.menu_3_heading | default: 'TIENDA' }}</h3>
+            <ul class="footer-elrey__linklist" role="list">
+              {%- if section.settings.menu_3 != blank -%}
+                {%- for link in section.settings.menu_3.links -%}
+                  <li><a href="{{ link.url }}" class="footer-elrey__link">{{ link.title }}</a></li>
+                {%- endfor -%}
+              {%- else -%}
+                <li><a href="{{ routes.collections_url }}/levante-y-suspension" class="footer-elrey__link">Levante y Suspensión</a></li>
+                <li><a href="{{ routes.collections_url }}/neumaticos" class="footer-elrey__link">Neumáticos</a></li>
+                <li><a href="{{ routes.collections_url }}/llantas" class="footer-elrey__link">Llantas</a></li>
+                <li><a href="{{ routes.collections_url }}" class="footer-elrey__link">Todas las Categorías</a></li>
+              {%- endif -%}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Redes Sociales (Badges Rojos con Iconos Blancos) -->
+        <div class="footer-elrey__social-wrap">
+          <div class="footer-elrey__social" aria-label="Redes sociales de Neumáticos El Rey">
+            <a
+              href="{{ section.settings.tiktok_url | default: 'https://www.tiktok.com/@neumaticoselrey' }}"
+              target="_blank"
+              rel="noopener"
+              class="footer-elrey__social-btn"
+              aria-label="TikTok de Neumáticos El Rey"
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10.511 1.705h2.74s-.157 3.51 3.795 3.768v2.711s-2.114.129-3.796-1.158l.028 5.606A5.073 5.073 0 1 1 8.213 7.56h.708v2.785a2.298 2.298 0 1 0 1.618 2.205z"/>
+              </svg>
+            </a>
+
+            <a
+              href="{{ section.settings.facebook_url | default: 'https://www.facebook.com/neumaticoselrey' }}"
+              target="_blank"
+              rel="noopener"
+              class="footer-elrey__social-btn"
+              aria-label="Facebook de Neumáticos El Rey"
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M18 10.049C18 5.603 14.419 2 10 2s-8 3.603-8 8.049C2 14.067 4.925 17.396 8.75 18v-5.624H6.719v-2.328h2.03V8.275c0-2.017 1.195-3.132 3.023-3.132.874 0 1.79.158 1.79.158v1.98h-1.009c-.994 0-1.303.621-1.303 1.258v1.51h2.219l-.355 2.326H11.25V18c3.825-.604 6.75-3.933 6.75-7.951"/>
+              </svg>
+            </a>
+
+            <a
+              href="{{ section.settings.instagram_url | default: 'https://www.instagram.com/neumaticoselrey' }}"
+              target="_blank"
+              rel="noopener"
+              class="footer-elrey__social-btn"
+              aria-label="Instagram de Neumáticos El Rey"
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M13.23 3.492c-.84-.037-1.096-.046-3.23-.046-2.144 0-2.39.01-3.238.055-.776.027-1.195.164-1.487.273a2.4 2.4 0 0 0-.912.593 2.5 2.5 0 0 0-.602.922c-.11.282-.238.702-.274 1.486-.046.84-.046 1.095-.046 3.23s.01 2.39.046 3.229c.004.51.097 1.016.274 1.495.145.365.319.639.602.913.282.282.538.456.92.602.474.176.974.268 1.479.273.848.046 1.103.046 3.238.046s2.39-.01 3.23-.046c.784-.036 1.203-.164 1.486-.273.374-.146.648-.329.921-.602.283-.283.447-.548.602-.922.177-.476.27-.979.274-1.486.037-.84.046-1.095.046-3.23s-.01-2.39-.055-3.229c-.027-.784-.164-1.204-.274-1.495a2.4 2.4 0 0 0-.593-.913 2.6 2.6 0 0 0-.92-.602c-.284-.11-.703-.237-1.488-.273ZM6.697 2.05c.857-.036 1.131-.045 3.302-.045a63 63 0 0 1 3.302.045c.664.014 1.321.14 1.943.374a4 4 0 0 1 1.414.922c.41.397.728.88.93 1.414.23.622.354 1.279.365 1.942C18 7.56 18 7.824 18 10.005c0 2.17-.01 2.444-.046 3.292-.036.858-.173 1.442-.374 1.943-.2.53-.474.976-.92 1.423a3.9 3.9 0 0 1-1.415.922c-.51.191-1.095.337-1.943.374-.857.036-1.122.045-3.302.045-2.171 0-2.445-.009-3.302-.055-.849-.027-1.432-.164-1.943-.364a4.15 4.15 0 0 1-1.414-.922 4.1 4.1 0 0 1-.93-1.423c-.183-.51-.329-1.085-.365-1.943C2.009 12.45 2 12.167 2 10.004c0-2.161 0-2.435.055-3.302.027-.848.164-1.432.365-1.942a4.4 4.4 0 0 1 .92-1.414 4.2 4.2 0 0 1 1.415-.93c.51-.183 1.094-.33 1.943-.366Zm.427 4.806a4.105 4.105 0 1 1 5.805 5.805 4.105 4.105 0 0 1-5.805-5.805m1.882 5.371a2.668 2.668 0 1 0 2.042-4.93 2.668 2.668 0 0 0-2.042 4.93m5.922-5.942a.958.958 0 1 1-1.355-1.355.958.958 0 0 1 1.355 1.355" clip-rule="evenodd"/>
+              </svg>
+            </a>
+
+            <a
+              href="{{ section.settings.youtube_url | default: 'https://www.youtube.com/@neumaticoselrey' }}"
+              target="_blank"
+              rel="noopener"
+              class="footer-elrey__social-btn"
+              aria-label="YouTube de Neumáticos El Rey"
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M19.1 5.7c-.2-.8-.9-1.5-1.7-1.7C15.8 3.5 10 3.5 10 3.5s-5.8 0-7.4.5c-.8.2-1.5.9-1.7 1.7C.4 7.3.4 10 .4 10s0 2.7.5 4.3c.2.8.9 1.5 1.7 1.7 1.6.5 7.4.5 7.4.5s5.8 0 7.4-.5c.8-.2 1.5-.9 1.7-1.7.5-1.6.5-4.3.5-4.3s0-2.7-.5-4.3zM8 12.8V7.2l4.8 2.8L8 12.8z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
     </div>
-
-    {%- comment -%} ── Columna 2: Texto de marca ── {%- endcomment -%}
-    <div class="footer-elrey__brand">
-      <p class="footer-elrey__eyebrow">{{ section.settings.eyebrow }}</p>
-
-      <h2 class="footer-elrey__title">
-        {{ section.settings.heading }}
-        <span>{{ section.settings.heading_highlight }}</span>
-      </h2>
-
-      <p class="footer-elrey__desc">{{ section.settings.description }}</p>
-
-      <a href="{{ section.settings.cta_url }}" class="footer-elrey__cta">
-        {{ section.settings.cta_label }}
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-
-    {%- comment -%} ── Columna 3: Información de contacto ── {%- endcomment -%}
-    <div class="footer-elrey__contact">
-
-      <p class="footer-elrey__contact-title">Contáctanos</p>
-
-      {%- if section.settings.phone != blank -%}
-        <a href="tel:{{ section.settings.phone | replace: ' ', '' }}" class="footer-elrey__contact-item">
-          <span class="footer-elrey__contact-icon footer-elrey__contact-icon--phone">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/>
-            </svg>
-          </span>
-          <span class="footer-elrey__contact-label">
-            <small>Teléfono</small>
-            <strong>{{ section.settings.phone }}</strong>
-          </span>
-        </a>
-      {%- endif -%}
-
-      {%- if section.settings.whatsapp != blank -%}
-        <a href="https://wa.me/{{ section.settings.whatsapp | replace: '+', '' | replace: ' ', '' | replace: '-', '' }}" target="_blank" rel="noopener" class="footer-elrey__contact-item">
-          <span class="footer-elrey__contact-icon footer-elrey__contact-icon--whatsapp">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-              <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.657 1.438 5.168L2 22l4.975-1.418A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.958 7.958 0 01-4.078-1.122l-.292-.174-3.033.864.829-3.034-.19-.311A7.961 7.961 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/>
-            </svg>
-          </span>
-          <span class="footer-elrey__contact-label">
-            <small>WhatsApp</small>
-            <strong>{{ section.settings.whatsapp }}</strong>
-          </span>
-        </a>
-      {%- endif -%}
-
-      {%- if section.settings.email != blank -%}
-        <a href="mailto:{{ section.settings.email }}" class="footer-elrey__contact-item">
-          <span class="footer-elrey__contact-icon footer-elrey__contact-icon--email">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-          </span>
-          <span class="footer-elrey__contact-label">
-            <small>Correo</small>
-            <strong>{{ section.settings.email }}</strong>
-          </span>
-        </a>
-      {%- endif -%}
-
-      {%- if section.settings.address != blank -%}
-        <a href="https://maps.google.com/?q={{ section.settings.address | url_encode }}" target="_blank" rel="noopener" class="footer-elrey__contact-item">
-          <span class="footer-elrey__contact-icon footer-elrey__contact-icon--address">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
-            </svg>
-          </span>
-          <span class="footer-elrey__contact-label">
-            <small>Dirección</small>
-            <strong>{{ section.settings.address }}</strong>
-          </span>
-        </a>
-      {%- endif -%}
-
-    </div>
-
   </div>
-  </div>{%- comment -%} /footer-elrey__inner {%- endcomment -%}
-
-</section>
+</footer>
 
 {% schema %}
 {
   "name": "Footer El Rey",
   "tag": "section",
-  "class": "section",
+  "class": "section-footer-elrey",
   "settings": [
     {
       "type": "header",
-      "content": "Columna 1 — Mapa"
+      "content": "Marca y Logo"
     },
     {
-      "type": "text",
-      "id": "map_url",
-      "label": "URL del iframe de Google Maps",
-      "default": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d-66.9!3d10.48!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDI4JzQ4LjAiTiA2NsKwNTQnMDAuMCJX!5e0!3m2!1ses!2sve!4v1620000000000!5m2!1ses!2sve",
-      "info": "Pega aquí el enlace src del iframe de Google Maps (Compartir → Incorporar un mapa → copia el src)"
-    },
-    {
-      "type": "header",
-      "content": "Columna 2 — Texto de marca"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Texto superior (eyebrow)",
-      "default": "Somos Neumáticos El Rey"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Título (primera línea)",
-      "default": "Comprometidos con tu seguridad"
-    },
-    {
-      "type": "text",
-      "id": "heading_highlight",
-      "label": "Título (segunda línea, en color)",
-      "default": "y tu vehículo"
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo blanco del footer"
     },
     {
       "type": "textarea",
       "id": "description",
-      "label": "Texto informativo",
-      "default": "Más de 20 años brindando soluciones en neumáticos, llantas y servicios de mantenimiento vehicular. Calidad garantizada, atención personalizada y los mejores precios del mercado."
-    },
-    {
-      "type": "text",
-      "id": "cta_label",
-      "label": "Texto del botón",
-      "default": "Conócenos más"
-    },
-    {
-      "type": "url",
-      "id": "cta_url",
-      "label": "Enlace del botón"
+      "label": "Texto descriptivo",
+      "default": "Compra online e instala en Quilpué. Neumáticos, servicios y atención honesta para tu seguridad."
     },
     {
       "type": "header",
-      "content": "Columna 3 — Información de contacto"
+      "content": "Datos de Contacto"
+    },
+    {
+      "type": "text",
+      "id": "address_line1",
+      "label": "Dirección (Línea 1)",
+      "default": "Cumming 1554, 2430000"
+    },
+    {
+      "type": "text",
+      "id": "address_line2",
+      "label": "Dirección (Línea 2)",
+      "default": "Quilpué, Valparaíso, Chile"
+    },
+    {
+      "type": "url",
+      "id": "address_url",
+      "label": "Enlace a Google Maps"
     },
     {
       "type": "text",
       "id": "phone",
-      "label": "Teléfono",
-      "default": "+58 212 000 0000"
+      "label": "Teléfono / WhatsApp",
+      "default": "+56 9 4987 7603"
+    },
+    {
+      "type": "url",
+      "id": "phone_url",
+      "label": "Enlace del teléfono"
     },
     {
       "type": "text",
-      "id": "whatsapp",
-      "label": "WhatsApp (número con código de país)",
-      "default": "+58 412 000 0000",
-      "info": "Incluye el código de país. Ej: +58 4120000000"
+      "id": "hours_line1",
+      "label": "Horario (Línea 1)",
+      "default": "Lunes a Viernes 9:00 - 19:00 /"
     },
     {
       "type": "text",
-      "id": "email",
-      "label": "Correo electrónico",
-      "default": "info@neumaticoserey.com"
+      "id": "hours_line2",
+      "label": "Horario (Línea 2)",
+      "default": "Sábado 9:00 - 14:00"
+    },
+    {
+      "type": "header",
+      "content": "Columnas de Navegación"
     },
     {
       "type": "text",
-      "id": "address",
-      "label": "Dirección",
-      "default": "Av. Principal, Local #1, Caracas"
+      "id": "menu_1_heading",
+      "label": "Título Columna 1",
+      "default": "ENLACES"
     },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Menú Columna 1 (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_heading",
+      "label": "Título Columna 2",
+      "default": "SERVICIO AL CLIENTE"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Menú Columna 2 (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "menu_3_heading",
+      "label": "Título Columna 3",
+      "default": "TIENDA"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "Menú Columna 3 (opcional)"
+    },
+    {
+      "type": "header",
+      "content": "Redes Sociales"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Superior",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Inferior",
+      "default": 48
+    }
   ],
   "presets": [
     {

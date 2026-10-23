@@ -1,0 +1,317 @@
+/* ==========================================================================
+   About & Why Us Section (Neumáticos El Rey)
+   Cumple estrictamente con CSS_GUIDELINES.md:
+   - CERO !important
+   - Escala REM 1rem = 10px (Dawn standard)
+   - Variables de color del sistema (--elrey-red, --elrey-red-dark, etc.)
+   - Estilos estrictamente acotados a .about-why-us
+   ========================================================================== */
+
+.about-why-us {
+  position: relative;
+  background-color: #ffffff;
+  color: var(--elrey-text-dark, #1e293b);
+  padding-top: var(--about-pt, 6rem);
+  padding-bottom: var(--about-pb, 6rem);
+  font-family: var(--font-body-family, sans-serif);
+  overflow: hidden;
+}
+
+.about-why-us__inner {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   BLOQUE 1: SOMOS NEUMÁTICOS EL REY (Imagen + Contenido)
+   -------------------------------------------------------------------------- */
+.about-why-us__top-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.2rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 900px) {
+  .about-why-us__top-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 6.4rem;
+  }
+}
+
+/* Columna Imagen / Placeholder */
+.about-why-us__image-col {
+  position: relative;
+  width: 100%;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 0.8rem 2.8rem rgba(0, 0, 0, 0.08);
+}
+
+.about-why-us__image {
+  width: 100%;
+  height: 100%;
+  min-height: 28rem;
+  max-height: 38rem;
+  object-fit: cover;
+  display: block;
+}
+
+/* Placeholder cuando aún no se ha cargado la imagen */
+.about-why-us__placeholder {
+  width: 100%;
+  min-height: 32rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 2px dashed #334155;
+  border-radius: 0.8rem;
+  padding: 3rem 2rem;
+  box-sizing: border-box;
+}
+
+.about-why-us__placeholder-icon {
+  width: 5rem;
+  height: 5rem;
+  stroke: #94a3b8;
+  opacity: 0.85;
+}
+
+.about-why-us__placeholder-text {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #f1f5f9;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* Columna de Texto */
+.about-why-us__content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-why-us__subtitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--elrey-red, #e31c24);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 1.2rem;
+}
+
+.about-why-us__heading {
+  font-size: clamp(2.4rem, 3.2vw, 3.6rem);
+  font-weight: 900;
+  color: var(--elrey-black, #000000);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 1.8rem;
+}
+
+.about-why-us__text {
+  font-size: 1.6rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0 0 2.8rem;
+}
+
+.about-why-us__btn-wrap {
+  display: flex;
+}
+
+.about-why-us__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1.4rem 2.8rem;
+  border-radius: 0.6rem;
+  text-decoration: none;
+  box-shadow: 0 0.4rem 1.4rem rgba(227, 28, 36, 0.28);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.about-why-us__btn:hover {
+  background-color: var(--elrey-red-dark, #c5161d);
+  transform: translateY(-0.2rem);
+  box-shadow: 0 0.6rem 1.8rem rgba(227, 28, 36, 0.38);
+}
+
+/* --------------------------------------------------------------------------
+   LÍNEA DIVISORIA ENTRE BLOQUES
+   -------------------------------------------------------------------------- */
+.about-why-us__divider {
+  width: 100%;
+  height: 1px;
+  background-color: #e2e8f0;
+  margin: 4.8rem 0;
+}
+
+@media screen and (min-width: 900px) {
+  .about-why-us__divider {
+    margin: 6rem 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BLOQUE 2: ¿POR QUÉ ELEGIR NEUMÁTICOS EL REY?
+   -------------------------------------------------------------------------- */
+.about-why-us__bottom-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.2rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 900px) {
+  .about-why-us__bottom-row {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 6.4rem;
+  }
+}
+
+.about-why-us__features-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-why-us__bottom-heading {
+  font-size: clamp(2.8rem, 3.8vw, 4.2rem);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--elrey-red, #e31c24);
+  line-height: 1.06;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 0.6px var(--elrey-red, #e31c24);
+  text-shadow: 0 0 0.5px rgba(227, 28, 36, 0.4);
+  margin: 0 0 2.2rem;
+}
+
+.about-why-us__heading-line {
+  display: block;
+}
+
+.about-why-us__features-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.about-why-us__feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.about-why-us__check-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  min-width: 3.2rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0.2rem 0.5rem rgba(227, 28, 36, 0.35));
+}
+
+.about-why-us__check-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.about-why-us__feature-text {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--elrey-text-dark, #0f172a);
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   COLUMNA DERECHA: Logo R recortado por los bordes (Fondo dinámico)
+   -------------------------------------------------------------------------- */
+.about-why-us__logo-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 38rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-why-us__logo-crop-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.about-why-us__bg-logo {
+  position: absolute;
+  right: -15%;
+  bottom: -54%;
+  width: 135%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.4s ease;
+}
+
+@media screen and (max-width: 899px) {
+  .about-why-us__bottom-row {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-why-us__features-col {
+    position: relative;
+    z-index: 2;
+  }
+
+  .about-why-us__logo-col {
+    position: absolute;
+    right: -25%;
+    bottom: -8%;
+    width: 90%;
+    height: 90%;
+    min-height: 0;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .about-why-us__bg-logo {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    transform: none;
+  }
+}

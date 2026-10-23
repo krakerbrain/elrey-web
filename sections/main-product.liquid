@@ -10,11 +10,13 @@
   {% endif %}
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+  {{ 'product-elrey.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'wishlist.js' | asset_url }}" defer="defer"></script>
 
   {% unless product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -73,11 +75,144 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
+
+  {%- liquid
+    assign clean_title = product.title | remove_first: 'NEUMÁTICO' | remove_first: 'NEUMATICO' | remove_first: 'Neumático' | remove_first: 'Neumatico' | remove_first: 'neumático' | remove_first: 'neumatico' | strip
+    assign after_vendor = clean_title
+    if product.vendor != blank
+      assign v_raw = product.vendor | strip
+      assign v_up = product.vendor | upcase | strip
+      assign v_down = product.vendor | downcase | strip
+      assign after_vendor = after_vendor | remove_first: v_raw | remove_first: v_up | remove_first: v_down | strip
+    endif
+    assign after_vendor = after_vendor | remove_first: '-' | remove_first: ':' | strip
+
+    assign words = after_vendor | split: ' '
+    assign tire_medida = ''
+    assign tire_model = ''
+    assign found_measure = false
+    for w in words
+      if w contains '/'
+        assign found_measure = true
+        assign tire_medida = w
+      elsif found_measure
+        assign tire_medida = tire_medida | append: ' ' | append: w
+      else
+        if tire_model == ''
+          assign tire_model = w
+        else
+          assign tire_model = tire_model | append: ' ' | append: w
+        endif
+      endif
+    endfor
+
+    if tire_medida == blank
+      assign tire_medida = after_vendor | default: product.title
+    endif
+
+    # Parsing Ancho, Perfil, Aro
+    assign ancho = ''
+    assign perfil = ''
+    assign aro = ''
+
+    if product.metafields.custom.ancho != blank
+      assign ancho = product.metafields.custom.ancho
+    endif
+    if product.metafields.custom.perfil != blank
+      assign perfil = product.metafields.custom.perfil
+    endif
+    if product.metafields.custom.aro != blank
+      assign aro = product.metafields.custom.aro
+    endif
+
+    if ancho == blank or perfil == blank or aro == blank
+      for tag in product.tags
+        assign t_down = tag | downcase
+        if t_down contains 'ancho-' or t_down contains 'ancho:'
+          assign ancho = tag | split: '-' | last | split: ':' | last | strip
+        elsif t_down contains 'perfil-' or t_down contains 'perfil:'
+          assign perfil = tag | split: '-' | last | split: ':' | last | strip
+        elsif t_down contains 'aro-' or t_down contains 'aro:' or t_down contains 'rin-' or t_down contains 'rin:'
+          assign aro = tag | split: '-' | last | split: ':' | last | strip
+        endif
+      endfor
+    endif
+
+    if ancho == blank or perfil == blank or aro == blank
+      assign title_for_parse = product.title | upcase | replace: 'NEUMÁTICO', '' | replace: 'NEUMATICO', ''
+      if title_for_parse contains '/'
+        assign slash_parts = title_for_parse | split: '/'
+        assign p_before = slash_parts[0] | split: ' ' | last | strip
+        assign p_after = slash_parts[1] | strip
+        assign p_after_words = p_after | split: ' '
+        
+        if ancho == blank and p_before != blank
+          assign ancho = p_before
+        endif
+        
+        if perfil == blank and p_after_words.size > 0
+          if p_after_words[0] contains 'R'
+            assign r_split = p_after_words[0] | split: 'R'
+            assign perfil = r_split[0]
+            if aro == blank and r_split.size > 1
+              assign aro = r_split[1]
+            endif
+          else
+            assign perfil = p_after_words[0]
+          endif
+        endif
+        
+        if aro == blank
+          for w in p_after_words
+            if w contains 'R' or w contains 'r'
+              assign aro = w | remove: 'R' | remove: 'r' | strip
+              break
+            endif
+          endfor
+        endif
+      elsif title_for_parse contains 'X'
+        assign x_parts = title_for_parse | split: 'X'
+        assign ancho = x_parts[0] | split: ' ' | last | strip
+        assign rest_x = x_parts[1] | strip | split: ' '
+        assign perfil = rest_x[0]
+        for w in rest_x
+          if w contains 'R'
+            assign aro = w | remove: 'R' | strip
+            break
+          endif
+        endfor
+      endif
+    endif
+
+    assign ancho = ancho | default: '205'
+    assign perfil = perfil | default: '55'
+    assign aro = aro | default: '16' | remove: 'R' | remove: 'r'
+  -%}
+
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
+      <!-- Breadcrumb Neumáticos El Rey -->
+      <nav class="product-breadcrumb" aria-label="Navegación secundaria">
+        <a href="{{ routes.root_url }}" class="product-breadcrumb__link">Home</a>
+        <span class="product-breadcrumb__dot" aria-hidden="true"></span>
+        <span class="product-breadcrumb__current">{{ product.vendor | default: product.title }}</span>
+      </nav>
+
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
-          {% render 'product-media-gallery', variant_images: variant_images %}
+          <div class="product-elrey__media-card">
+            <button
+              type="button"
+              class="tire-card__wishlist-btn product-elrey__wishlist-btn"
+              aria-label="Agregar a favoritos"
+              data-product-id="{{ product.id }}"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            {% render 'product-media-gallery', variant_images: variant_images %}
+          </div>
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
@@ -91,29 +226,59 @@
                 {%- when '@app' -%}
                   {% render block %}
                 {%- when 'text' -%}
-                  <p
-                    class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
-                    {{ block.shopify_attributes }}
-                  >
-                    {{- block.settings.text -}}
-                  </p>
+                  {%- if block.settings.text contains 'product.vendor' or block.settings.text == product.vendor or block.id contains 'vendor' -%}
+                    <div class="product-elrey__brand-wrap" {{ block.shopify_attributes }}>
+                      {%- if product.vendor != blank -%}
+                        <div class="product-elrey__brand-badge">
+                          {{ product.vendor | upcase }}
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  {%- else -%}
+                    <p
+                      class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{- block.settings.text -}}
+                    </p>
+                  {%- endif -%}
                 {%- when 'title' -%}
-                  <div class="product__title" {{ block.shopify_attributes }}>
-                    <h1>{{ product.title | escape }}</h1>
-                    <a href="{{ product.url }}" class="product__title">
-                      <h2 class="h1">
-                        {{ product.title | escape }}
-                      </h2>
-                    </a>
+                  <div class="product-elrey__title-wrap" {{ block.shopify_attributes }}>
+                    <h1 class="product-elrey__title">
+                      Neumático {{ tire_medida }}
+                    </h1>
+                    {%- if tire_model != blank and tire_model != product.vendor and tire_model != v_up and tire_model != v_down -%}
+                      <p class="product-elrey__subtitle">
+                        {{ tire_model }}
+                      </p>
+                    {%- endif -%}
+                    <hr class="product-elrey__divider">
                   </div>
                 {%- when 'price' -%}
-                  <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+                  <div id="price-{{ section.id }}" class="product-elrey__price-section" role="status" {{ block.shopify_attributes }}>
                     {%- render 'price',
                       product: product,
                       use_variant: true,
                       show_badges: true,
                       price_class: 'price--large'
                     -%}
+                    <span class="product-elrey__price-unit">Por unidad</span>
+                  </div>
+                  <hr class="product-elrey__divider">
+                  <!-- Especificaciones de Medidas: Ancho, Perfil, Aro -->
+                  <div class="product-elrey__specs-grid" aria-label="Medidas del neumático">
+                    <div class="product-elrey__spec-item">
+                      <span class="product-elrey__spec-label">Ancho</span>
+                      <span class="product-elrey__spec-value">{{ ancho }}</span>
+                    </div>
+                    <div class="product-elrey__spec-item">
+                      <span class="product-elrey__spec-label">Perfil</span>
+                      <span class="product-elrey__spec-value">{{ perfil }}</span>
+                    </div>
+                    <div class="product-elrey__spec-item">
+                      <span class="product-elrey__spec-label">Aro</span>
+                      <span class="product-elrey__spec-value">{{ aro }}</span>
+                    </div>
                   </div>
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -193,11 +358,7 @@
                     {%- endif -%}
                   </p>
                 {%- when 'description' -%}
-                  {%- if product.description != blank -%}
-                    <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                      {{ product.description }}
-                    </div>
-                  {%- endif -%}
+                  {% comment %} Renderizado en ancho completo debajo de la cuadrícula según diseño {% endcomment %}
                 {%- when 'sku' -%}
                   <p
                     class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -231,7 +392,7 @@
                 {%- when 'quantity_selector' -%}
                   <div
                     id="Quantity-Form-{{ section.id }}"
-                    class="product-form__input product-form__quantity{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} product-form__quantity-top{% endif %}"
+                    class="product-form__input product-form__quantity product-elrey__qty-section{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} product-form__quantity-top{% endif %}"
                     {{ block.shopify_attributes }}
                   >
                     {% comment %} TODO: enable theme-check once `item_count_for_variant` is accepted as valid filter {% endcomment %}
@@ -248,11 +409,11 @@
                       {%- endif -%}
                     </span>
                     <label
-                      class="quantity__label form__label"
+                      class="quantity__label form__label product-elrey__qty-label"
                       for="Quantity-{{ section.id }}"
                       aria-labelledby="quantity-label-{{ section.id }}"
                     >
-                      <span aria-hidden="true">{{ 'products.product.quantity.label' | t }}</span>
+                      <span aria-hidden="true">Cantidad</span>
                       <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}" aria-hidden="true">
                         {%- render 'loading-spinner' -%}
                         <span
@@ -263,17 +424,17 @@
                       </span>
                     </label>
                     <div class="price-per-item__container">
-                      <quantity-input class="quantity" data-url="{{ product.url }}" data-section="{{ section.id }}">
-                        <button class="quantity__button" name="minus" type="button">
+                      <quantity-input class="quantity product-elrey__qty-stepper" data-url="{{ product.url }}" data-section="{{ section.id }}">
+                        <button class="quantity__button product-elrey__qty-btn product-elrey__qty-btn--up" name="plus" type="button">
                           <span class="visually-hidden">
-                            {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+                            {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
                           </span>
-                          <span class="svg-wrapper">
-                            {{- 'icon-minus.svg' | inline_asset_content -}}
-                          </span>
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/>
+                          </svg>
                         </button>
                         <input
-                          class="quantity__input"
+                          class="quantity__input product-elrey__qty-input"
                           type="number"
                           name="quantity"
                           id="Quantity-{{ section.id }}"
@@ -288,13 +449,13 @@
                           value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
                           form="{{ product_form_id }}"
                         >
-                        <button class="quantity__button" name="plus" type="button">
+                        <button class="quantity__button product-elrey__qty-btn product-elrey__qty-btn--down" name="minus" type="button">
                           <span class="visually-hidden">
-                            {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+                            {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
                           </span>
-                          <span class="svg-wrapper">
-                            {{- 'icon-plus.svg' | inline_asset_content -}}
-                          </span>
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/>
+                          </svg>
                         </button>
                       </quantity-input>
                       {%- liquid
@@ -697,6 +858,46 @@
           </section>
         </div>
       </div>
+
+      <!-- Sección Descripción del Producto Neumáticos El Rey -->
+      <section class="product-elrey__desc-section" aria-labelledby="ProductDescriptionHeading-{{ section.id }}">
+        <div class="product-elrey__desc-header">
+          <h2 id="ProductDescriptionHeading-{{ section.id }}" class="product-elrey__desc-heading">
+            DESCRIPCIÓN DEL PRODUCTO
+            <span class="product-elrey__desc-dot" aria-hidden="true"></span>
+            <span class="product-elrey__desc-brand">{{ product.vendor | default: 'EL REY' | upcase }}</span>
+          </h2>
+          <div class="product-elrey__desc-redline" aria-hidden="true"></div>
+        </div>
+
+        <div class="product-elrey__desc-content rte">
+          {%- if product.description != blank -%}
+            {{ product.description }}
+          {%- else -%}
+            <p class="product-elrey__desc-lead">
+              Seguridad, confort y rendimiento en cada kilómetro.
+            </p>
+            <p class="product-elrey__desc-p">
+              El neumático {{ product.vendor }} {{ tire_medida }} está diseñado para ofrecer una conducción segura, cómoda y confiable tanto en ciudad como en carretera. Su tecnología proporciona un excelente agarre en superficies secas y mojadas, una frenada eficiente y un desgaste uniforme que ayuda a prolongar la vida útil del neumático.
+            </p>
+            <h3 class="product-elrey__desc-subheading">Características principales:</h3>
+            <ul class="product-elrey__desc-list">
+              <li><strong>Mayor seguridad:</strong> excelente frenada en superficies secas y mojadas.</li>
+              <li><strong>Alto rendimiento:</strong> gran durabilidad y desgaste uniforme.</li>
+              <li><strong>Conducción silenciosa:</strong> menor ruido para una experiencia más confortable.</li>
+              <li><strong>Eficiencia:</strong> optimizado para reducir la resistencia a la rodadura.</li>
+            </ul>
+            <h3 class="product-elrey__desc-subheading">Especificaciones:</h3>
+            <ul class="product-elrey__desc-specs">
+              <li><strong>Medida:</strong> {{ tire_medida }}</li>
+              <li><strong>Ancho:</strong> {{ ancho }} mm</li>
+              <li><strong>Perfil:</strong> {{ perfil }} %</li>
+              <li><strong>Aro:</strong> R{{ aro }}"</li>
+              <li><strong>Tipo de vehículo:</strong> Turismo / SUV</li>
+            </ul>
+          {%- endif -%}
+        </div>
+      </section>
 
       {% render 'product-media-modal', variant_images: variant_images %}
 

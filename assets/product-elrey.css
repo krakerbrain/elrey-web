@@ -1,0 +1,632 @@
+/**
+ * Neumáticos El Rey - Estilos de Vista de Detalle de Producto
+ * Recreación fiel de la maqueta:
+ * 1. Breadcrumbs con punto rojo
+ * 2. Tarjeta blanca con bordes redondeados, sombra suave y botón favoritos
+ * 3. Badge negro inclinado para la marca (o logo oficial)
+ * 4. Título con medida destacada y subtítulo
+ * 5. Divisores limpios y precio destacado con "Por unidad"
+ * 6. Indicadores de medidas (Ancho / Perfil / Aro) con pills grises
+ * 7. Selector de cantidad compacto de 3 celdas
+ * 8. Botón rojo COMPRAR con carrito y botón gris MONTAJE Y BALANCEO
+ * 9. Sección inferior de descripción con encabezado subrayado en rojo
+ *
+ * Guía: 1rem = 10px (Dawn 62.5% html base). CERO !important.
+ */
+
+:root {
+  --elrey-red: #dc2626;
+  --elrey-red-dark: #b91c1c;
+  --elrey-dark-gray: #5c626b;
+  --elrey-dark-gray-hover: #474d55;
+  --elrey-pill-bg: #e2e8f0;
+  --elrey-border-light: #e5e7eb;
+  --elrey-text-main: #0f172a;
+  --elrey-text-sub: #64748b;
+  --elrey-card-shadow: 0 1.2rem 3.6rem rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   0. Fondo Blanco Total para la Vista de Producto
+   ========================================================================== */
+body.template-product,
+.template-product,
+.template-product main,
+.template-product .section-main-product,
+.template-product .product-section,
+.template-product section[id^="MainProduct-"],
+.template-product .gradient,
+.template-product .color-scheme-1,
+.template-product .color-scheme-4,
+.template-product .product,
+.template-product .product__info-container,
+.template-product .related-products {
+  background-color: #ffffff;
+  color: #121212;
+}
+
+body.template-product {
+  --color-background: 255, 255, 255;
+  --gradient-background: #ffffff;
+  --color-foreground: 18, 18, 18;
+}
+
+/* ==========================================================================
+   1. Contenedor Principal y Breadcrumb
+   ========================================================================== */
+
+.product-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 2.4rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.product-breadcrumb__link {
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.product-breadcrumb__link:hover {
+  color: var(--elrey-red);
+}
+
+.product-breadcrumb__dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: var(--elrey-red);
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.product-breadcrumb__current {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. Ajustes de Distribución de Columnas (2 Columnas Paralelas en Desktop)
+   ========================================================================== */
+
+@media screen and (min-width: 750px) {
+  .product.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 4.8rem;
+    row-gap: 3.2rem;
+    align-items: start;
+    width: 100%;
+  }
+
+  .product.grid::before,
+  .product.grid::after {
+    display: none;
+  }
+
+  .product.grid .product__media-wrapper,
+  .product.grid .product__info-wrapper,
+  .product.grid.product--medium:not(.product--no-media) .product__media-wrapper,
+  .product.grid.product--medium:not(.product--no-media) .product__info-wrapper,
+  .product.grid.product--large:not(.product--no-media) .product__media-wrapper,
+  .product.grid.product--large:not(.product--no-media) .product__info-wrapper {
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .product.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 4.8rem;
+    row-gap: 3.2rem;
+    align-items: start;
+    width: 100%;
+  }
+
+  .product.grid .product__media-wrapper,
+  .product.grid .product__info-wrapper,
+  .product.grid.product--medium:not(.product--no-media) .product__media-wrapper,
+  .product.grid.product--medium:not(.product--no-media) .product__info-wrapper,
+  .product.grid.product--large:not(.product--no-media) .product__media-wrapper,
+  .product.grid.product--large:not(.product--no-media) .product__info-wrapper {
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* ==========================================================================
+   3. Columna Izquierda: Tarjeta de Imagen Flotante
+   ========================================================================== */
+
+.product-elrey__media-card {
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 2.4rem;
+  border: 1px solid #f1f5f9;
+  box-shadow: var(--elrey-card-shadow);
+  padding: 3.2rem 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42rem;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 750px) {
+  .product-elrey__media-card {
+    min-height: 48rem;
+    padding: 4rem 3.2rem;
+  }
+}
+
+/* Limpieza de fondos del visor de Dawn dentro de la tarjeta */
+.product-elrey__media-card .product-media-container,
+.product-elrey__media-card .product__media-list,
+.product-elrey__media-card .product__media-item,
+.product-elrey__media-card media-gallery {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.product-elrey__media-card img {
+  object-fit: contain;
+  max-height: 42rem;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Botón Corazón Favoritos (Wishlist) */
+.product-elrey__wishlist-btn {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 10;
+  width: 4rem;
+  height: 4rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #94a3b8;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.product-elrey__wishlist-btn:hover {
+  color: var(--elrey-red);
+  transform: scale(1.15);
+}
+
+.product-elrey__wishlist-btn.is-active svg {
+  fill: var(--elrey-red);
+  stroke: var(--elrey-red);
+  color: var(--elrey-red);
+}
+
+.product-elrey__wishlist-btn svg {
+  width: 3.2rem;
+  height: 3.2rem;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+}
+
+/* ==========================================================================
+   4. Columna Derecha: Información y Compra
+   ========================================================================== */
+
+/* Badge de Marca Slanted / Italic */
+.product-elrey__brand-wrap {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.product-elrey__brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  color: #ffffff;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 2.6rem;
+  letter-spacing: 0.14rem;
+  padding: 0.6rem 2.2rem;
+  border-radius: 0.6rem;
+  transform: skewX(-8deg);
+  text-transform: uppercase;
+  line-height: 1.15;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.12);
+}
+
+/* Título y Subtítulo */
+.product-elrey__title-wrap {
+  margin: 0.8rem 0;
+}
+
+.product-elrey__title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.6rem 0;
+  line-height: 1.35;
+}
+
+@media screen and (min-width: 750px) {
+  .product-elrey__title {
+    font-size: 2.4rem;
+  }
+}
+
+.product-elrey__subtitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #64748b;
+  margin: 0 0 1.6rem 0;
+  line-height: 1.45;
+}
+
+/* Separadores Horizontales */
+.product-elrey__divider {
+  border: 0;
+  border-top: 1px solid var(--elrey-border-light);
+  margin: 1.6rem 0;
+  width: 100%;
+}
+
+/* Precio Destacado */
+.product__info-container .product-elrey__price-section {
+  margin: 0.6rem 0;
+}
+
+.product__info-container .price {
+  font-size: 3.6rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1;
+  letter-spacing: -0.06rem;
+  margin: 0;
+}
+
+.product__info-container .price .price-item--regular,
+.product__info-container .price .price-item--sale {
+  font-size: 3.6rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.product__info-container .price .price-item--last {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: line-through;
+  margin-left: 1rem;
+}
+
+.product-elrey__price-unit {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 0.6rem;
+  display: block;
+}
+
+/* Cuadrícula de Especificaciones (Ancho / Perfil / Aro) */
+.product-elrey__specs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 7.2rem);
+  gap: 2rem;
+  margin: 1.8rem 0;
+}
+
+.product-elrey__spec-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.product-elrey__spec-label {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #475569;
+  text-align: center;
+}
+
+.product-elrey__spec-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: var(--elrey-pill-bg);
+  color: #0f172a;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+/* Selector de Cantidad */
+.product__info-container .product-elrey__qty-section {
+  margin: 0.6rem 0 2rem 0;
+}
+
+.product__info-container .product-elrey__qty-label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.product__info-container .product-elrey__qty-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  height: 4.2rem;
+  min-height: 4.2rem;
+  width: fit-content;
+}
+
+.product__info-container .product-elrey__qty-stepper .quantity__button {
+  width: 3.6rem;
+  min-width: 3.6rem;
+  height: 100%;
+  background-color: #ffffff;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #475569;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.product__info-container .product-elrey__qty-stepper .quantity__button:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.product__info-container .product-elrey__qty-stepper .quantity__button[name="plus"] {
+  border-right: 1px solid #e2e8f0;
+}
+
+.product__info-container .product-elrey__qty-stepper .quantity__button[name="minus"] {
+  border-left: 1px solid #e2e8f0;
+}
+
+.product__info-container .product-elrey__qty-stepper .quantity__button svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.product__info-container .product-elrey__qty-stepper .quantity__input {
+  width: 5.4rem;
+  height: 100%;
+  border: none;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0f172a;
+  padding: 0;
+  background-color: transparent;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.product__info-container .product-elrey__qty-stepper .quantity__input::-webkit-outer-spin-button,
+.product__info-container .product-elrey__qty-stepper .quantity__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Botones de Acción */
+.product__info-container .product-form__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: none;
+}
+
+.product__info-container .product-elrey__btn-buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 4.8rem;
+  background-color: var(--elrey-red);
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  text-decoration: none;
+  padding: 1.2rem 2.4rem;
+  box-sizing: border-box;
+}
+
+.product__info-container .product-elrey__btn-buy:hover {
+  background-color: var(--elrey-red-dark);
+  transform: translateY(-1px);
+}
+
+.product__info-container .product-elrey__btn-buy:active {
+  transform: translateY(0);
+}
+
+.product__info-container .product-elrey__btn-buy:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.product__info-container .product-elrey__btn-buy svg {
+  width: 2rem;
+  height: 2rem;
+  stroke: #ffffff;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.product__info-container .product-elrey__btn-service {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 4.8rem;
+  background-color: var(--elrey-dark-gray);
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  text-decoration: none;
+  padding: 1.2rem 2.4rem;
+  box-sizing: border-box;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.product__info-container .product-elrey__btn-service:hover {
+  background-color: var(--elrey-dark-gray-hover);
+  transform: translateY(-1px);
+}
+
+.product__info-container .product-elrey__btn-service:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   5. Sección Inferior: Descripción del Producto
+   ========================================================================== */
+
+.product-elrey__desc-section {
+  margin-top: 5.6rem;
+  padding-top: 2rem;
+  width: 100%;
+}
+
+.product-elrey__desc-header {
+  margin-bottom: 2.8rem;
+}
+
+.product-elrey__desc-heading {
+  font-size: 2.0rem;
+  font-weight: 800;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0 0 1.2rem 0;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+}
+
+@media screen and (min-width: 750px) {
+  .product-elrey__desc-heading {
+    font-size: 2.2rem;
+  }
+}
+
+.product-elrey__desc-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  background-color: var(--elrey-red);
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.product-elrey__desc-brand {
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.product-elrey__desc-redline {
+  height: 0.2rem;
+  background-color: var(--elrey-red);
+  width: 100%;
+}
+
+/* Tipografía de la Descripción */
+.product-elrey__desc-content {
+  font-size: 1.5rem;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.product-elrey__desc-lead {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 1.6rem 0;
+  line-height: 1.5;
+}
+
+.product-elrey__desc-p {
+  font-size: 1.5rem;
+  color: #475569;
+  line-height: 1.7;
+  margin: 0 0 2.4rem 0;
+}
+
+.product-elrey__desc-subheading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 2.4rem 0 1.2rem 0;
+}
+
+.product-elrey__desc-list,
+.product-elrey__desc-specs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.4rem 0;
+}
+
+.product-elrey__desc-list li,
+.product-elrey__desc-specs li {
+  margin-bottom: 0.8rem;
+  font-size: 1.45rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.product-elrey__desc-list li strong,
+.product-elrey__desc-specs li strong {
+  color: #1e293b;
+  font-weight: 600;
+}

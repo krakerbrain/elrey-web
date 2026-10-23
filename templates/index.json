@@ -1,20 +1,5 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "navigation_bar": {
-      "type": "navigation-bar",
-      "settings": {
-        "menu": "main-menu"
-      }
-    },
     "tire_finder_hero": {
       "type": "tire-finder-hero",
       "settings": {
@@ -37,7 +22,7 @@
           "settings": {
             "icon": "shipping",
             "title": "Envío Gratis",
-            "description": "Despacho sin costo a todo Chile en pedidos seleccionados."
+            "description": "En compras desde $500.00"
           }
         },
         "badge_wrench": {
@@ -45,15 +30,15 @@
           "settings": {
             "icon": "wrench",
             "title": "Instalación en Taller",
-            "description": "Montaje e instalación profesional incluida en nuestro taller en Quilpué."
+            "description": "Montaje incluido en Quilpué"
           }
         },
         "badge_shield": {
           "type": "badge",
           "settings": {
             "icon": "shield",
-            "title": "Garantía",
-            "description": "Todos nuestros neumáticos cuentan con garantía de fábrica respaldada."
+            "title": "Garantía Oficial",
+            "description": "100% respaldo de fábrica"
           }
         },
         "badge_lock": {
@@ -61,7 +46,7 @@
           "settings": {
             "icon": "lock",
             "title": "Compra Segura",
-            "description": "Pago 100% protegido con cifrado SSL. Tu información siempre segura."
+            "description": "Pago protegido cifrado SSL"
           }
         }
       },
@@ -79,15 +64,190 @@
         "title": "Neumáticos Destacados",
         "subtitle": "Los mejores precios con instalación incluida",
         "collection": "ofertas-del-mes",
-        "products_limit": 4,
+        "products_limit": 12,
         "show_view_all": true
+      }
+    },
+    "location_schedule": {
+      "type": "location-schedule",
+      "settings": {
+        "show_tread_border": true,
+        "badge_text": "ENCUÉNTRANOS",
+        "heading_line_1": "Visítanos",
+        "heading_line_2": "en Quilpué",
+        "description": "Estamos listos para ayudarte con tus neumáticos y servicios automotrices.",
+        "address_title": "Cumming 1564,",
+        "address_subtitle": "Quilpué, Valparaíso, Chile",
+        "hours_title": "Horarios de atención",
+        "hours_line_1": "Lunes a Viernes 9:00 - 19:00",
+        "hours_line_2": "Sábado 9:00 - 14:00",
+        "button_label": "¿CÓMO LLEGAR?",
+        "button_link": "https://www.google.com/maps/dir/?api=1&destination=Cumming+1564%2C+Quilpu%C3%A9%2C+Valpara%C3%ADso%2C+Chile",
+        "map_embed_url": "https://maps.google.com/maps?q=Cumming+1564%2C+Quilpu%C3%A9%2C+Valpara%C3%ADso%2C+Chile&t=&z=16&ie=UTF8&iwloc=&output=embed"
+      }
+    },
+    "our_services": {
+      "type": "our-services",
+      "blocks": {
+        "service_suspension": {
+          "type": "service",
+          "settings": {
+            "icon": "suspension",
+            "badge_title": "SUSPENSIÓN",
+            "description": "Amortiguadores, espirales y reparación"
+          }
+        },
+        "service_frenos": {
+          "type": "service",
+          "settings": {
+            "icon": "brakes",
+            "badge_title": "FRENOS",
+            "description": "Pastillas, discos y mantención completa"
+          }
+        },
+        "service_instalacion": {
+          "type": "service",
+          "settings": {
+            "icon": "balance",
+            "badge_title": "INSTALACIÓN Y BALANCEO",
+            "description": "Montaje, balanceo y válvulas incluidas en la compra"
+          }
+        }
+      },
+      "block_order": [
+        "service_suspension",
+        "service_frenos",
+        "service_instalacion"
+      ],
+      "settings": {
+        "title": "NUESTROS SERVICIOS",
+        "padding_top": 60,
+        "padding_bottom": 72
+      }
+    },
+    "reviews_carousel": {
+      "type": "reviews-carousel",
+      "blocks": {
+        "review_carlos": {
+          "type": "review",
+          "settings": {
+            "author_name": "Carlos Jose",
+            "author_badge": "Local guide",
+            "rating": 5,
+            "date": "Hace 10 meses",
+            "text": "A final del 2025 me alineó el coche y me dijo que volviese a los 3000kms (19 enero 26) para verificar si todo seguía en su sitio. Reajustó (sin coste) ligeramente la convergencia y ahora está PERFECTO. Muy recomendable."
+          }
+        },
+        "review_rodrigo": {
+          "type": "review",
+          "settings": {
+            "author_name": "Rodrigo Morales",
+            "author_badge": "Cliente verificado",
+            "rating": 5,
+            "date": "Hace 2 meses",
+            "text": "Excelente atención y rapidez. Compré 4 neumáticos online con instalación en el taller de Quilpué. El balanceo y montaje quedaron impecables. 100% recomendados."
+          }
+        },
+        "review_maria": {
+          "type": "review",
+          "settings": {
+            "author_name": "María Fernanda P.",
+            "author_badge": "Local guide",
+            "rating": 5,
+            "date": "Hace 4 meses",
+            "text": "Muy profesionales y honestos. Me revisaron los frenos y la suspensión antes de hacer el viaje de vacaciones. Da gusto encontrar talleres de confianza con tan buena disposición."
+          }
+        },
+        "review_alejandro": {
+          "type": "review",
+          "settings": {
+            "author_name": "Alejandro Silva",
+            "author_badge": "Cliente verificado",
+            "rating": 5,
+            "date": "Hace 6 meses",
+            "text": "Los mejores precios en neumáticos de Quilpué y la V Región. Muy puntuales con los tiempos y el personal sabe muchísimo de mecánica rápida."
+          }
+        }
+      },
+      "block_order": [
+        "review_carlos",
+        "review_rodrigo",
+        "review_maria",
+        "review_alejandro"
+      ],
+      "settings": {
+        "title": "RESEÑAS",
+        "score_value": "4.8/5",
+        "score_count": "148",
+        "button_text": "DEJANOS TU OPINIÓN",
+        "button_link": "https://maps.google.com/?q=Neumaticos+El+Rey+Quilpue",
+        "autoplay": true,
+        "autoplay_delay": 6000,
+        "padding_top": 64,
+        "padding_bottom": 72
+      }
+    },
+    "about_why_us": {
+      "type": "about-why-us",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "text": "3 años de crecimiento en el rubro"
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "text": "Atención personalizada y asesoría honesta"
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "text": "Precio justo y trato directo"
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "text": "Productos de calidad y servicio confiable"
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "text": "Ubicados en Quilpué, fácil acceso"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5"
+      ],
+      "settings": {
+        "top_subtitle": "SOMOS NEUMÁTICOS EL REY",
+        "top_heading": "COMPROMETIDOS CON TU SEGURIDAD Y TU VEHÍCULO",
+        "top_text": "Trabajamos cada día para entregarte productos de calidad, atención personalizada y precios justos. Honestidad, cercanía y responsabilidad en cada servicio.",
+        "button_label": "CONÓCENOS MÁS",
+        "button_link": "",
+        "bottom_heading_line_1": "¿POR QUÉ ELEGIR",
+        "bottom_heading_line_2": "NEUMÁTICOS EL REY?",
+        "padding_top": 64,
+        "padding_bottom": 0
       }
     }
   },
   "order": [
-    "navigation_bar",
     "tire_finder_hero",
     "trust_badges",
-    "featured_tires"
+    "featured_tires",
+    "location_schedule",
+    "our_services",
+    "reviews_carousel",
+    "about_why_us"
   ]
 }

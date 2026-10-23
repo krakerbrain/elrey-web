@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Our Services Section (Nuestros Servicios - Neumáticos El Rey)
+   Cumple estrictamente con .gemini/rules.md:
+   - CERO !important
+   - Escala REM 1rem = 10px (Dawn standard)
+   - Variables de color del sistema
+   - Estilos estrictamente acotados a .our-services
+   ========================================================================== */
+
+.our-services {
+  position: relative;
+  background-color: #ffffff;
+  padding-top: var(--services-pt, 6rem);
+  padding-bottom: var(--services-pb, 7rem);
+  font-family: var(--font-body-family, sans-serif);
+}
+
+.our-services__inner {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   HEADER CON TIRA NEGRA Y ROJA (Estilo featured-tires__ribbon-black)
+   -------------------------------------------------------------------------- */
+.our-services__header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 3.6rem;
+}
+
+.our-services__ribbon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  filter: drop-shadow(4px 4px 0 var(--elrey-red, #e31c24));
+  margin-bottom: 0.8rem;
+}
+
+/* Tira de respaldo roja con corte diagonal */
+.our-services__ribbon-red {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background-color: var(--elrey-red, #e31c24);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
+  z-index: 1;
+}
+
+/* Tira negra principal con corte diagonal */
+.our-services__ribbon-black {
+  position: relative;
+  background-color: #000000;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
+  padding: 1.1rem 4.4rem 1.1rem 2.4rem;
+  z-index: 2;
+}
+
+.our-services__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+/* --------------------------------------------------------------------------
+   SLIDER / GRID DE CARDS
+   -------------------------------------------------------------------------- */
+.our-services__slider-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.our-services__slider {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.8rem;
+  align-items: stretch;
+}
+
+/* --------------------------------------------------------------------------
+   CARD DE SERVICIO
+   -------------------------------------------------------------------------- */
+.services-card {
+  position: relative;
+  background-color: #000000;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12), 0 3px 6px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.services-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18), 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Enlace envolvente opcional si la card tiene link */
+.services-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Contenedor superior para imagen / placeholder */
+.services-card__media {
+  position: relative;
+  width: 100%;
+  height: 24rem;
+  background-color: #1a1a1a;
+  overflow: hidden;
+}
+
+.services-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.services-card:hover .services-card__image {
+  transform: scale(1.05);
+}
+
+/* Placeholder cuando aún no se ha subido una imagen */
+.services-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, #222933 0%, #11151c 100%);
+  color: #94a3b8;
+  padding: 2rem;
+  user-select: none;
+}
+
+.services-card__placeholder-icon {
+  width: 3.6rem;
+  height: 3.6rem;
+  stroke: #64748b;
+  opacity: 0.8;
+}
+
+.services-card__placeholder-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+/* Ícono rojo en la esquina superior derecha */
+.services-card__icon-badge {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  background-color: var(--elrey-red, #e31c24);
+  border-radius: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  z-index: 3;
+  box-shadow: 0 4px 14px rgba(227, 28, 36, 0.4);
+  transition: transform 0.25s ease;
+}
+
+.services-card:hover .services-card__icon-badge {
+  transform: scale(1.08);
+}
+
+.services-card__icon-badge svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   TIRA ROJA DE TÍTULO / BADGE
+   Nace desde el borde izquierdo del card y se interpone entre la imagen y la descripción
+   -------------------------------------------------------------------------- */
+.services-card__badge-strip {
+  position: relative;
+  align-self: flex-start;
+  margin-top: -2.2rem;
+  z-index: 4;
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  padding: 1.1rem 3.4rem 1.1rem 2.4rem;
+  min-width: 55%;
+  max-width: 88%;
+  border-radius: 0 0.4rem 0.4rem 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  display: inline-flex;
+  align-items: center;
+}
+
+.services-card__badge-text {
+  font-size: 1.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: #ffffff;
+  display: block;
+}
+
+/* Contenido inferior con fondo negro */
+.services-card__body {
+  background-color: #000000;
+  padding: 2.2rem 2.4rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-grow: 1;
+}
+
+/* Descripción del servicio */
+.services-card__description {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   DOTS DE PAGINACIÓN / INDICADORES INFERIORES
+   -------------------------------------------------------------------------- */
+.our-services__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 3.2rem;
+}
+
+.our-services__dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: #000000;
+  opacity: 0.25;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.our-services__dot:hover {
+  opacity: 0.6;
+}
+
+.our-services__dot.is-active {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (Tablets y Móviles)
+   -------------------------------------------------------------------------- */
+@media (max-width: 989px) {
+  .our-services__slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 2rem;
+    padding-bottom: 1.2rem;
+    scrollbar-width: none;
+  }
+
+  .our-services__slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .services-card {
+    flex: 0 0 calc(50% - 1rem);
+    min-width: 26rem;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 749px) {
+  .our-services {
+    padding-top: calc(var(--services-pt, 6rem) * 0.75);
+    padding-bottom: calc(var(--services-pb, 7rem) * 0.75);
+  }
+
+  .our-services__header {
+    margin-bottom: 2.8rem;
+  }
+
+  .our-services__ribbon-black {
+    padding: 0.9rem 3.4rem 0.9rem 1.8rem;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.4rem) 100%, 0 100%);
+  }
+
+  .our-services__ribbon-red {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.4rem) 100%, 0 100%);
+  }
+
+  .our-services__title {
+    font-size: 1.6rem;
+  }
+
+  .services-card {
+    flex: 0 0 82%;
+    min-width: 24rem;
+    scroll-snap-align: center;
+  }
+
+  .services-card__media {
+    height: 20rem;
+  }
+
+  .services-card__badge-strip {
+    margin-top: -1.8rem;
+    padding: 0.9rem 2.6rem 0.9rem 1.8rem;
+    min-width: 60%;
+    border-radius: 0 0.3rem 0.3rem 0;
+  }
+
+  .services-card__badge-text {
+    font-size: 1.45rem;
+  }
+
+  .services-card__body {
+    padding: 1.8rem 2rem 2.2rem;
+  }
+
+  .services-card__description {
+    font-size: 1.35rem;
+  }
+}

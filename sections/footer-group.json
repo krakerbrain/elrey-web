@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "name": "t:sections.footer.name",
   "type": "footer",
@@ -14,39 +5,21 @@
     "footer-elrey": {
       "type": "footer-elrey",
       "settings": {
-        "map_url": "https://maps.google.com/maps?q=Cumming+1554%2C+Quilpu%C3%A9%2C+Valpara%C3%ADso%2C+Chile&output=embed&hl=es",
-        "eyebrow": "Somos Neumáticos El Rey",
-        "heading": "Comprometidos con tu seguridad",
-        "heading_highlight": "y tu vehículo",
-        "description": "Más de 20 años brindando soluciones en neumáticos, llantas y servicios de mantenimiento vehicular. Calidad garantizada, atención personalizada y los mejores precios del mercado.",
-        "cta_label": "Conócenos más",
-        "phone": "949 877 603",
-        "whatsapp": "+56927078803",
-        "email": "",
-        "address": "Cumming 1554, Quilpué, Valparaíso",
-        "copyright_text": "Todos los derechos reservados."
-      }
-    },
-    "footer": {
-      "type": "footer",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "newsletter_enable": false,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "description": "Compra online e instala en Quilpué. Neumáticos, servicios y atención honesta para tu seguridad.",
+        "address_line1": "Cumming 1554, 2430000",
+        "address_line2": "Quilpué, Valparaíso, Chile",
+        "phone": "+56 9 4987 7603",
+        "hours_line1": "Lunes a Viernes 9:00 - 19:00 /",
+        "hours_line2": "Sábado 9:00 - 14:00",
+        "menu_1_heading": "ENLACES",
+        "menu_2_heading": "SERVICIO AL CLIENTE",
+        "menu_3_heading": "TIENDA",
+        "padding_top": 56,
+        "padding_bottom": 48
       }
     }
   },
   "order": [
-    "footer-elrey",
-    "footer"
+    "footer-elrey"
   ]
 }

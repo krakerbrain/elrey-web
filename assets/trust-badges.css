@@ -1,91 +1,140 @@
-/* =============================================
-   Trust Badges Section
-   ============================================= */
+/* ==========================================================================
+   Trust Badges Strip (Tira semi-superpuesta sobre el Hero)
+   Cumple estrictamente con .gemini/rules.md:
+   - CERO !important
+   - Escala REM 1rem = 10px
+   ========================================================================== */
 
-.trust-badges {
-  background-color: #f3f4f6;
-  padding: 48px 24px;
+.trust-badges-strip-wrapper {
+  position: relative;
+  z-index: 15;
+  margin-top: -4.5rem;
+  margin-bottom: 3.5rem;
+  padding: 0 1.5rem;
 }
 
-.trust-badges__container {
-  max-width: 1200px;
-  margin: 0 auto;
+.trust-badges-strip {
+  background: linear-gradient(145deg, #1f232b 0%, #15181e 100%);
+  border: none;
+  border-radius: 1.2rem;
+  box-shadow: none;
+  padding: 2.2rem 3rem;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 32px 24px;
+  gap: 2.4rem;
+  box-sizing: border-box;
 }
 
-/* ---- Single card ---- */
-.trust-badge {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 0; /* no background, no border */
-}
-
-/* ---- Icon column ---- */
-.trust-badge__icon {
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
+/* Item individual */
+.trust-badge-item {
   display: flex;
   align-items: center;
+  gap: 1.8rem;
+  position: relative;
+}
+
+/* Divisor vertical sutil entre items en escritorio */
+.trust-badge-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -1.2rem;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Iconos Outline Grandes sin fondo */
+.trust-badge-item__icon {
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  background: #e5e7eb;
-  border-radius: 12px;
-  color: #dc2626;
-  transition: background 0.25s ease, transform 0.25s ease;
+  background: transparent;
+  color: #ffffff;
+  transition: transform 0.25s ease, color 0.25s ease;
 }
 
-.trust-badge:hover .trust-badge__icon {
-  background: #fecaca;
-  transform: scale(1.08);
+.trust-badge-item:hover .trust-badge-item__icon {
+  transform: translateY(-2px);
+  color: #f1f5f9;
 }
 
-.trust-badge__icon svg {
-  width: 26px;
-  height: 26px;
-  fill: #dc2626;
-  transition: fill 0.25s ease;
+.trust-badge-item__icon svg {
+  width: 3.6rem;
+  height: 3.6rem;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  display: block;
 }
 
-/* ---- Text column ---- */
-.trust-badge__body {
+/* Textos resumidos */
+.trust-badge-item__content {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.3rem;
+  min-width: 0;
 }
 
-.trust-badge__title {
+.trust-badge-item__title {
   margin: 0;
-  font-size: 1.6rem; /* 16px */
+  font-size: 1.45rem;
   font-weight: 700;
-  color: #111827;
-  line-height: 1.3;
+  color: #ffffff;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.trust-badge__desc {
+.trust-badge-item__desc {
   margin: 0;
-  font-size: 1.4rem; /* 14px */
-  color: #6b7280;
-  line-height: 1.55;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #cbd5e1;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* ---- Responsive ---- */
-@media (max-width: 900px) {
-  .trust-badges__container {
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 1024px) {
+  .trust-badges-strip {
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px 20px;
+    gap: 2.4rem 2rem;
+    padding: 2rem;
+  }
+
+  .trust-badge-item:nth-child(2n)::after {
+    display: none;
   }
 }
 
-@media (max-width: 500px) {
-  .trust-badges {
-    padding: 36px 16px;
+@media screen and (max-width: 640px) {
+  .trust-badges-strip-wrapper {
+    margin-top: -3.5rem;
+    padding: 0 1.2rem;
   }
 
-  .trust-badges__container {
+  .trust-badges-strip {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 1.6rem;
+    padding: 1.8rem;
+  }
+
+  .trust-badge-item::after {
+    display: none;
+  }
+
+  .trust-badge-item__title,
+  .trust-badge-item__desc {
+    white-space: normal;
   }
 }

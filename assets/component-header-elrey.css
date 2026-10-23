@@ -1,0 +1,401 @@
+/* ==========================================================================
+   CABECERA NEUMÁTICOS EL REY (Topbar + Header Buscador + Navbar)
+   Cumple estrictamente con .gemini/rules.md:
+   - CERO !important
+   - Escala REM 1rem = 10px
+   - Variables de color
+   ========================================================================== */
+
+:root {
+  --elrey-red: #e31c24;
+  --elrey-red-dark: #c5161d;
+  --elrey-black: #000000;
+  --elrey-dark-gray: #1a1a1a;
+  --elrey-border-gray: #d1d5db;
+  --elrey-text-muted: #64748b;
+  --elrey-text-dark: #1e293b;
+}
+
+html {
+  font-size: 62.5%; /* 62.5% de 16px = 10px base: 1rem = 10px exactos */
+}
+
+/* --------------------------------------------------------------------------
+   1. TOPBAR
+   -------------------------------------------------------------------------- */
+.elrey-topbar {
+  background-color: var(--elrey-black);
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.elrey-topbar__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: nowrap;
+}
+
+.elrey-topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.elrey-topbar__item--link:hover {
+  color: #fca5a5;
+}
+
+.elrey-topbar__badge-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  min-width: 2.2rem;
+  border-radius: 50%;
+  background-color: var(--elrey-red);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.elrey-topbar__badge-icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
+
+@media screen and (max-width: 989px) {
+  .elrey-topbar {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .elrey-topbar::-webkit-scrollbar {
+    display: none;
+  }
+  .elrey-topbar__container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    min-width: max-content;
+    gap: 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. HEADER PRINCIPAL (LOGO + BUSCADOR + ACCIONES)
+   -------------------------------------------------------------------------- */
+.elrey-main-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1.4rem 0;
+}
+
+.elrey-main-header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+/* Slot del Logo */
+.elrey-main-header__logo-slot {
+  flex: 0 1 36rem;
+  max-width: 40rem;
+  min-width: 25rem;
+  display: flex;
+  align-items: center;
+}
+
+.elrey-main-header__logo-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-decoration: none;
+}
+
+.elrey-main-header__logo-img {
+  display: block;
+  width: 65%;
+  height: auto;
+  max-height: 9.2rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.elrey-main-header__logo-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 8rem;
+  border: 2px dashed #cbd5e1;
+  border-radius: 0.6rem;
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0 1.5rem;
+}
+
+/* Slot del Buscador Segmentado */
+.elrey-main-header__search-slot {
+  flex: 1;
+  max-width: 54rem;
+  margin: 0 auto;
+}
+
+.elrey-tire-search {
+  display: flex;
+  align-items: stretch;
+  background-color: #ffffff;
+  border: 1px solid var(--elrey-border-gray);
+  border-radius: 0.8rem;
+  height: 4.8rem;
+  box-sizing: border-box;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.elrey-tire-search:focus-within {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 2px rgba(227, 28, 36, 0.15);
+}
+
+.elrey-tire-search__field {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  height: 100%;
+}
+
+.elrey-tire-search__select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 2.8rem 0 1.6rem;
+  font-size: 1.5rem;
+  color: var(--elrey-text-dark);
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  box-sizing: border-box;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.elrey-tire-search__chevron {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--elrey-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elrey-tire-search__chevron svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke: currentColor;
+}
+
+.elrey-tire-search__divider {
+  width: 1px;
+  height: 2.8rem;
+  background-color: #e2e8f0;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.elrey-tire-search__button {
+  background-color: var(--elrey-red);
+  color: #ffffff;
+  border: 1px solid var(--elrey-red);
+  border-radius: 0 0.8rem 0.8rem 0;
+  margin: -1px -1px -1px 0;
+  width: 5.6rem;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.elrey-tire-search__button:hover {
+  background-color: var(--elrey-red-dark);
+  border-color: var(--elrey-red-dark);
+}
+
+.elrey-tire-search__button svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  stroke: #ffffff;
+}
+
+/* Slot de Acciones (Usuario y Carrito) */
+.elrey-main-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  flex-shrink: 0;
+}
+
+.elrey-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s ease;
+  padding: 0.4rem;
+}
+
+.elrey-action-btn:hover {
+  color: var(--elrey-red);
+}
+
+.elrey-action-btn svg {
+  width: 2.8rem;
+  height: 2.8rem;
+  stroke: currentColor;
+}
+
+.elrey-cart-badge {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.4rem;
+  background-color: var(--elrey-red);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.3rem;
+  border: 2px solid #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   3. NAVBAR (BARRA INFERIOR DE NAVEGACIÓN)
+   -------------------------------------------------------------------------- */
+.elrey-navbar {
+  background-color: var(--elrey-black);
+  border-bottom: 3px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.elrey-navbar__container {
+  display: flex;
+  align-items: center;
+}
+
+.elrey-nav {
+  width: 100%;
+}
+
+.elrey-nav__list {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  width: 100%;
+}
+
+.elrey-nav__item {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex: 1;
+}
+
+.elrey-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1.4rem 1.6rem;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.elrey-nav__link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Estado activo y destacado: Fondo rojo con borde solicitado */
+.elrey-nav__link--active,
+.elrey-nav__link--featured {
+  background-color: var(--elrey-red);
+  color: #ffffff;
+  border-radius: 0rem 0.8rem 0.8rem 0;
+}
+
+.elrey-nav__link--active:hover,
+.elrey-nav__link--featured:hover {
+  background-color: var(--elrey-red-dark);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE (MÓVIL Y TABLET)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 989px) {
+  .elrey-navbar {
+    display: none;
+  }
+
+  .elrey-main-header__container {
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+
+  .elrey-main-header__search-slot {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .elrey-main-header__logo-slot {
+    order: 2;
+  }
+
+  .elrey-main-header__actions {
+    order: 2;
+  }
+}

@@ -1,0 +1,259 @@
+{{ 'our-services.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'our-services.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #OurServices-{{ section.id }} {
+    --services-pt: {{ section.settings.padding_top }}px;
+    --services-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<section id="OurServices-{{ section.id }}" class="our-services" data-section-id="{{ section.id }}">
+  <div class="our-services__inner">
+
+    <!-- Header con Tira Negra y Roja cortadas en Diagonal (Mismo estilo featured-tires__ribbon-black) -->
+    <div class="our-services__header">
+      <div class="our-services__ribbon-wrapper">
+        <div class="our-services__ribbon-red" aria-hidden="true"></div>
+        <div class="our-services__ribbon-black">
+          <h2 class="our-services__title">{{ section.settings.title | default: 'NUESTROS SERVICIOS' | upcase }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carrusel / Grid de Servicios -->
+    <div class="our-services__slider-wrapper">
+      <ul id="OurServicesSlider-{{ section.id }}" class="our-services__slider" role="list" data-services-slider>
+        {%- for block in section.blocks -%}
+          <li class="services-card" {{ block.shopify_attributes }} data-card-index="{{ forloop.index0 }}">
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="services-card__link">
+            {%- endif -%}
+
+            <!-- Media: Imagen o Placeholder con texto "IMAGEN" -->
+            <div class="services-card__media">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 800
+                  | image_tag:
+                    loading: 'lazy',
+                    class: 'services-card__image',
+                    alt: block.settings.badge_title
+                }}
+              {%- else -%}
+                <div class="services-card__placeholder">
+                  <svg class="services-card__placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span class="services-card__placeholder-text">IMAGEN</span>
+                </div>
+              {%- endif -%}
+
+              <!-- Ícono Badge Rojo en la esquina superior derecha -->
+              <div class="services-card__icon-badge" aria-hidden="true">
+                {%- case block.settings.icon -%}
+                  {%- when 'suspension' -%}
+                    <!-- Ícono de Suspensión / Espiral / Amortiguador -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2v2"></path>
+                      <path d="M7 6h10"></path>
+                      <path d="M16 6 8 9.5 16 13 8 16.5 16 20"></path>
+                      <path d="M7 20h10"></path>
+                      <path d="M12 20v2"></path>
+                    </svg>
+
+                  {%- when 'brakes' -%}
+                    <!-- Ícono de Freno de Disco y Cáliper -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <circle cx="12" cy="12" r="3.5"></circle>
+                      <circle cx="12" cy="6" r="1" fill="currentColor"></circle>
+                      <circle cx="12" cy="18" r="1" fill="currentColor"></circle>
+                      <circle cx="6" cy="12" r="1" fill="currentColor"></circle>
+                      <circle cx="18" cy="12" r="1" fill="currentColor"></circle>
+                      <path d="M15.5 3.5a9.5 9.5 0 0 1 5 5"></path>
+                    </svg>
+
+                  {%- when 'balance' -%}
+                    <!-- Ícono de Instalación y Balanceo de Neumático -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                      <line x1="12" y1="3" x2="12" y2="8"></line>
+                      <line x1="12" y1="16" x2="12" y2="21"></line>
+                      <line x1="3" y1="12" x2="8" y2="12"></line>
+                      <line x1="16" y1="12" x2="21" y2="12"></line>
+                    </svg>
+
+                  {%- when 'custom' -%}
+                    {%- if block.settings.custom_icon_svg != blank -%}
+                      {{ block.settings.custom_icon_svg }}
+                    {%- else -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                      </svg>
+                    {%- endif -%}
+                {%- endcase -%}
+              </div>
+            </div>
+
+            <!-- Tira de Título / Badge: nace del borde izquierdo y se interpone entre la imagen y la descripción -->
+            {%- if block.settings.badge_title != blank -%}
+              <div class="services-card__badge-strip">
+                <span class="services-card__badge-text">{{ block.settings.badge_title | newline_to_br }}</span>
+              </div>
+            {%- endif -%}
+
+            <!-- Cuerpo de la Card con Descripción -->
+            <div class="services-card__body">
+              {%- if block.settings.description != blank -%}
+                <p class="services-card__description">{{ block.settings.description }}</p>
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.link != blank -%}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <!-- Indicadores / Dots de navegación -->
+    {%- if section.blocks.size > 1 -%}
+      <div class="our-services__dots" data-services-dots role="tablist" aria-label="Navegación de servicios">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="our-services__dot{% if forloop.first %} is-active{% endif %}"
+            role="tab"
+            aria-label="Servicio {{ forloop.index }} de {{ section.blocks.size }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-dot-index="{{ forloop.index0 }}"
+          ></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nuestros Servicios",
+  "tag": "section",
+  "class": "section section-our-services",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título de la sección",
+      "default": "NUESTROS SERVICIOS"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding superior",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding inferior",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Servicio",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen del servicio"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícono superior derecho",
+          "options": [
+            { "value": "suspension", "label": "Suspensión (Amortiguador/Espiral)" },
+            { "value": "brakes", "label": "Frenos (Disco/Pastillas)" },
+            { "value": "balance", "label": "Instalación y Balanceo" },
+            { "value": "custom", "label": "Ícono personalizado (SVG)" }
+          ],
+          "default": "suspension"
+        },
+        {
+          "type": "html",
+          "id": "custom_icon_svg",
+          "label": "SVG personalizado (si seleccionó 'personalizado')"
+        },
+        {
+          "type": "text",
+          "id": "badge_title",
+          "label": "Etiqueta / Título del servicio",
+          "default": "SUSPENSIÓN"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Descripción del servicio",
+          "default": "Amortiguadores, espirales y reparación"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Enlace del servicio (opcional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nuestros Servicios",
+      "blocks": [
+        {
+          "type": "service",
+          "settings": {
+            "icon": "suspension",
+            "badge_title": "SUSPENSIÓN",
+            "description": "Amortiguadores, espirales y reparación"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "icon": "brakes",
+            "badge_title": "FRENOS",
+            "description": "Pastillas, discos y mantención completa"
+          }
+        },
+        {
+          "type": "service",
+          "settings": {
+            "icon": "balance",
+            "badge_title": "INSTALACIÓN Y BALANCEO",
+            "description": "Montaje, balanceo y válvulas incluidas en la compra"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

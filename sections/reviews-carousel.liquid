@@ -1,0 +1,328 @@
+{{ 'reviews-carousel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'reviews-carousel.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #ReviewsCarousel-{{ section.id }} {
+    --reviews-pt: {{ section.settings.padding_top }}px;
+    --reviews-pb: {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<section
+  id="ReviewsCarousel-{{ section.id }}"
+  class="reviews-carousel"
+  data-section-id="{{ section.id }}"
+  data-reviews-carousel
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-autoplay-delay="{{ section.settings.autoplay_delay | default: 6000 }}"
+>
+  <div class="reviews-carousel__inner">
+    <div class="reviews-carousel__layout">
+
+      <!-- Columna Izquierda: Identidad y Puntuación General -->
+      <div class="reviews-carousel__summary">
+        <!-- Corona Roja Neumáticos El Rey -->
+        <svg class="reviews-carousel__crown-icon" viewBox="252 75 118 40" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M254.87,114.24H355a2.71,2.71,0,0,0,2.58-1.87l5.14-15.9L369,77.36a1.37,1.37,0,0,0-1.29-1.79H345.27a1.38,1.38,0,0,0-1.29.93l-4.55,13.72H324.37l4.27-12.86a1.36,1.36,0,0,0-1.29-1.79H304.9a1.36,1.36,0,0,0-1.29.93l-4.56,13.72H284.3l4.28-12.86a1.37,1.37,0,0,0-1.29-1.79H264.83a1.38,1.38,0,0,0-1.29.93L259,90.22h-.07l-2.5,7.72,0,0h0l-4.1,12.7A2.7,2.7,0,0,0,254.87,114.24Z"/>
+        </svg>
+
+        <!-- Título RESEÑAS en cursiva gruesa -->
+        <h2 class="reviews-carousel__title">
+          {{ section.settings.title | default: 'RESEÑAS' }}
+        </h2>
+
+        <!-- Calificación Promedio -->
+        <div class="reviews-carousel__score-row">
+          <span class="reviews-carousel__score-value">{{ section.settings.score_value | default: '4.8/5' }}</span>
+          {%- if section.settings.score_count != blank -%}
+            <span class="reviews-carousel__score-count">({{ section.settings.score_count | replace: '(', '' | replace: ')', '' }})</span>
+          {%- endif -%}
+        </div>
+
+        <!-- 5 Estrellas Rojas -->
+        <div class="reviews-carousel__summary-stars" aria-label="5 de 5 estrellas">
+          {%- for i in (1..5) -%}
+            <svg class="reviews-carousel__summary-star" viewBox="0 0 20 20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+          {%- endfor -%}
+        </div>
+
+        <!-- Botón Déjanos tu Opinión -->
+        {%- if section.settings.button_text != blank -%}
+          <a
+            href="{{ section.settings.button_link | default: 'https://maps.google.com/?q=Neumaticos+El+Rey+Quilpue' }}"
+            class="reviews-carousel__btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ section.settings.button_text }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <!-- Columna Derecha: Carrusel de Tarjetas -->
+      <div class="reviews-carousel__content">
+        <div class="reviews-carousel__viewport" data-reviews-viewport>
+          <ul class="reviews-carousel__track" data-reviews-track>
+            {%- for block in section.blocks -%}
+              <li
+                class="reviews-carousel__slide"
+                {{ block.shopify_attributes }}
+                data-reviews-slide
+                data-slide-index="{{ forloop.index0 }}"
+              >
+                <div class="reviews-card">
+                  <!-- Header: Autor + Corona Negra -->
+                  <div class="reviews-card__header">
+                    <div class="reviews-card__author">
+                      <div class="reviews-card__avatar-wrap">
+                        {%- if block.settings.author_image != blank -%}
+                          {{
+                            block.settings.author_image
+                            | image_url: width: 120
+                            | image_tag:
+                              loading: 'lazy',
+                              class: 'reviews-card__avatar-img',
+                              alt: block.settings.author_name
+                          }}
+                        {%- else -%}
+                          <svg class="reviews-card__avatar-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                          </svg>
+                        {%- endif -%}
+                      </div>
+
+                      <div class="reviews-card__author-meta">
+                        <span class="reviews-card__author-name">{{ block.settings.author_name | default: 'Carlos Jose' }}</span>
+                        {%- if block.settings.author_badge != blank -%}
+                          <span class="reviews-card__author-badge">{{ block.settings.author_badge }}</span>
+                        {%- endif -%}
+                      </div>
+                    </div>
+
+                    <!-- Mini Corona Negra de El Rey -->
+                    <svg class="reviews-card__crown" viewBox="252 75 118 40" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M254.87,114.24H355a2.71,2.71,0,0,0,2.58-1.87l5.14-15.9L369,77.36a1.37,1.37,0,0,0-1.29-1.79H345.27a1.38,1.38,0,0,0-1.29.93l-4.55,13.72H324.37l4.27-12.86a1.36,1.36,0,0,0-1.29-1.79H304.9a1.36,1.36,0,0,0-1.29.93l-4.56,13.72H284.3l4.28-12.86a1.37,1.37,0,0,0-1.29-1.79H264.83a1.38,1.38,0,0,0-1.29.93L259,90.22h-.07l-2.5,7.72,0,0h0l-4.1,12.7A2.7,2.7,0,0,0,254.87,114.24Z"/>
+                    </svg>
+                  </div>
+
+                  <!-- Fila de Calificación: Estrellas + Fecha -->
+                  <div class="reviews-card__rating-row">
+                    <div class="reviews-card__stars" aria-label="{{ block.settings.rating | default: 5 }} estrellas">
+                      {%- assign star_count = block.settings.rating | default: 5 -%}
+                      {%- for i in (1..star_count) -%}
+                        <svg class="reviews-card__star" viewBox="0 0 20 20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                      {%- endfor -%}
+                    </div>
+                    {%- if block.settings.date != blank -%}
+                      <span class="reviews-card__date">{{ block.settings.date }}</span>
+                    {%- endif -%}
+                  </div>
+
+                  <!-- Texto de la Reseña -->
+                  <p class="reviews-card__text">{{ block.settings.text }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+
+        <!-- Dots de Navegación -->
+        {%- if section.blocks.size > 1 -%}
+          <div class="reviews-carousel__dots" role="tablist" aria-label="Navegación de reseñas">
+            {%- for block in section.blocks -%}
+              <button
+                type="button"
+                class="reviews-carousel__dot{% if forloop.first %} is-active{% endif %}"
+                data-reviews-dot
+                data-slide-index="{{ forloop.index0 }}"
+                aria-label="Ver reseña {{ forloop.index }} de {{ section.blocks.size }}"
+                {% if forloop.first %}aria-current="true"{% endif %}
+              ></button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reseñas Google",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título Principal",
+      "default": "RESEÑAS"
+    },
+    {
+      "type": "text",
+      "id": "score_value",
+      "label": "Puntuación Promedio",
+      "default": "4.8/5"
+    },
+    {
+      "type": "text",
+      "id": "score_count",
+      "label": "Total de Reseñas",
+      "default": "148",
+      "info": "Número de opiniones que aparece entre paréntesis"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texto del Botón",
+      "default": "DEJANOS TU OPINIÓN"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Enlace del Botón",
+      "info": "Pega aquí el enlace directo a tu perfil de Google Reviews"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Reproducción automática",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "min": 3000,
+      "max": 9000,
+      "step": 500,
+      "unit": "ms",
+      "label": "Intervalo de cambio",
+      "default": 6000
+    },
+    {
+      "type": "header",
+      "content": "Espaciado de Sección"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Relleno superior",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Relleno inferior",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Reseña",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Nombre del cliente",
+          "default": "Carlos Jose"
+        },
+        {
+          "type": "text",
+          "id": "author_badge",
+          "label": "Insignia / Subtítulo",
+          "default": "Local guide",
+          "info": "Ej: Local guide, Cliente verificado"
+        },
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Foto de perfil (opcional)"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Estrellas",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Fecha o antigüedad",
+          "default": "Hace 10 meses"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texto de la reseña",
+          "default": "A final del 2025 me alineó el coche y me dijo que volviese a los 3000kms (19 enero 26) para verificar si todo seguía en su sitio. Reajustó (sin coste) ligeramente la conver-gencia y ahora está PERFECTO. Muy recomendable."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reseñas Google",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Carlos Jose",
+            "author_badge": "Local guide",
+            "rating": 5,
+            "date": "Hace 10 meses",
+            "text": "A final del 2025 me alineó el coche y me dijo que volviese a los 3000kms (19 enero 26) para verificar si todo seguía en su sitio. Reajustó (sin coste) ligeramente la conver-gencia y ahora está PERFECTO. Muy recomendable."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Rodrigo Morales",
+            "author_badge": "Cliente verificado",
+            "rating": 5,
+            "date": "Hace 2 meses",
+            "text": "Excelente atención y rapidez. Compré 4 neumáticos online con instalación en el taller de Quilpué. El balanceo y montaje quedaron impecables. 100% recomendados."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "María Fernanda P.",
+            "author_badge": "Local guide",
+            "rating": 5,
+            "date": "Hace 4 meses",
+            "text": "Muy profesionales y honestos. Me revisaron los frenos y la suspensión antes de hacer el viaje de vacaciones. Da gusto encontrar talleres de confianza con tan buena disposición."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "author_name": "Alejandro Silva",
+            "author_badge": "Cliente verificado",
+            "rating": 5,
+            "date": "Hace 6 meses",
+            "text": "Los mejores precios en neumáticos de Quilpué y la V Región. Muy puntuales con los tiempos y el personal sabe muchísimo de mecánica rápida."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
