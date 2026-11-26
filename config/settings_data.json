@@ -179,7 +179,7 @@
       },
       "scheme-4": {
         "settings": {
-          "background": "#121212",
+          "background": "#0b0b0b",
           "background_gradient": "",
           "text": "#ffffff",
           "button": "#C8102E",
@@ -251,7 +251,7 @@
         },
         "scheme-4": {
           "settings": {
-            "background": "#121212",
+            "background": "#0b0b0b",
             "background_gradient": "",
             "text": "#FFFFFF",
             "button": "#FFFFFF",

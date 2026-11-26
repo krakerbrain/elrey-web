@@ -110,14 +110,23 @@
             <ul class="footer-elrey__linklist" role="list">
               {%- if section.settings.menu_1 != blank -%}
                 {%- for link in section.settings.menu_1.links -%}
-                  <li><a href="{{ link.url }}" class="footer-elrey__link">{{ link.title }}</a></li>
+                  {%- assign footer_link_url = link.url | strip -%}
+                  {%- assign footer_link_lower = link.title | downcase | strip -%}
+                  {%- if footer_link_url == '#' or footer_link_url == '' or footer_link_url == '/' or footer_link_url == routes.root_url -%}
+                    {%- if footer_link_lower contains 'nosotros' or footer_link_lower contains 'empresa' -%}
+                      {%- assign footer_link_url = '/pages/nosotros' -%}
+                    {%- elsif footer_link_lower contains 'servicio' -%}
+                      {%- assign footer_link_url = '/pages/servicios' -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                  <li><a href="{{ footer_link_url }}" class="footer-elrey__link">{{ link.title }}</a></li>
                 {%- endfor -%}
               {%- else -%}
                 <li><a href="{{ routes.root_url }}" class="footer-elrey__link">Inicio</a></li>
                 <li><a href="{{ routes.collections_url }}/neumaticos" class="footer-elrey__link">Neumáticos</a></li>
                 <li><a href="{{ routes.collections_url }}/ofertas-del-mes" class="footer-elrey__link">Ofertas</a></li>
-                <li><a href="#nuestros-servicios" class="footer-elrey__link">Servicios</a></li>
-                <li><a href="#AboutWhyUs-about_why_us" class="footer-elrey__link">Nosotros</a></li>
+                <li><a href="/pages/servicios" class="footer-elrey__link">Servicios</a></li>
+                <li><a href="/pages/nosotros" class="footer-elrey__link">Nosotros</a></li>
                 <li><a href="/pages/contacto" class="footer-elrey__link">Contacto</a></li>
               {%- endif -%}
             </ul>

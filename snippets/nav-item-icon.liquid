@@ -1,0 +1,46 @@
+{%- comment -%}
+  Renderiza un icono SVG acorde al título o URL del ítem de navegación.
+  Uso: {% render 'nav-item-icon', title: link.title, url: link.url %}
+{%- endcomment -%}
+{%- liquid
+  assign t = title | downcase | strip
+  assign u = url | downcase | strip
+-%}
+<span class="elrey-nav__icon" aria-hidden="true">
+  {%- if t contains 'inicio' or t contains 'home' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+    </svg>
+  {%- elsif t contains 'neumatic' or t contains 'neumátic' or t contains 'catálogo' or t contains 'catalogo' or t contains 'aro' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"></circle>
+      <circle cx="12" cy="12" r="3.5"></circle>
+      <line x1="12" y1="3" x2="12" y2="8.5"></line>
+      <line x1="12" y1="15.5" x2="12" y2="21"></line>
+      <line x1="3" y1="12" x2="8.5" y2="12"></line>
+      <line x1="15.5" y1="12" x2="21" y2="12"></line>
+    </svg>
+  {%- elsif t contains 'oferta' or t contains 'promo' or t contains 'descuento' or u contains 'oferta' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+      <line x1="7" y1="7" x2="7.01" y2="7"></line>
+    </svg>
+  {%- elsif t contains 'servicio' or t contains 'taller' or t contains 'balanceo' or t contains 'instalaci' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+    </svg>
+  {%- elsif t contains 'nosotros' or t contains 'empresa' or t contains 'quienes' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 18h20v2H2z"></path>
+      <path d="M3 15l2-9 5 4 2-6 2 6 5-4 2 9H3z"></path>
+    </svg>
+  {%- elsif t contains 'contacto' or t contains 'ubica' or t contains 'ayuda' -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  {%- else -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+    </svg>
+  {%- endif -%}
+</span>

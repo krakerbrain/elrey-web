@@ -6,7 +6,7 @@
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'badge' %}
-            <div class="trust-badge-item" {{ block.shopify_attributes }}>
+            <div class="trust-badge-item{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
               <div class="trust-badge-item__icon" aria-hidden="true">
                 {% case block.settings.icon %}
                   {% when 'shipping' %}
@@ -48,6 +48,61 @@
     </div>
   </div>
 </div>
+
+<script>
+  (function() {
+    var root = document.getElementById('TrustBadges-{{ section.id }}');
+    if (!root) return;
+    var items = root.querySelectorAll('.trust-badge-item');
+    if (items.length <= 1) return;
+
+    var current = 0;
+    var timer = null;
+    var mq = window.matchMedia('(max-width: 640px)');
+
+    function show(index) {
+      items.forEach(function(item, i) {
+        item.classList.toggle('is-active', i === index);
+      });
+    }
+
+    function next() {
+      current = (current + 1) % items.length;
+      show(current);
+    }
+
+    function start() {
+      stop();
+      if (!mq.matches) {
+        show(0);
+        return;
+      }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = window.setInterval(next, 3200);
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    root.addEventListener('click', function() {
+      if (!mq.matches) return;
+      next();
+      start();
+    });
+
+    if (mq.addEventListener) {
+      mq.addEventListener('change', start);
+    } else if (mq.addListener) {
+      mq.addListener(start);
+    }
+
+    start();
+  })();
+</script>
 
 {% schema %}
 {

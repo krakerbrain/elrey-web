@@ -26,6 +26,26 @@
       {{ 'icon-close.svg' | inline_asset_content }}
     </button>
 
+    {%- if product.media.size > 1 -%}
+      <button
+        type="button"
+        class="product-media-modal__nav product-media-modal__nav--prev"
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+        data-modal-prev
+      >
+        {{ 'icon-caret.svg' | inline_asset_content }}
+      </button>
+      <button
+        type="button"
+        class="product-media-modal__nav product-media-modal__nav--next"
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+        data-modal-next
+      >
+        {{ 'icon-caret.svg' | inline_asset_content }}
+      </button>
+      <div class="product-media-modal__counter" aria-live="polite" data-modal-counter></div>
+    {%- endif -%}
+
     <div
       class="product-media-modal__content color-{{ section.settings.color_scheme }} gradient"
       role="document"

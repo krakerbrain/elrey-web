@@ -136,12 +136,21 @@ if (!customElements.get('product-form')) {
       }
 
       toggleSubmitButton(disable = true, text) {
+        const whatsappBtn = this.querySelector('.product-elrey__btn-whatsapp-soldout');
+        const dynamicCheckout = this.querySelector('.product-form__dynamic-checkout') || this.querySelector('.shopify-payment-button');
+
         if (disable) {
           this.submitButton.setAttribute('disabled', 'disabled');
           if (text) this.submitButtonText.textContent = text;
+          this.submitButton.classList.add('hidden');
+          if (whatsappBtn) whatsappBtn.classList.remove('hidden');
+          if (dynamicCheckout) dynamicCheckout.classList.add('hidden');
         } else {
           this.submitButton.removeAttribute('disabled');
           this.submitButtonText.textContent = window.variantStrings.addToCart;
+          this.submitButton.classList.remove('hidden');
+          if (whatsappBtn) whatsappBtn.classList.add('hidden');
+          if (dynamicCheckout) dynamicCheckout.classList.remove('hidden');
         }
       }
 

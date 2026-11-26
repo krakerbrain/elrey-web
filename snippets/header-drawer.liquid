@@ -29,7 +29,8 @@
                         id="HeaderDrawer-{{ link.handle }}"
                         class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active or link.current or link.active %} menu-drawer__menu-item--active{% endif %}"
                       >
-                        {{ link.title | escape }}
+                        {% render 'nav-item-icon', title: link.title, url: link.url %}
+                        <span>{{ link.title | escape }}</span>
                         <span class="svg-wrapper">
                           {{- 'icon-arrow.svg' | inline_asset_content -}}
                         </span>
@@ -120,15 +121,37 @@
                       </div>
                     </details>
                   {%- else -%}
+                    {%- liquid
+                      assign drawer_link_url = link.url | strip
+                      assign drawer_link_lower = link.title | downcase | strip
+                      if drawer_link_url == '#' or drawer_link_url == '' or drawer_link_url contains '#' or drawer_link_url == '/' or drawer_link_url == routes.root_url
+                        if drawer_link_lower contains 'nosotros' or drawer_link_lower contains 'empresa'
+                          assign drawer_link_url = '/pages/nosotros'
+                        elsif drawer_link_lower contains 'servicio'
+                          assign drawer_link_url = '/pages/servicios'
+                        elsif drawer_link_lower contains 'contacto' and drawer_link_url != '/' and drawer_link_url != routes.root_url
+                          assign drawer_link_url = '/pages/contacto'
+                        endif
+                      endif
+                      assign drawer_is_active = false
+                      if link.current or link.active
+                        assign drawer_is_active = true
+                      elsif drawer_link_url contains '/nosotros' and request.path contains '/nosotros'
+                        assign drawer_is_active = true
+                      elsif drawer_link_url contains '/servicios' and request.path contains '/servicios'
+                        assign drawer_is_active = true
+                      endif
+                    -%}
                     <a
                       id="HeaderDrawer-{{ link.handle }}"
-                      href="{{ link.url }}"
-                      class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.current or link.active %} menu-drawer__menu-item--active{% endif %}"
-                      {% if link.current %}
+                      href="{{ drawer_link_url }}"
+                      class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if drawer_is_active %} menu-drawer__menu-item--active{% endif %}"
+                      {% if drawer_is_active %}
                         aria-current="page"
                       {% endif %}
                     >
-                      {{ link.title | escape }}
+                      {% render 'nav-item-icon', title: link.title, url: drawer_link_url %}
+                      <span>{{ link.title | escape }}</span>
                     </a>
                   {%- endif -%}
                 </li>
@@ -159,7 +182,12 @@
                 {%- endif -%}
                 {%- liquid
                   if customer
-                    echo 'customer.account_fallback' | t
+                    assign drawer_customer_name = customer.first_name | default: customer.name
+                    if drawer_customer_name != blank
+                      echo 'Hola, ' | append: drawer_customer_name
+                    else
+                      echo 'customer.account_fallback' | t
+                    endif
                   else
                     echo 'customer.log_in' | t
                   endif

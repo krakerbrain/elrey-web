@@ -1,8 +1,9 @@
 {{ 'component-header-elrey.css' | asset_url | stylesheet_tag }}
+{{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'header-tire-search.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
 
-<div class="elrey-header-wrapper">
+<div class="elrey-header-wrapper header-wrapper">
   {%- comment -%} 1. TOPBAR NEGRA CON ICONOS ROJOS {%- endcomment -%}
   <div class="elrey-topbar">
     <div class="page-width elrey-topbar__container">
@@ -54,7 +55,7 @@
     <div class="page-width elrey-main-header__container">
       
       <!-- Drawer móvil a la izquierda -->
-      <div class="medium-hide large-up-hide">
+      <div class="elrey-main-header__drawer large-up-hide">
         {% render 'header-drawer' %}
       </div>
 
@@ -79,8 +80,8 @@
           <input type="hidden" name="q" id="HeaderTireQuery" value="">
 
           <!-- Select Ancho -->
-          <div class="elrey-tire-search__field">
-            <select name="ancho" id="HeaderSearchAncho" class="elrey-tire-search__select" aria-label="Selecciona Ancho">
+          <div class="elrey-tire-search__field" id="HeaderSearchAnchoWrap">
+            <select id="HeaderSearchAncho" class="elrey-tire-search__select" aria-label="Selecciona Ancho">
               <option value="">Ancho</option>
             </select>
             <span class="elrey-tire-search__chevron" aria-hidden="true">
@@ -93,8 +94,8 @@
           <div class="elrey-tire-search__divider"></div>
 
           <!-- Select Perfil -->
-          <div class="elrey-tire-search__field">
-            <select name="perfil" id="HeaderSearchPerfil" class="elrey-tire-search__select" aria-label="Selecciona Perfil">
+          <div class="elrey-tire-search__field is-disabled" id="HeaderSearchPerfilWrap">
+            <select id="HeaderSearchPerfil" class="elrey-tire-search__select" disabled aria-label="Selecciona Perfil">
               <option value="">Perfil</option>
             </select>
             <span class="elrey-tire-search__chevron" aria-hidden="true">
@@ -107,8 +108,8 @@
           <div class="elrey-tire-search__divider"></div>
 
           <!-- Select Aro -->
-          <div class="elrey-tire-search__field">
-            <select name="aro" id="HeaderSearchAro" class="elrey-tire-search__select" aria-label="Selecciona Aro">
+          <div class="elrey-tire-search__field is-disabled" id="HeaderSearchAroWrap">
+            <select id="HeaderSearchAro" class="elrey-tire-search__select" disabled aria-label="Selecciona Aro">
               <option value="">Aro</option>
             </select>
             <span class="elrey-tire-search__chevron" aria-hidden="true">
@@ -131,18 +132,25 @@
       <!-- Iconos de Cuenta y Carrito -->
       <div class="elrey-main-header__actions">
         {%- if shop.customer_accounts_enabled -%}
-          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="elrey-action-btn" aria-label="Mi Cuenta">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </a>
-        {%- else -%}
-          <a href="{{ routes.account_login_url }}" class="elrey-action-btn" aria-label="Mi Cuenta">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
+          {%- assign customer_display_name = customer.first_name | default: customer.name | default: 'Mi Cuenta' -%}
+          <a
+            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            class="elrey-action-btn{% if customer %} elrey-action-btn--logged-in{% endif %}"
+            aria-label="{%- if customer -%}Mi Cuenta ({{ customer_display_name }}){%- else -%}Iniciar sesión{%- endif -%}"
+            title="{%- if customer -%}Mi Cuenta: {{ customer_display_name }}{%- else -%}Iniciar sesión{%- endif -%}"
+          >
+            <span class="elrey-account-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              {%- if customer -%}
+                <span class="elrey-account-status-dot" aria-hidden="true"></span>
+              {%- endif -%}
+            </span>
+            {%- if customer -%}
+              <span class="elrey-account-name">Hola, {{ customer_display_name }}</span>
+            {%- endif -%}
           </a>
         {%- endif -%}
 
@@ -170,6 +178,10 @@
           {%- liquid
             assign nav_menu = section.settings.menu | default: linklists['main-menu']
             assign current_path = request.path | default: '/'
+            assign is_ofertas_path = false
+            if current_path contains 'oferta' or collection.handle contains 'oferta'
+              assign is_ofertas_path = true
+            endif
           -%}
 
           {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
@@ -177,6 +189,27 @@
               {%- liquid
                 assign link_title_upper = link.title | upcase | strip
                 assign link_url = link.url | strip
+
+                if link_url == '#' or link_url == '' or link_url contains '#'
+                  if link_title_upper contains 'NOSOTROS' or link_title_upper contains 'EMPRESA'
+                    assign link_url = '/pages/nosotros'
+                  elsif link_title_upper contains 'SERVICIO'
+                    assign link_url = '/pages/servicios'
+                  elsif link_title_upper contains 'CONTACTO'
+                    assign link_url = '/pages/contacto'
+                  endif
+                elsif link_url == '/' or link_url == routes.root_url
+                  if link_title_upper contains 'NOSOTROS' or link_title_upper contains 'EMPRESA'
+                    assign link_url = '/pages/nosotros'
+                  elsif link_title_upper contains 'SERVICIO'
+                    assign link_url = '/pages/servicios'
+                  endif
+                endif
+
+                assign is_oferta_link = false
+                if link_title_upper contains 'OFERTA' or link_url contains 'oferta'
+                  assign is_oferta_link = true
+                endif
 
                 assign is_active = false
                 if request.page_type == 'index' or current_path == '/' or current_path == routes.root_url
@@ -186,44 +219,80 @@
                       assign is_active = true
                     endif
                   endif
+                elsif is_ofertas_path
+                  # Si estamos en cualquier página o colección de ofertas:
+                  # ÚNICAMENTE se activa el enlace de Ofertas
+                  if is_oferta_link
+                    assign is_active = true
+                  endif
                 else
-                  # En páginas secundarias, verificar que la URL no sea genérica ('#' o '/') y que coincida con la ruta
-                  if link_url != '/' and link_url != routes.root_url and link_url != '#' and link_url != ''
-                    if current_path == link_url or current_path contains link_url or link.current
+                  # Si estamos en catálogo general, aros o páginas secundarias:
+                  # El enlace de Ofertas NUNCA debe marcarse activo
+                  unless is_oferta_link
+                    if link.current or current_path == link_url
+                      assign is_active = true
+                    elsif link_url contains '/nosotros' and current_path contains '/nosotros'
+                      assign is_active = true
+                    elsif link_url contains '/servicios' and current_path contains '/servicios'
+                      assign is_active = true
+                    elsif link_url contains '/contacto' and current_path contains '/contacto'
+                      assign is_active = true
+                    elsif link_url == routes.collections_url or link_url == '/collections' or link_url == '/collections/all'
+                      if request.page_type == 'collection'
+                        assign is_active = true
+                      endif
+                    elsif link.active
                       assign is_active = true
                     endif
-                  endif
+                  endunless
                 endif
               -%}
-              <li class="elrey-nav__item">
+              <li class="elrey-nav__item{% if link.links != blank %} elrey-nav__item--has-dropdown{% endif %}">
                 <a 
                   href="{{ link_url }}" 
                   class="elrey-nav__link{% if is_active %} elrey-nav__link--active{% endif %}"
                   {% if is_active %}aria-current="page"{% endif %}
                 >
-                  {{ link_title_upper }}
+                  {% render 'nav-item-icon', title: link.title, url: link_url %}
+                  <span>{{ link_title_upper }}</span>
+                  {%- if link.links != blank -%}
+                    <svg class="elrey-nav__arrow" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  {%- endif -%}
                 </a>
+                {%- if link.links != blank -%}
+                  <ul class="elrey-nav__dropdown" role="list">
+                    {%- for childlink in link.links -%}
+                      <li class="elrey-nav__dropdown-item">
+                        <a href="{{ childlink.url }}" class="elrey-nav__dropdown-link{% if childlink.current or childlink.active %} elrey-nav__dropdown-link--active{% endif %}">
+                          {{ childlink.title | escape }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
               </li>
             {%- endfor -%}
           {%- else -%}
             <!-- Menú fallback: el fondo rojo indica la sección actual -->
             <li class="elrey-nav__item">
-              <a href="{{ routes.root_url }}" class="elrey-nav__link{% if request.page_type == 'index' %} elrey-nav__link--active{% endif %}">INICIO</a>
+              <a href="{{ routes.root_url }}" class="elrey-nav__link{% if request.page_type == 'index' %} elrey-nav__link--active{% endif %}">{% render 'nav-item-icon', title: 'Inicio', url: routes.root_url %}<span>INICIO</span></a>
             </li>
             <li class="elrey-nav__item">
-              <a href="{{ routes.collections_url }}" class="elrey-nav__link{% if request.page_type == 'collection' or current_path contains '/collections' %} elrey-nav__link--active{% endif %}">NEUMÁTICOS</a>
+              <a href="{{ routes.collections_url }}" class="elrey-nav__link{% if request.page_type == 'collection' and is_ofertas_path == false %} elrey-nav__link--active{% endif %}">{% render 'nav-item-icon', title: 'Neumáticos', url: routes.collections_url %}<span>NEUMÁTICOS</span></a>
             </li>
             <li class="elrey-nav__item">
-              <a href="{{ routes.collections_url }}/ofertas" class="elrey-nav__link{% if current_path contains '/ofertas' %} elrey-nav__link--active{% endif %}">OFERTAS</a>
+              <a href="{{ routes.collections_url }}/ofertas-del-mes" class="elrey-nav__link{% if is_ofertas_path %} elrey-nav__link--active{% endif %}">{% render 'nav-item-icon', title: 'Ofertas', url: '/collections/ofertas-del-mes' %}<span>OFERTAS</span></a>
             </li>
             <li class="elrey-nav__item">
-              <a href="/pages/servicios" class="elrey-nav__link{% if current_path contains '/servicios' %} elrey-nav__link--active{% endif %}">SERVICIOS</a>
+              <a href="/pages/servicios" class="elrey-nav__link{% if current_path contains '/servicios' %} elrey-nav__link--active{% endif %}">{% render 'nav-item-icon', title: 'Servicios', url: '/pages/servicios' %}<span>SERVICIOS</span></a>
             </li>
             <li class="elrey-nav__item">
-              <a href="/pages/nosotros" class="elrey-nav__link{% if current_path contains '/nosotros' %} elrey-nav__link--active{% endif %}">NOSOTROS</a>
+              <a href="/pages/nosotros" class="elrey-nav__link{% if current_path contains '/nosotros' %} elrey-nav__link--active{% endif %}">{% render 'nav-item-icon', title: 'Nosotros', url: '/pages/nosotros' %}<span>NOSOTROS</span></a>
             </li>
             <li class="elrey-nav__item">
-              <a href="/pages/contacto" class="elrey-nav__link{% if current_path contains '/contacto' %} elrey-nav__link--active{% endif %}">CONTACTO</a>
+              <a href="/pages/contacto" class="elrey-nav__link{% if current_path contains '/contacto' %} elrey-nav__link--active{% endif %}">{% render 'nav-item-icon', title: 'Contacto', url: '/pages/contacto' %}<span>CONTACTO</span></a>
             </li>
           {%- endif -%}
         </ul>

@@ -1,0 +1,384 @@
+{% comment %}
+  Renders the Tires Catalog layout:
+  - Left: 3-column grid of tire cards (using card-product snippet)
+  - Right: Filter sidebar (Tipo de producto, Marca o modelo, Disponibilidad, Ancho, Aro, Perfil)
+
+  Accepts:
+  - target_collection: {Object} Collection object (e.g. collection or collections['all'])
+  - section_id: {String} Section ID
+  - heading_title: {String} Optional heading override
+{% endcomment %}
+
+{%- liquid
+  assign active_collection = target_collection | default: collections['all']
+  assign display_title = heading_title | default: active_collection.title | default: 'Todos los Neumáticos'
+  if active_collection.handle == 'all' or display_title == 'Products' or display_title == 'Productos'
+    assign display_title = 'Todos los Neumáticos'
+  endif
+-%}
+
+{%- paginate active_collection.products by 48 -%}
+  <div
+    class="tires-catalog"
+    data-tires-catalog
+    data-section-id="{{ section_id }}"
+    data-collection-url="{{ active_collection.url | default: '/collections/all' }}"
+    data-current-page="{{ paginate.current_page }}"
+    data-total-pages="{{ paginate.pages }}"
+  >
+    <div class="tires-catalog__container">
+      <!-- Barra superior: Título, Conteo, Ordenar y Botón Filtrar (móvil) -->
+      <div class="tires-catalog__topbar">
+        <div class="tires-catalog__title-group">
+          <h1 class="tires-catalog__heading">{{ display_title | escape }}</h1>
+          <p class="tires-catalog__count" data-catalog-count role="status">
+            Cargando neumáticos...
+          </p>
+        </div>
+
+        <div class="tires-catalog__controls">
+          <div class="tires-catalog__sort-wrap">
+            <label for="TiresSort-{{ section_id }}" class="tires-catalog__sort-label">Ordenar por:</label>
+            <select id="TiresSort-{{ section_id }}" class="tires-catalog__sort-select" data-catalog-sort>
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="title-asc">Nombre: A - Z</option>
+              <option value="title-desc">Nombre: Z - A</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="tires-catalog__mobile-filter-btn"
+            data-open-filters
+            aria-label="Abrir filtros"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            <span>Filtrar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chips de filtros activos -->
+      <div class="tires-catalog__active-filters" data-active-filters hidden></div>
+
+      <!-- Layout 2 Columnas: Izquierda Grid (3 cards por fila) / Derecha Filtros -->
+      <div class="tires-catalog__layout">
+        <!-- Columna Izquierda: Grid de Neumáticos -->
+        <div class="tires-catalog__main">
+          <ul
+            id="TiresCatalogGrid-{{ section_id }}"
+            class="tires-catalog__grid"
+            data-catalog-grid
+            role="list"
+          >
+            {%- assign item_index = 0 -%}
+            {%- comment -%} 1. Disponibles primero, luego agotados {%- endcomment -%}
+            {%- for pass in (1..2) -%}
+              {%- for product in active_collection.products -%}
+                {%- liquid
+                  if pass == 1 and product.available == false
+                    continue
+                  endif
+                  if pass == 2 and product.available == true
+                    continue
+                  endif
+
+                  assign clean_title = product.title | remove_first: 'NEUMÁTICO' | remove_first: 'NEUMATICO' | remove_first: 'Neumático' | remove_first: 'Neumatico' | remove_first: 'neumático' | remove_first: 'neumatico' | strip
+                  assign after_vendor = clean_title
+                  if product.vendor != blank
+                    assign v_raw = product.vendor | strip
+                    assign v_up = product.vendor | upcase | strip
+                    assign v_down = product.vendor | downcase | strip
+                    assign after_vendor = after_vendor | remove_first: v_raw | remove_first: v_up | remove_first: v_down | strip
+                  endif
+                  assign after_vendor = after_vendor | remove_first: '-' | remove_first: ':' | strip
+
+                  assign words = after_vendor | split: ' '
+                  assign tire_model = ''
+                  assign found_measure = false
+                  for w in words
+                    if w contains '/'
+                      assign found_measure = true
+                    elsif found_measure == false
+                      if tire_model == ''
+                        assign tire_model = w
+                      else
+                        assign tire_model = tire_model | append: ' ' | append: w
+                      endif
+                    endif
+                  endfor
+
+                  assign ancho = ''
+                  assign perfil = ''
+                  assign aro = ''
+
+                  if product.metafields.custom.ancho != blank
+                    assign ancho = product.metafields.custom.ancho | strip
+                  endif
+                  if product.metafields.custom.perfil != blank
+                    assign perfil = product.metafields.custom.perfil | strip
+                  endif
+                  if product.metafields.custom.aro != blank
+                    assign aro = product.metafields.custom.aro | strip
+                  endif
+
+                  if ancho == blank or perfil == blank or aro == blank
+                    for tag in product.tags
+                      assign t_down = tag | downcase
+                      if t_down contains 'ancho-' or t_down contains 'ancho:'
+                        if ancho == blank
+                          assign ancho = tag | split: '-' | last | split: ':' | last | strip
+                        endif
+                      elsif t_down contains 'perfil-' or t_down contains 'perfil:'
+                        if perfil == blank
+                          assign perfil = tag | split: '-' | last | split: ':' | last | strip
+                        endif
+                      elsif t_down contains 'aro-' or t_down contains 'aro:' or t_down contains 'rin-' or t_down contains 'rin:'
+                        if aro == blank
+                          assign aro = tag | split: '-' | last | split: ':' | last | strip
+                        endif
+                      endif
+                    endfor
+                  endif
+
+                  if ancho == blank or perfil == blank or aro == blank
+                    assign title_for_parse = product.title | upcase | replace: 'NEUMÁTICO', '' | replace: 'NEUMATICO', ''
+                    if title_for_parse contains '/'
+                      assign slash_parts = title_for_parse | split: '/'
+                      assign p_before = slash_parts[0] | split: ' ' | last | strip
+                      assign p_after = slash_parts[1] | strip
+                      assign p_after_words = p_after | split: ' '
+
+                      if ancho == blank and p_before != blank
+                        assign ancho = p_before
+                      endif
+
+                      if p_after_words.size > 0
+                        if p_after_words[0] contains 'R'
+                          assign r_split = p_after_words[0] | split: 'R'
+                          if perfil == blank
+                            assign perfil = r_split[0] | remove: 'Z' | strip
+                          endif
+                          if aro == blank and r_split.size > 1
+                            assign aro = r_split[1] | strip
+                          endif
+                        elsif perfil == blank
+                          assign perfil = p_after_words[0] | remove: 'Z' | strip
+                        endif
+                      endif
+
+                      if aro == blank
+                        for w in p_after_words
+                          if w contains 'R' or w contains 'r'
+                            assign aro = w | remove: 'ZR' | remove: 'R' | remove: 'r' | strip
+                            break
+                          endif
+                        endfor
+                      endif
+                    elsif title_for_parse contains 'X'
+                      assign x_parts = title_for_parse | split: 'X'
+                      if ancho == blank
+                        assign ancho = x_parts[0] | split: ' ' | last | strip
+                      endif
+                      assign rest_x = x_parts[1] | strip | split: ' '
+                      if perfil == blank and rest_x.size > 0
+                        assign perfil = rest_x[0] | strip
+                      endif
+                      if aro == blank
+                        for w in rest_x
+                          if w contains 'R'
+                            assign aro = w | remove: 'R' | strip
+                            break
+                          endif
+                        endfor
+                      endif
+                    endif
+                  endif
+
+                  assign aro_clean = aro | upcase | remove: 'R' | strip
+                  if aro_clean != blank
+                    assign aro_formatted = 'R' | append: aro_clean
+                  else
+                    assign aro_formatted = ''
+                  endif
+                -%}
+
+                <li
+                  class="tires-catalog__item"
+                  data-product-id="{{ product.id }}"
+                  data-type="{{ product.type | escape }}"
+                  data-vendor="{{ product.vendor | upcase | escape }}"
+                  data-model="{{ tire_model | upcase | escape }}"
+                  data-available="{% if product.available %}1{% else %}0{% endif %}"
+                  data-ancho="{{ ancho | escape }}"
+                  data-aro="{{ aro_formatted | escape }}"
+                  data-perfil="{{ perfil | escape }}"
+                  data-price="{{ product.price }}"
+                  data-title="{{ product.title | escape }}"
+                  data-index="{{ item_index }}"
+                >
+                  {% render 'card-product',
+                    card_product: product,
+                    section_id: section_id,
+                    product_view_context: 'collection'
+                  %}
+                </li>
+                {%- assign item_index = item_index | plus: 1 -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+
+          <!-- Estado vacío al filtrar -->
+          <div class="tires-catalog__empty" data-catalog-empty hidden>
+            <h2 class="tires-catalog__empty-title">No encontramos neumáticos con esos filtros</h2>
+            <p class="tires-catalog__empty-text">
+              Prueba limpiando algunos filtros o cambiando las medidas seleccionadas.
+            </p>
+            <button type="button" class="tires-catalog__empty-btn" data-clear-filters>
+              Limpiar todos los filtros
+            </button>
+          </div>
+
+          <!-- Paginación -->
+          <div class="tires-catalog__pagination" data-catalog-pagination hidden></div>
+        </div>
+
+        <!-- Columna Derecha: Barra de Filtros -->
+        <div class="tires-catalog__backdrop" data-catalog-backdrop></div>
+        <aside
+          class="tires-catalog__sidebar"
+          data-catalog-sidebar
+          aria-label="Filtros de neumáticos"
+        >
+          <div class="tires-catalog__sidebar-header">
+            <h2 class="tires-catalog__sidebar-title">Filtros</h2>
+            <div class="tires-catalog__sidebar-actions">
+              <button type="button" class="tires-catalog__reset-btn" data-clear-filters>
+                Limpiar
+              </button>
+              <button
+                type="button"
+                class="tires-catalog__close-btn"
+                data-close-filters
+                aria-label="Cerrar filtros"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 1. Tipo de producto -->
+          <details class="tires-filter-group" open>
+            <summary class="tires-filter-group__summary">
+              <span>Tipo de producto</span>
+              <svg class="tires-filter-group__chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="tires-filter-group__body">
+              <div class="tires-filter-list" data-filter-options="type"></div>
+            </div>
+          </details>
+
+          <!-- 2. Marca o modelo -->
+          <details class="tires-filter-group" open>
+            <summary class="tires-filter-group__summary">
+              <span>Marca o modelo</span>
+              <svg class="tires-filter-group__chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="tires-filter-group__body">
+              <div class="tires-filter-search">
+                <svg class="tires-filter-search__icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  class="tires-filter-search__input"
+                  placeholder="Ej: Goodride, Lifang, Roadwing..."
+                  aria-label="Buscar marca o modelo"
+                  data-brand-model-search
+                >
+              </div>
+
+              <div class="tires-filter-subgroup-label">Marca</div>
+              <div class="tires-filter-list" data-filter-options="vendor"></div>
+
+              <div class="tires-filter-subgroup-label">Modelo</div>
+              <div class="tires-filter-list" data-filter-options="model"></div>
+            </div>
+          </details>
+
+          <!-- 3. Disponibilidad -->
+          <details class="tires-filter-group" open>
+            <summary class="tires-filter-group__summary">
+              <span>Disponibilidad</span>
+              <svg class="tires-filter-group__chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="tires-filter-group__body">
+              <div class="tires-filter-list" data-filter-options="availability"></div>
+            </div>
+          </details>
+
+          <!-- 4. Ancho -->
+          <details class="tires-filter-group" open>
+            <summary class="tires-filter-group__summary">
+              <span>Ancho</span>
+              <svg class="tires-filter-group__chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="tires-filter-group__body">
+              <div class="tires-filter-pills" data-filter-options="ancho"></div>
+            </div>
+          </details>
+
+          <!-- 5. Aro -->
+          <details class="tires-filter-group" open>
+            <summary class="tires-filter-group__summary">
+              <span>Aro</span>
+              <svg class="tires-filter-group__chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="tires-filter-group__body">
+              <div class="tires-filter-pills" data-filter-options="aro"></div>
+            </div>
+          </details>
+
+          <!-- 6. Perfil -->
+          <details class="tires-filter-group" open>
+            <summary class="tires-filter-group__summary">
+              <span>Perfil</span>
+              <svg class="tires-filter-group__chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="tires-filter-group__body">
+              <div class="tires-filter-pills" data-filter-options="perfil"></div>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </div>
+  </div>
+{%- endpaginate -%}

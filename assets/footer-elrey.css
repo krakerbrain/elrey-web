@@ -11,7 +11,7 @@
   background-color: var(--elrey-black, #000000);
   color: #ffffff;
   font-family: var(--font-body-family, sans-serif);
-  margin-top: 0;
+  margin-top: 4.8rem;
   margin-bottom: 0;
   padding-top: var(--footer-pt, 5.6rem);
   padding-bottom: var(--footer-pb, 4.8rem);
@@ -234,4 +234,33 @@ a.footer-elrey__contact-item:hover {
   height: 1.8rem;
   fill: currentColor;
   display: block;
+}
+
+@media screen and (max-width: 639px) {
+  .footer-elrey {
+    margin-top: 3.6rem;
+    padding-top: calc(var(--footer-pt, 5.6rem) * 0.75);
+    padding-bottom: calc(var(--footer-pb, 4.8rem) * 0.85);
+  }
+
+  .footer-elrey__inner {
+    padding: 0 1.6rem;
+  }
+
+  .footer-elrey__container {
+    gap: 3.2rem;
+  }
+
+  .footer-elrey__brand-wrap {
+    margin-bottom: 2.4rem;
+  }
+
+  .footer-elrey__logo {
+    width: 19rem;
+  }
+
+  .footer-elrey__nav {
+    gap: 2.4rem;
+    margin-bottom: 2.4rem;
+  }
 }

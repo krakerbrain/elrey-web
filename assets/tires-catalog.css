@@ -1,0 +1,730 @@
+/* ==========================================================================
+   Tires Catalog Section (Todos los Neumáticos + Barra de Filtros Derecha)
+   Cumple con .gemini/rules.md:
+   - CERO !important
+   - Escala REM 1rem = 10px
+   - Variables de color del tema
+   ========================================================================== */
+
+.tires-catalog {
+  background-color: #ffffff;
+  color: #0f172a;
+  padding: 3.6rem 0 6.4rem;
+  min-height: 70vh;
+}
+
+.tires-catalog__container {
+  max-width: 132rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   BARRA SUPERIOR (Título / Conteo / Ordenar / Botón Filtrar Móvil)
+   -------------------------------------------------------------------------- */
+.tires-catalog__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+  padding-bottom: 2rem;
+  margin-bottom: 2.4rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tires-catalog__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tires-catalog__heading {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.tires-catalog__count {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.tires-catalog__controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.tires-catalog__sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.tires-catalog__sort-label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tires-catalog__sort-select {
+  appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.8rem;
+  padding: 0.9rem 3.4rem 0.9rem 1.4rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 1.4rem;
+  transition: border-color 0.2s ease;
+}
+
+.tires-catalog__sort-select:focus {
+  outline: none;
+  border-color: var(--elrey-red, #e31c24);
+}
+
+.tires-catalog__mobile-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.8rem;
+  padding: 1rem 1.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tires-catalog__mobile-filter-btn:hover {
+  background-color: var(--elrey-red, #e31c24);
+}
+
+.tires-catalog__mobile-filter-btn svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  stroke: currentColor;
+}
+
+@media screen and (min-width: 990px) {
+  .tires-catalog__mobile-filter-btn {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CHIPS DE FILTROS ACTIVOS
+   -------------------------------------------------------------------------- */
+.tires-catalog__active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.tires-catalog__active-filters[hidden] {
+  display: none;
+}
+
+.tires-catalog__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 999rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.tires-catalog__chip:hover {
+  background-color: #fee2e2;
+  border-color: var(--elrey-red, #e31c24);
+  color: var(--elrey-red, #e31c24);
+}
+
+.tires-catalog__chip svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  stroke: currentColor;
+}
+
+.tires-catalog__clear-all {
+  background: none;
+  border: none;
+  color: var(--elrey-red, #e31c24);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   LAYOUT PRINCIPAL: FILTROS A LA IZQUIERDA + GRID (3 CARDS) A LA DERECHA
+   -------------------------------------------------------------------------- */
+.tires-catalog__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+@media screen and (min-width: 990px) {
+  .tires-catalog__layout {
+    grid-template-columns: 30rem minmax(0, 1fr);
+    gap: 3.2rem;
+  }
+
+  .tires-catalog__main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.tires-catalog__main {
+  min-width: 0;
+}
+
+.tires-catalog__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (min-width: 600px) {
+  .tires-catalog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .tires-catalog__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.2rem;
+  }
+}
+
+.tires-catalog__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tires-catalog__item[hidden] {
+  display: none;
+}
+
+.tires-catalog__item .card-wrapper {
+  height: 100%;
+  width: 100%;
+}
+
+/* Estado vacío */
+.tires-catalog__empty {
+  text-align: center;
+  padding: 5.6rem 2.4rem;
+  background-color: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 1.6rem;
+}
+
+.tires-catalog__empty[hidden] {
+  display: none;
+}
+
+.tires-catalog__empty-title {
+  margin: 0 0 0.8rem;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tires-catalog__empty-text {
+  margin: 0 0 2rem;
+  font-size: 1.5rem;
+  color: #64748b;
+}
+
+.tires-catalog__empty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.8rem;
+  padding: 1.2rem 2.4rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.tires-catalog__empty-btn:hover {
+  opacity: 0.9;
+}
+
+/* Paginación / Mostrar más */
+.tires-catalog__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 4rem;
+  flex-wrap: wrap;
+}
+
+.tires-catalog__pagination[hidden] {
+  display: none;
+}
+
+.tires-catalog__page-btn {
+  min-width: 4rem;
+  height: 4rem;
+  padding: 0 1.2rem;
+  border-radius: 0.8rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tires-catalog__page-btn:hover:not(:disabled) {
+  border-color: var(--elrey-red, #e31c24);
+  color: var(--elrey-red, #e31c24);
+}
+
+.tires-catalog__page-btn.is-active {
+  background-color: var(--elrey-red, #e31c24);
+  border-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+}
+
+.tires-catalog__page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   BARRA DE FILTROS DERECHA (SIDEBAR DESKTOP / DRAWER MÓVIL)
+   -------------------------------------------------------------------------- */
+.tires-catalog__backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  z-index: 10010;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.tires-catalog__backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tires-catalog__sidebar {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.4rem;
+  box-shadow: 0 0.8rem 2.4rem rgba(15, 23, 42, 0.06);
+  padding: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .tires-catalog__sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 2.4rem;
+    max-height: calc(100vh - 4.8rem);
+    overflow-y: auto;
+  }
+
+  .tires-catalog__backdrop {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .tires-catalog__sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(34rem, 90vw);
+    max-width: 100%;
+    border-radius: 0;
+    border: none;
+    z-index: 10011;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 3.2rem;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tires-catalog__sidebar.is-open {
+    transform: translateX(0);
+  }
+}
+
+.tires-catalog__sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 2px solid #0f172a;
+}
+
+.tires-catalog__sidebar-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #0f172a;
+}
+
+.tires-catalog__sidebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.tires-catalog__reset-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--elrey-red, #e31c24);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.tires-catalog__close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 0.6rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+@media screen and (min-width: 990px) {
+  .tires-catalog__close-btn {
+    display: none;
+  }
+}
+
+/* Grupos de filtros */
+.tires-filter-group {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1.4rem 0;
+}
+
+.tires-filter-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tires-filter-group__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  user-select: none;
+}
+
+.tires-filter-group__summary::-webkit-details-marker {
+  display: none;
+}
+
+.tires-filter-group__chevron {
+  width: 1.6rem;
+  height: 1.6rem;
+  stroke: #64748b;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tires-filter-group[open] .tires-filter-group__chevron {
+  transform: rotate(180deg);
+}
+
+.tires-filter-group__body {
+  padding-top: 1.2rem;
+}
+
+/* Buscador interno de Marca o Modelo */
+.tires-filter-search {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+
+.tires-filter-search__input {
+  width: 100%;
+  padding: 0.9rem 1.2rem 0.9rem 3.4rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.8rem;
+  font-size: 1.35rem;
+  color: #0f172a;
+  background-color: #f8fafc;
+  box-sizing: border-box;
+}
+
+.tires-filter-search__input:focus {
+  outline: none;
+  border-color: var(--elrey-red, #e31c24);
+  background-color: #ffffff;
+}
+
+.tires-filter-search__icon {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: #64748b;
+  pointer-events: none;
+}
+
+.tires-filter-subgroup-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin: 1rem 0 0.6rem;
+}
+
+/* Lista de checkboxes */
+.tires-filter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 20rem;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+}
+
+.tires-filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tires-filter-option:hover {
+  background-color: #f8fafc;
+}
+
+.tires-filter-option[hidden] {
+  display: none;
+}
+
+.tires-filter-option__left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.tires-filter-option__checkbox {
+  width: 1.7rem;
+  height: 1.7rem;
+  accent-color: var(--elrey-red, #e31c24);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tires-filter-option__text {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tires-filter-option__count {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #64748b;
+  background-color: #f1f5f9;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999rem;
+  flex-shrink: 0;
+}
+
+/* Grid compacto de pills para Ancho, Aro y Perfil */
+.tires-filter-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.tires-filter-pill {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.tires-filter-pill__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.tires-filter-pill__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.7rem;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.tires-filter-pill:hover .tires-filter-pill__label {
+  border-color: var(--elrey-red, #e31c24);
+  color: var(--elrey-red, #e31c24);
+}
+
+.tires-filter-pill__input:checked + .tires-filter-pill__label {
+  background-color: var(--elrey-red, #e31c24);
+  border-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+}
+
+.tires-filter-pill__input:focus-visible + .tires-filter-pill__label {
+  outline: 2px solid var(--elrey-red, #e31c24);
+  outline-offset: 2px;
+}
+
+.tires-filter-empty-msg {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #64748b;
+}
+
+@media screen and (max-width: 749px) {
+  .tires-catalog {
+    padding: 2.4rem 0 4.8rem;
+  }
+
+  .tires-catalog__container {
+    padding: 0 1.6rem;
+  }
+
+  .tires-catalog__topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.4rem;
+    padding-bottom: 1.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .tires-catalog__heading {
+    font-size: 2rem;
+  }
+
+  .tires-catalog__controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: nowrap;
+  }
+
+  .tires-catalog__sort-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tires-catalog__sort-label {
+    display: none;
+  }
+
+  .tires-catalog__sort-select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.9rem 3.2rem 0.9rem 1.2rem;
+    font-size: 1.35rem;
+  }
+
+  .tires-catalog__mobile-filter-btn {
+    flex-shrink: 0;
+    padding: 0.95rem 1.4rem;
+    font-size: 1.35rem;
+  }
+
+  .tires-catalog__grid {
+    gap: 1.8rem;
+  }
+
+  .tires-catalog__pagination {
+    margin-top: 3rem;
+    gap: 0.6rem;
+  }
+
+  .tires-catalog__page-btn {
+    min-width: 3.6rem;
+    height: 3.6rem;
+    padding: 0 1rem;
+    font-size: 1.35rem;
+  }
+}

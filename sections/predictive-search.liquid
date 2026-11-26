@@ -129,43 +129,91 @@
               role="group"
               aria-labelledby="predictive-search-products"
             >
+              {%- assign ps_index = 0 -%}
+              {%- comment -%} 1. Productos con stock {%- endcomment -%}
               {%- for product in predictive_search.resources.products -%}
-                <li
-                  id="predictive-search-option-product-{{ forloop.index }}"
-                  class="predictive-search__list-item"
-                  role="option"
-                  aria-selected="false"
-                >
-                  <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'search' | escape }}">
-                    <a
-                      href="{{ product.url }}"
-                      class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
-                      tabindex="-1"
-                    >
-                      {%- if product.featured_media != blank -%}
-                        <img
-                          class="predictive-search__image"
-                          src="{{ product.featured_media | image_url: width: 150 }}"
-                          alt="{{ product.featured_media.alt | escape }}"
-                          width="50"
-                          height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
-                        >
-                      {%- endif -%}
-                      <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
-                        {%- if settings.predictive_search_show_vendor -%}
-                          <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
-                          <div class="predictive-search__item-vendor caption-with-letter-spacing">
-                            {{ product.vendor }}
-                          </div>
+                {%- if product.available -%}
+                  {%- assign ps_index = ps_index | plus: 1 -%}
+                  <li
+                    id="predictive-search-option-product-{{ ps_index }}"
+                    class="predictive-search__list-item"
+                    role="option"
+                    aria-selected="false"
+                  >
+                    <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'search' | escape }}">
+                      <a
+                        href="{{ product.url }}"
+                        class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
+                        tabindex="-1"
+                      >
+                        {%- if product.featured_media != blank -%}
+                          <img
+                            class="predictive-search__image"
+                            src="{{ product.featured_media | image_url: width: 150 }}"
+                            alt="{{ product.featured_media.alt | escape }}"
+                            width="50"
+                            height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                          >
                         {%- endif -%}
-                        <p class="predictive-search__item-heading h5">{{ product.title | escape }}</p>
-                        {%- if settings.predictive_search_show_price -%}
-                          {% render 'price', product: product, use_variant: true, show_badges: false %}
+                        <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
+                          {%- if settings.predictive_search_show_vendor -%}
+                            <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+                            <div class="predictive-search__item-vendor caption-with-letter-spacing">
+                              {{ product.vendor }}
+                            </div>
+                          {%- endif -%}
+                          <p class="predictive-search__item-heading h5">{{ product.title | escape }}</p>
+                          {%- if settings.predictive_search_show_price -%}
+                            {% render 'price', product: product, use_variant: true, show_badges: false %}
+                          {%- endif -%}
+                        </div>
+                      </a>
+                    </product-component>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- comment -%} 2. Productos agotados desplazados al final {%- endcomment -%}
+              {%- for product in predictive_search.resources.products -%}
+                {%- unless product.available -%}
+                  {%- assign ps_index = ps_index | plus: 1 -%}
+                  <li
+                    id="predictive-search-option-product-{{ ps_index }}"
+                    class="predictive-search__list-item predictive-search__list-item--soldout"
+                    role="option"
+                    aria-selected="false"
+                  >
+                    <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'search' | escape }}">
+                      <a
+                        href="{{ product.url }}"
+                        class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
+                        tabindex="-1"
+                      >
+                        {%- if product.featured_media != blank -%}
+                          <img
+                            class="predictive-search__image"
+                            src="{{ product.featured_media | image_url: width: 150 }}"
+                            alt="{{ product.featured_media.alt | escape }}"
+                            width="50"
+                            height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
+                          >
                         {%- endif -%}
-                      </div>
-                    </a>
-                  </product-component>
-                </li>
+                        <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
+                          {%- if settings.predictive_search_show_vendor -%}
+                            <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
+                            <div class="predictive-search__item-vendor caption-with-letter-spacing">
+                              {{ product.vendor }}
+                            </div>
+                          {%- endif -%}
+                          <p class="predictive-search__item-heading h5">{{ product.title | escape }} <span class="badge" style="background:#64748b;color:#fff;font-size:1.1rem;padding:2px 8px;border-radius:4px;margin-left:6px;">Agotado</span></p>
+                          {%- if settings.predictive_search_show_price -%}
+                            {% render 'price', product: product, use_variant: true, show_badges: false %}
+                          {%- endif -%}
+                        </div>
+                      </a>
+                    </product-component>
+                  </li>
+                {%- endunless -%}
               {%- endfor -%}
             </ul>
           </div>

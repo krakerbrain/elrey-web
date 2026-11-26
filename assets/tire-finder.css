@@ -35,8 +35,17 @@
 
 @media (max-width: 750px) {
   .tire-finder-hero {
-    min-height: 32rem;
-    padding: 3rem 1.6rem;
+    min-height: 30rem;
+    padding: 3rem 1.6rem 5.5rem;
+  }
+
+  .tire-finder-hero__image {
+    max-height: 24rem;
+  }
+
+  .tire-finder-hero__subtitle {
+    font-size: 1.6rem;
+    margin: 0 0 2rem 0;
   }
 }
 
@@ -48,6 +57,12 @@
   height: 100%;
   background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.72) 48%, rgba(15, 23, 42, 0.15) 85%, rgba(15, 23, 42, 0.05) 100%);
   z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .tire-finder-hero__overlay {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.76) 100%);
+  }
 }
 
 .tire-finder-hero__container {
@@ -167,9 +182,21 @@
   text-transform: uppercase;
 }
 
+@media (max-width: 900px) {
+  .tire-finder-hero__title {
+    font-size: clamp(2.8rem, 7.5vw, 4.4rem);
+  }
+}
+
 .tire-finder-hero__title-line {
   display: block;
   white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .tire-finder-hero__title-line {
+    white-space: normal;
+  }
 }
 
 .tire-finder-hero__line-1 {
@@ -537,14 +564,34 @@
 /* Mobile: always show the label */
 @media (max-width: 480px) {
   .whatsapp-fab {
-    bottom: 20px;
-    right: 16px;
+    bottom: 1.6rem;
+    right: 1.4rem;
+    font-size: 1.35rem;
+  }
+
+  .whatsapp-fab__icon {
+    width: 4.8rem;
+    height: 4.8rem;
+  }
+
+  .whatsapp-fab__icon svg {
+    width: 2.2rem;
+    height: 2.2rem;
   }
 
   .whatsapp-fab__label {
-    max-width: 200px;
+    max-width: 18rem;
     opacity: 1;
-    padding-right: 18px;
+    padding-right: 1.4rem;
+  }
+
+  .tire-helper-modal__content {
+    padding: 2.2rem 1.6rem;
+  }
+
+  .tire-helper-modal__legend {
+    gap: 0.8rem;
+    font-size: 1.3rem;
   }
 }
 

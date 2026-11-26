@@ -232,6 +232,23 @@
   line-height: 1.2;
 }
 
+/* Badge de Agotado en Card */
+.tire-card__badge--soldout {
+  background-color: #64748b !important;
+  color: #ffffff !important;
+}
+
+/* Card cuando el neumático está Agotado */
+.tire-card--soldout {
+  opacity: 0.88;
+  filter: grayscale(12%);
+}
+
+.tire-card--soldout:hover {
+  opacity: 1;
+  filter: none;
+}
+
 /* Botón Corazón Favoritos: Esquina superior derecha */
 .tire-card__wishlist-btn {
   position: absolute;
@@ -309,26 +326,36 @@
 .tire-card__divider-wrap {
   position: relative;
   width: calc(100% - 4rem);
-  margin: 0.4rem auto 1.2rem auto;
-  border-bottom: 2px solid #e2e8f0;
+  margin: 0 auto 0.8rem auto;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  height: 2rem;
+  min-height: 4rem;
+}
+
+.tire-card__divider-wrap::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  background-color: #e2e8f0;
+  z-index: 0;
 }
 
 /* Logo de la marca montado sobre la línea */
 .tire-card__vendor-logo {
-  position: absolute;
-  right: 0.8rem;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 2.8rem;
-  max-width: 11rem;
+  position: relative;
+  z-index: 1;
+  margin-right: 0.6rem;
+  height: 4rem;
+  max-width: min(15rem, 75%);
   width: auto;
   object-fit: contain;
   display: block;
-  padding: 0.2rem 0.6rem;
+  padding: 0.2rem 0.8rem;
   background-color: #ffffff;
   box-shadow: 0 0 0 3px #ffffff;
   border-radius: 0.4rem;
@@ -336,10 +363,9 @@
 
 /* Badge de texto (respaldo si la marca no tiene archivo de logo) */
 .tire-card__vendor-badge {
-  position: absolute;
-  right: 0.8rem;
-  top: 50%;
-  transform: translateY(-50%);
+  position: relative;
+  z-index: 1;
+  margin-right: 0.6rem;
   background-color: var(--elrey-dark-bg, #0f172a);
   color: #f8fafc;
   font-size: 1.2rem;
@@ -568,6 +594,45 @@
   flex-shrink: 0;
 }
 
+/* Botón Gris: Agotado - Consultar */
+.tire-card__btn--soldout {
+  background-color: #64748b;
+  color: #ffffff;
+  border: 1px solid #64748b;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tire-card__btn--soldout:hover {
+  background-color: #475569;
+  border-color: #475569;
+  color: #ffffff;
+  box-shadow: 0 0.6rem 1.6rem rgba(100, 116, 139, 0.32);
+}
+
+.tire-card__btn--soldout svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Orden de Catálogo y Colecciones: Disponibles primero, Agotados al final
+   ========================================================================== */
+.product-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
+
+.product-grid .product-grid__item--available {
+  order: 1;
+}
+
+.product-grid .product-grid__item--soldout {
+  order: 2;
+}
+
 /* Footer "Ver todos" */
 .featured-tires__footer {
   text-align: center;
@@ -644,6 +709,11 @@
     padding: 3.5rem 1.6rem 5rem;
   }
 
+  .featured-tires__header {
+    margin-bottom: 2.4rem;
+    gap: 1.4rem;
+  }
+
   .featured-tires__ribbon-black {
     padding: 1rem 3.6rem 1rem 1.8rem;
   }
@@ -671,5 +741,9 @@
 
   .featured-tires__dot.is-active {
     width: 2.8rem;
+  }
+
+  .featured-tires__footer {
+    margin-top: 3.2rem;
   }
 }

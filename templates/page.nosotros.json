@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "nosotros_experience": {
+      "type": "nosotros-experience",
+      "blocks": {
+        "chapter_origen": {
+          "type": "chapter",
+          "settings": {
+            "tab_tag": "ORIGEN",
+            "tab_title": "Nuestra Historia",
+            "image_hint": "Foto del taller o fachada en Cumming 1564",
+            "image_badge": "CUMMING 1564 · QUILPUÉ",
+            "kicker": "01 · DESDE EL PRIMER DÍA",
+            "title": "NACIMOS CON UNA IDEA CLARA: CERO VUELTAS Y TRATO DIRECTO",
+            "description": "En Neumáticos El Rey construimos nuestra reputación en la V Región combinando stock real, precios justos y una atención cercana donde entiendes exactamente qué necesita tu vehículo.",
+            "highlight": "3 años creciendo gracias a la recomendación directa de nuestros clientes."
+          }
+        },
+        "chapter_taller": {
+          "type": "chapter",
+          "settings": {
+            "tab_tag": "TALLER",
+            "tab_title": "Precisión en Boxes",
+            "image_hint": "Foto de maquinaria de montaje o balanceo",
+            "image_badge": "EQUIPAMIENTO PROFESIONAL",
+            "kicker": "02 · EN EL TALLER",
+            "title": "COMPRA ONLINE Y SAL RODANDO EN MINUTOS",
+            "description": "No solo vendemos neumáticos: nos encargamos de todo el proceso. Compras desde tu teléfono, agendas tu llegada y nuestro equipo deja tu vehículo listo con balanceo de precisión.",
+            "highlight": "Instalación, balanceo y revisión preventiva en un solo lugar."
+          }
+        },
+        "chapter_valores": {
+          "type": "chapter",
+          "settings": {
+            "tab_tag": "VALORES",
+            "tab_title": "Asesoría Honesta",
+            "image_hint": "Foto atendiendo a un cliente o revisando frenos",
+            "image_badge": "TRANSPARENCIA TOTAL",
+            "kicker": "03 · NUESTRO SELLO",
+            "title": "TE DECIMOS LA VERDAD SOBRE TUS NEUMÁTICOS Y FRENOS",
+            "description": "Si un neumático aún tiene vida útil o solo requiere rotación y balanceo, te lo decimos. Preferimos ganar un cliente de por vida antes que hacer una venta innecesaria.",
+            "highlight": "Calificación 4.8/5 respaldada por más de 140 reseñas reales."
+          }
+        },
+        "chapter_garantia": {
+          "type": "chapter",
+          "settings": {
+            "tab_tag": "GARANTÍA",
+            "tab_title": "Respaldo Real",
+            "image_hint": "Foto de neumáticos nuevos en bodega o marcas",
+            "image_badge": "GARANTÍA OFICIAL",
+            "kicker": "04 · SEGURIDAD EN RUTA",
+            "title": "MARCAS SELECCIONADAS PARA LAS CALLES DE CHILE",
+            "description": "Trabajamos con marcas probadas en ciudad, carretera y terrenos exigentes, asegurando durabilidad, agarre en lluvia y garantía oficial de fábrica.",
+            "highlight": "Stock disponible para entrega e instalación inmediata en Quilpué."
+          }
+        }
+      },
+      "block_order": [
+        "chapter_origen",
+        "chapter_taller",
+        "chapter_valores",
+        "chapter_garantia"
+      ],
+      "settings": {
+        "color_scheme": "dark",
+        "eyebrow": "SOMOS NEUMÁTICOS EL REY",
+        "heading_before": "MÁS QUE UN TALLER, ",
+        "heading_accent": "TU EQUIPO DE CONFIANZA",
+        "heading_after": " EN QUILPUÉ",
+        "metric_1_value": "+3 AÑOS",
+        "metric_1_label": "Creciendo junto a ti",
+        "metric_2_value": "4.8★",
+        "metric_2_label": "Reseñas en Google",
+        "metric_3_value": "100%",
+        "metric_3_label": "Asesoría honesta",
+        "bento_tag_1": "NUESTRO EQUIPO",
+        "bento_title_1": "Especialistas que cuidan tu vehículo",
+        "bento_tag_2": "TALLER EN QUILPUÉ",
+        "bento_title_2": "Montaje, balanceo y precisión",
+        "manifesto_eyebrow": "NUESTRO COMPROMISO",
+        "manifesto_quote": "Te recomendamos solo lo que tu auto realmente necesita, al precio justo.",
+        "manifesto_sub": "Cumming 1564, Quilpué. Atención directa de lunes a sábado.",
+        "cta_label": "VER NEUMÁTICOS",
+        "cta_link": "/collections/all",
+        "padding_top": 64,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "nosotros_experience"
+  ]
+}

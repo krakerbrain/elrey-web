@@ -1,0 +1,100 @@
+{
+  "sections": {
+    "servicios_experience": {
+      "type": "servicios-experience",
+      "blocks": {
+        "service_suspension": {
+          "type": "service_bay",
+          "settings": {
+            "icon": "suspension",
+            "bay_code": "ESTABILIDAD",
+            "title": "SUSPENSIÓN",
+            "short_desc": "Amortiguadores, espirales y reparación",
+            "image_hint": "Foto realizando cambio o revisión de amortiguadores y suspensión",
+            "image_badge": "AMORTIGUADORES Y ESPIRALES",
+            "kicker": "BOX 01 · TREN DELANTERO Y TRASERO",
+            "description": "Amortiguadores, espirales y reparación integral para recuperar la estabilidad, el confort y la adherencia de tus neumáticos en ciudad y carretera.",
+            "symptoms": "Golpes secos en baches|Rebote excesivo al pasar lomos|Desgaste irregular en neumáticos|Inestabilidad en curvas",
+            "includes": "Revisión y reemplazo de amortiguadores y espirales|Inspección de bujes, rótulas y terminales de dirección|Diagnóstico honesto de tren delantero y trasero",
+            "highlight": "Una suspensión en buen estado alarga la vida útil de tus neumáticos y acorta la distancia de frenado.",
+            "cta_label": "COTIZAR POR WHATSAPP"
+          }
+        },
+        "service_frenos": {
+          "type": "service_bay",
+          "settings": {
+            "icon": "brakes",
+            "bay_code": "DETENCIÓN SEGURA",
+            "title": "FRENOS",
+            "short_desc": "Pastillas, discos y mantención completa",
+            "image_hint": "Foto de mantención de frenos, pastillas o discos en taller",
+            "image_badge": "PASTILLAS Y DISCOS",
+            "kicker": "BOX 02 · SEGURIDAD ACTIVA",
+            "description": "Pastillas, discos y mantención completa del sistema de frenado para que tengas respuesta firme, silenciosa y confiable en cada detención.",
+            "symptoms": "Chirrido o roce metálico al frenar|Vibración en el pedal o volante|Pedal esponjoso o recorrido largo|Mayor distancia para detenerse",
+            "includes": "Cambio de pastillas y revisión o reemplazo de discos|Limpieza de cáliper y chequeo de líquido de frenos|Prueba de respuesta antes de entregar tu vehículo",
+            "highlight": "Revisamos el desgaste real frente a ti: solo cambiamos lo que tu vehículo necesita.",
+            "cta_label": "COTIZAR POR WHATSAPP"
+          }
+        },
+        "service_instalacion": {
+          "type": "service_bay",
+          "settings": {
+            "icon": "balance",
+            "bay_code": "RODADO PERFECTO",
+            "title": "INSTALACIÓN Y BALANCEO",
+            "short_desc": "Montaje, balanceo y válvulas incluidas en la compra",
+            "image_hint": "Foto de montaje y balanceo computarizado de neumáticos",
+            "image_badge": "MONTAJE + BALANCEO + VÁLVULAS",
+            "kicker": "BOX 03 · INCLUIDO AL COMPRAR TUS NEUMÁTICOS",
+            "description": "Montaje, balanceo y válvulas incluidas en la compra de tus neumáticos. Equipamiento de precisión en nuestro taller de Quilpué para salir rodando sin vibraciones.",
+            "symptoms": "Compra de neumáticos nuevos|Vibración en el volante desde 80 km/h|Desgaste disparejo por falta de rotación|Válvulas resecas o pérdida lenta de aire",
+            "includes": "Montaje profesional cuidando llantas originales y deportivas|Balanceo computarizado de alta precisión|Válvulas nuevas incluidas en la compra de tus neumáticos",
+            "highlight": "Compra online en nuestra tienda y agenda tu instalación directa en Cumming 1564, Quilpué.",
+            "cta_label": "COTIZAR POR WHATSAPP"
+          }
+        }
+      },
+      "block_order": [
+        "service_suspension",
+        "service_frenos",
+        "service_instalacion"
+      ],
+      "settings": {
+        "color_scheme": "dark",
+        "eyebrow": "NUESTROS SERVICIOS EN TALLER",
+        "heading_before": "PRECISIÓN MECÁNICA PARA ",
+        "heading_accent": "TU SEGURIDAD",
+        "heading_after": " EN RUTA",
+        "lead_text": "Selecciona cada especialidad para conocer qué incluye, cuándo revisarla y cotizar atención directa en nuestro taller de Quilpué.",
+        "whatsapp_phone": "56927078803",
+        "metric_1_value": "3 BOXES",
+        "metric_1_label": "Especialidades clave",
+        "metric_2_value": "INCLUIDO",
+        "metric_2_label": "Montaje al comprar",
+        "metric_3_value": "LUN - SÁB",
+        "metric_3_label": "Cumming 1564, Quilpué",
+        "pitstop_eyebrow": "ATENCIÓN SIN VUELTAS",
+        "pitstop_heading": "TU AUTO LISTO EN 3 PASOS",
+        "step_1_title": "Elige o cotiza",
+        "step_1_text": "Selecciona tus neumáticos online o escríbenos por el servicio de suspensión o frenos.",
+        "step_2_title": "Llega a Cumming 1564",
+        "step_2_text": "Te atendemos en Quilpué con diagnóstico honesto y equipamiento profesional.",
+        "step_3_title": "Sal rodando seguro",
+        "step_3_text": "Montaje, balanceo de precisión y revisión preventiva con garantía real.",
+        "workshop_tag": "TALLER EN QUILPUÉ",
+        "workshop_title": "VISÍTANOS EN CUMMING 1564",
+        "workshop_info": "Lunes a Viernes 9:00 - 19:00 · Sábado 9:00 - 14:00. Atención directa y sin letra chica.",
+        "cta_primary_label": "VER NEUMÁTICOS",
+        "cta_primary_link": "/collections/all",
+        "cta_secondary_label": "¿CÓMO LLEGAR?",
+        "cta_secondary_link": "https://www.google.com/maps/dir/?api=1&destination=Cumming+1564%2C+Quilpu%C3%A9%2C+Valpara%C3%ADso%2C+Chile",
+        "padding_top": 64,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "servicios_experience"
+  ]
+}

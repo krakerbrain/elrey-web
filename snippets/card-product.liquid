@@ -3,9 +3,11 @@
 {% endcomment %}
 {%- if card_product and card_product != empty -%}
   <div class="card-wrapper product-card-wrapper underline-links-hover">
-    <div class="tire-card">
-      <!-- Badge descuento -->
-      {%- if card_product.compare_at_price > card_product.price -%}
+    <div class="tire-card{% if card_product.available == false %} tire-card--soldout{% endif %}">
+      <!-- Badge agotado o descuento -->
+      {%- if card_product.available == false -%}
+        <span class="tire-card__badge tire-card__badge--soldout">AGOTADO</span>
+      {%- elsif card_product.compare_at_price > card_product.price -%}
         {%- assign savings = card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price -%}
         <span class="tire-card__badge">-{{ savings }}%</span>
       {%- endif -%}
@@ -132,18 +134,34 @@
 
       <!-- Botones de Acción -->
       <div class="tire-card__actions">
-        <!-- Botón Ver producto en rojo con icono outline de cesta -->
-        <a
-          href="{{ card_product.url }}"
-          class="tire-card__btn tire-card__btn--red"
-          aria-label="Ver {{ card_product.title }}"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 10h16l-1.5 9.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 10z"></path>
-            <path d="M8 10V6a4 4 0 0 1 8 0v4"></path>
-          </svg>
-          Ver producto
-        </a>
+        {%- if card_product.available -%}
+          <!-- Botón Ver producto en rojo con stock -->
+          <a
+            href="{{ card_product.url }}"
+            class="tire-card__btn tire-card__btn--red"
+            aria-label="Ver {{ card_product.title }}"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h16l-1.5 9.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 10z"></path>
+              <path d="M8 10V6a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            Ver producto
+          </a>
+        {%- else -%}
+          <!-- Botón cuando el neumático está Agotado -->
+          <a
+            href="{{ card_product.url }}"
+            class="tire-card__btn tire-card__btn--soldout"
+            aria-label="Agotado - Consultar stock para {{ card_product.title }}"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            Agotado (Ver)
+          </a>
+        {%- endif -%}
 
         <!-- Botón en negro Montaje y balanceo -->
         <a

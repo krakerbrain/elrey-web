@@ -120,17 +120,42 @@
 @media screen and (max-width: 640px) {
   .trust-badges-strip-wrapper {
     margin-top: -3.5rem;
+    margin-bottom: 2.4rem;
     padding: 0 1.2rem;
   }
 
   .trust-badges-strip {
-    grid-template-columns: 1fr;
-    gap: 1.6rem;
-    padding: 1.8rem;
+    position: relative;
+    display: block;
+    height: 7.4rem;
+    padding: 1.4rem 1.8rem;
+    overflow: hidden;
+  }
+
+  .trust-badge-item {
+    position: absolute;
+    inset: 1.4rem 1.8rem;
+    justify-content: center;
+    gap: 1.4rem;
+    opacity: 0;
+    transform: translateY(0.8rem);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+  }
+
+  .trust-badge-item.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
   }
 
   .trust-badge-item::after {
     display: none;
+  }
+
+  .trust-badge-item__icon svg {
+    width: 3rem;
+    height: 3rem;
   }
 
   .trust-badge-item__title,

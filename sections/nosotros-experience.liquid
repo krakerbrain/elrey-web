@@ -1,0 +1,304 @@
+{% render 'nosotros-experience-content', exp_id: section.id, exp_settings: section.settings, exp_blocks: section.blocks %}
+
+{% schema %}
+{
+  "name": "Nosotros Interactivo",
+  "tag": "section",
+  "class": "section-nosotros-experience",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Esquema de color",
+      "options": [
+        { "value": "dark", "label": "Carbón Oscuro (El Rey)" },
+        { "value": "light", "label": "Claro (Fondo Blanco)" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Cinta superior",
+      "default": "SOMOS NEUMÁTICOS EL REY"
+    },
+    {
+      "type": "text",
+      "id": "heading_before",
+      "label": "Título (parte 1)",
+      "default": "MÁS QUE UN TALLER, "
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Título destacado (en rojo)",
+      "default": "TU EQUIPO DE CONFIANZA"
+    },
+    {
+      "type": "text",
+      "id": "heading_after",
+      "label": "Título (parte 2)",
+      "default": " EN QUILPUÉ"
+    },
+    {
+      "type": "header",
+      "content": "Métricas / Odómetro"
+    },
+    {
+      "type": "text",
+      "id": "metric_1_value",
+      "label": "Métrica 1 - Valor",
+      "default": "+3 AÑOS"
+    },
+    {
+      "type": "text",
+      "id": "metric_1_label",
+      "label": "Métrica 1 - Etiqueta",
+      "default": "Creciendo junto a ti"
+    },
+    {
+      "type": "text",
+      "id": "metric_2_value",
+      "label": "Métrica 2 - Valor",
+      "default": "4.8★"
+    },
+    {
+      "type": "text",
+      "id": "metric_2_label",
+      "label": "Métrica 2 - Etiqueta",
+      "default": "Reseñas en Google"
+    },
+    {
+      "type": "text",
+      "id": "metric_3_value",
+      "label": "Métrica 3 - Valor",
+      "default": "100%"
+    },
+    {
+      "type": "text",
+      "id": "metric_3_label",
+      "label": "Métrica 3 - Etiqueta",
+      "default": "Asesoría honesta"
+    },
+    {
+      "type": "header",
+      "content": "Mosaico Bento Inferior (Imágenes Fijas)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bento_image_1",
+      "label": "Imagen Bento 1",
+      "info": "Por defecto usa nosotros-atencion-clientes.png"
+    },
+    {
+      "type": "text",
+      "id": "bento_tag_1",
+      "label": "Etiqueta Bento 1",
+      "default": "NUESTRO EQUIPO"
+    },
+    {
+      "type": "text",
+      "id": "bento_title_1",
+      "label": "Título Bento 1",
+      "default": "Especialistas que cuidan tu vehículo"
+    },
+    {
+      "type": "image_picker",
+      "id": "bento_image_2",
+      "label": "Imagen Bento 2",
+      "info": "Por defecto usa nosotros-balanceo.png"
+    },
+    {
+      "type": "text",
+      "id": "bento_tag_2",
+      "label": "Etiqueta Bento 2",
+      "default": "TALLER EN QUILPUÉ"
+    },
+    {
+      "type": "text",
+      "id": "bento_title_2",
+      "label": "Título Bento 2",
+      "default": "Montaje, balanceo y precisión"
+    },
+    {
+      "type": "header",
+      "content": "Tarjeta Manifiesto y CTA"
+    },
+    {
+      "type": "text",
+      "id": "manifesto_eyebrow",
+      "label": "Subtítulo manifiesto",
+      "default": "NUESTRO COMPROMISO"
+    },
+    {
+      "type": "textarea",
+      "id": "manifesto_quote",
+      "label": "Frase destacada",
+      "default": "Te recomendamos solo lo que tu auto realmente necesita, al precio justo."
+    },
+    {
+      "type": "text",
+      "id": "manifesto_sub",
+      "label": "Texto secundario",
+      "default": "Cumming 1564, Quilpué. Atención directa de lunes a sábado."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texto del botón",
+      "default": "VER NEUMÁTICOS"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Enlace del botón"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Espaciado superior",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Espaciado inferior",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Capítulo / Pilar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_tag",
+          "label": "Etiqueta corta del tab",
+          "default": "ETAPA"
+        },
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Nombre del tab",
+          "default": "Nuestro Origen"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen del capítulo",
+          "info": "Si se deja vacío, usa la foto referencial del taller correspondiente en assets/"
+        },
+        {
+          "type": "text",
+          "id": "image_hint",
+          "label": "Texto del placeholder (si no hay imagen)",
+          "default": "Fachada o historia del taller"
+        },
+        {
+          "type": "text",
+          "id": "image_badge",
+          "label": "Etiqueta sobre la imagen",
+          "default": "QUILPUÉ · V REGIÓN"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Kicker / Subtítulo",
+          "default": "DESDE EL PRIMER DÍA"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título del capítulo",
+          "default": "NACIMOS PARA CAMBIAR LA FORMA DE COMPRAR NEUMÁTICOS"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Relato",
+          "default": "Comenzamos en Quilpué con una meta clara: ofrecer neumáticos de calidad con instalación transparente, sin letra chica ni cobros sorpresa."
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Dato clave destacado",
+          "default": "Montaje, balanceo y válvulas nuevas incluidos en tu compra."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nosotros Interactivo",
+      "blocks": [
+        {
+          "type": "chapter",
+          "settings": {
+            "tab_tag": "ORIGEN",
+            "tab_title": "Nuestra Historia",
+            "image_hint": "Foto del taller o fachada en Cumming 1564",
+            "image_badge": "CUMMING 1564 · QUILPUÉ",
+            "kicker": "01 · DESDE EL PRIMER DÍA",
+            "title": "NACIMOS CON UNA IDEA CLARA: CERO VUELTAS Y TRATO DIRECTO",
+            "description": "En Neumáticos El Rey construimos nuestra reputación en la V Región combinando stock real, precios justos y una atención cercana donde entiendes exactamente qué necesita tu vehículo.",
+            "highlight": "3 años creciendo gracias a la recomendación directa de nuestros clientes."
+          }
+        },
+        {
+          "type": "chapter",
+          "settings": {
+            "tab_tag": "TALLER",
+            "tab_title": "Precisión en Boxes",
+            "image_hint": "Foto de maquinaria de montaje o balanceo",
+            "image_badge": "EQUIPAMIENTO PROFESIONAL",
+            "kicker": "02 · EN EL TALLER",
+            "title": "COMPRA ONLINE Y SAL RODANDO EN MINUTOS",
+            "description": "No solo vendemos neumáticos: nos encargamos de todo el proceso. Compras desde tu teléfono, agendas tu llegada y nuestro equipo deja tu vehículo listo con balanceo de precisión.",
+            "highlight": "Instalación, balanceo y revisión preventiva en un solo lugar."
+          }
+        },
+        {
+          "type": "chapter",
+          "settings": {
+            "tab_tag": "VALORES",
+            "tab_title": "Asesoría Honesta",
+            "image_hint": "Foto atendiendo a un cliente o revisando frenos",
+            "image_badge": "TRANSPARENCIA TOTAL",
+            "kicker": "03 · NUESTRO SELLO",
+            "title": "TE DECIMOS LA VERDAD SOBRE TUS NEUMÁTICOS Y FRENOS",
+            "description": "Si un neumático aún tiene vida útil o solo requiere rotación y balanceo, te lo decimos. Preferimos ganar un cliente de por vida antes que hacer una venta innecesaria.",
+            "highlight": "Calificación 4.8/5 respaldada por más de 140 reseñas reales."
+          }
+        },
+        {
+          "type": "chapter",
+          "settings": {
+            "tab_tag": "GARANTÍA",
+            "tab_title": "Respaldo Real",
+            "image_hint": "Foto de neumáticos nuevos en bodega o marcas",
+            "image_badge": "GARANTÍA OFICIAL",
+            "kicker": "04 · SEGURIDAD EN RUTA",
+            "title": "MARCAS SELECCIONADAS PARA LAS CALLES DE CHILE",
+            "description": "Trabajamos con marcas probadas en ciudad, carretera y terrenos exigentes, asegurando durabilidad, agarre en lluvia y garantía oficial de fábrica.",
+            "highlight": "Stock disponible para entrega e instalación inmediata en Quilpué."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

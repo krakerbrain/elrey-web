@@ -166,13 +166,34 @@
                     aria-describedby="a11y-refresh-page-message"
                   >
                     {%- for option in search.sort_options -%}
+                      {% liquid
+                        assign option_name = option.name
+                        case option.value
+                          when 'manual'
+                            assign option_name = 'Destacados'
+                          when 'best-selling'
+                            assign option_name = 'Más vendidos'
+                          when 'title-ascending'
+                            assign option_name = 'Alfabéticamente, A-Z'
+                          when 'title-descending'
+                            assign option_name = 'Alfabéticamente, Z-A'
+                          when 'price-ascending'
+                            assign option_name = 'Precio: de menor a mayor'
+                          when 'price-descending'
+                            assign option_name = 'Precio: de mayor a menor'
+                          when 'created-ascending'
+                            assign option_name = 'Fecha: de antiguo a reciente'
+                          when 'created-descending'
+                            assign option_name = 'Fecha: de reciente a antiguo'
+                        endcase
+                      %}
                       <option
                         value="{{ option.value | escape }}"
                         {% if option.value == sort_by %}
                           selected="selected"
                         {% endif %}
                       >
-                        {{ option.name | escape }}
+                        {{ option_name | escape }}
                       </option>
                     {%- endfor -%}
                   </select>
@@ -257,67 +278,105 @@
                 role="list"
               >
                 {%- assign skip_card_product_styles = false -%}
+                {%- assign current_render_index = 0 -%}
+
+                {%- comment -%} 1. Primero productos disponibles y otros resultados (artículos, páginas) {%- endcomment -%}
                 {%- for item in search.results -%}
-                  {% assign lazy_load = false %}
-                  {%- if forloop.index > 2 -%}
-                    {%- assign lazy_load = true -%}
+                  {%- assign is_sold_out_product = false -%}
+                  {%- if item.object_type == 'product' and item.available == false -%}
+                    {%- assign is_sold_out_product = true -%}
                   {%- endif -%}
 
-                  <li
-                    class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-                    {% if settings.animations_reveal_on_scroll %}
-                      data-cascade
-                    {% endif %}
-                  >
-                    {%- case item.object_type -%}
-                      {%- when 'product' -%}
-                        {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
-                        {% render 'card-product',
-                          card_product: item,
-                          media_aspect_ratio: section.settings.image_ratio,
-                          image_shape: section.settings.image_shape,
-                          show_secondary_image: section.settings.show_secondary_image,
-                          show_vendor: section.settings.show_vendor,
-                          show_rating: section.settings.show_rating,
-                          lazy_load: lazy_load,
-                          skip_styles: skip_card_product_styles,
-                          product_view_context: 'search'
-                        %}
-                        {%- assign skip_card_product_styles = true -%}
-                      {%- when 'article' -%}
-                        {% render 'article-card',
-                          article: item,
-                          show_image: true,
-                          show_date: section.settings.article_show_date,
-                          show_author: section.settings.article_show_author,
-                          show_badge: true,
-                          media_aspect_ratio: 1,
-                          lazy_load: lazy_load
-                        %}
-                      {%- when 'page' -%}
-                        <div class="article-card-wrapper card-wrapper underline-links-hover">
-                          <div
-                            class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
-                            style="--ratio-percent: 100%;"
-                          >
-                            <div class="card__content">
-                              <div class="card__information">
-                                <h3 class="card__heading">
-                                  <a href="{{ item.url }}" class="full-unstyled-link">
-                                    {{ item.title | truncate: 50 | escape }}
-                                  </a>
-                                </h3>
-                              </div>
-                              <div class="card__badge {{ settings.badge_position }}">
-                                <span class="badge color-{{ settings.color_schemes | first }}">
-                                  {{- 'templates.search.page' | t -}}
-                                </span>
+                  {%- unless is_sold_out_product -%}
+                    {%- assign current_render_index = current_render_index | plus: 1 -%}
+                    {% assign lazy_load = false %}
+                    {%- if current_render_index > 2 -%}
+                      {%- assign lazy_load = true -%}
+                    {%- endif -%}
+
+                    <li
+                      class="grid__item product-grid__item--available{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                      {% if settings.animations_reveal_on_scroll %}
+                        data-cascade
+                      {% endif %}
+                    >
+                      {%- case item.object_type -%}
+                        {%- when 'product' -%}
+                          {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
+                          {% render 'card-product',
+                            card_product: item,
+                            media_aspect_ratio: section.settings.image_ratio,
+                            image_shape: section.settings.image_shape,
+                            show_secondary_image: section.settings.show_secondary_image,
+                            show_vendor: section.settings.show_vendor,
+                            show_rating: section.settings.show_rating,
+                            lazy_load: lazy_load,
+                            skip_styles: skip_card_product_styles,
+                            product_view_context: 'search'
+                          %}
+                          {%- assign skip_card_product_styles = true -%}
+                        {%- when 'article' -%}
+                          {% render 'article-card',
+                            article: item,
+                            show_image: true,
+                            show_date: section.settings.article_show_date,
+                            show_author: section.settings.article_show_author,
+                            show_badge: true,
+                            media_aspect_ratio: 1,
+                            lazy_load: lazy_load
+                          %}
+                        {%- when 'page' -%}
+                          <div class="article-card-wrapper card-wrapper underline-links-hover">
+                            <div
+                              class="card card--card card--text ratio color-{{ settings.blog_card_color_scheme }}"
+                              style="--ratio-percent: 100%;"
+                            >
+                              <div class="card__content">
+                                <div class="card__information">
+                                  <h3 class="card__heading">
+                                    <a href="{{ item.url }}" class="full-unstyled-link">
+                                      {{ item.title | truncate: 50 | escape }}
+                                    </a>
+                                  </h3>
+                                </div>
+                                <div class="card__badge {{ settings.badge_position }}">
+                                  <span class="badge color-{{ settings.color_schemes | first }}">
+                                    {{- 'templates.search.page' | t -}}
+                                  </span>
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                    {%- endcase -%}
-                  </li>
+                      {%- endcase -%}
+                    </li>
+                  {%- endunless -%}
+                {%- endfor -%}
+
+                {%- comment -%} 2. Productos agotados desplazados automáticamente al final {%- endcomment -%}
+                {%- for item in search.results -%}
+                  {%- if item.object_type == 'product' and item.available == false -%}
+                    {%- assign current_render_index = current_render_index | plus: 1 -%}
+                    <li
+                      class="grid__item product-grid__item--soldout{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                      {% if settings.animations_reveal_on_scroll %}
+                        data-cascade
+                      {% endif %}
+                    >
+                      {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
+                      {% render 'card-product',
+                        card_product: item,
+                        media_aspect_ratio: section.settings.image_ratio,
+                        image_shape: section.settings.image_shape,
+                        show_secondary_image: section.settings.show_secondary_image,
+                        show_vendor: section.settings.show_vendor,
+                        show_rating: section.settings.show_rating,
+                        lazy_load: true,
+                        skip_styles: skip_card_product_styles,
+                        product_view_context: 'search'
+                      %}
+                      {%- assign skip_card_product_styles = true -%}
+                    </li>
+                  {%- endif -%}
                 {%- endfor -%}
               </ul>
               {%- if paginate.pages > 1 -%}
@@ -352,7 +411,7 @@
     {
       "type": "select",
       "id": "columns_mobile",
-      "default": "2",
+      "default": "1",
       "label": "t:sections.main-search.settings.columns_mobile.label",
       "options": [
         {

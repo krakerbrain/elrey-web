@@ -22,8 +22,8 @@
 
               # Mapeo explícito de rutas de navegación
               if link_title_lower contains 'neumatic' or link_title_lower contains 'catálogo' or link_title_lower contains 'catalogo'
-                assign target_url = routes.collections_url
-              elsif target_url == '#' or target_url == ''
+                assign target_url = routes.all_products_collection_url
+              elsif target_url == '#' or target_url == '' or target_url contains '#'
                 if link_title_lower contains 'servicio'
                   assign target_url = '/pages/servicios'
                 elsif link_title_lower contains 'nosotros' or link_title_lower contains 'empresa'
@@ -32,6 +32,12 @@
                   assign target_url = '/pages/contacto'
                 elsif link_title_lower contains 'inicio' or link_title_lower contains 'home'
                   assign target_url = routes.root_url
+                endif
+              elsif target_url == '/' or target_url == routes.root_url
+                if link_title_lower contains 'nosotros' or link_title_lower contains 'empresa'
+                  assign target_url = '/pages/nosotros'
+                elsif link_title_lower contains 'servicio'
+                  assign target_url = '/pages/servicios'
                 endif
               endif
 
@@ -46,6 +52,8 @@
               else
                 if target_url != '/' and target_url != routes.root_url and target_url != '#' and target_url != ''
                   if current_path == target_url
+                    assign is_active = true
+                  elsif target_url contains '/servicios' and current_path contains '/servicios'
                     assign is_active = true
                   endif
                 endif
@@ -67,7 +75,7 @@
             <a href="{{ routes.root_url }}" class="custom-navbar__link{% if is_index_page %} custom-navbar__link--active{% endif %}"{% if is_index_page %} aria-current="page"{% endif %}>Inicio</a>
           </li>
           <li class="custom-navbar__item">
-            <a href="{{ routes.collections_url }}" class="custom-navbar__link{% if current_path == routes.collections_url or current_path == '/collections' %} custom-navbar__link--active{% endif %}"{% if current_path == routes.collections_url or current_path == '/collections' %} aria-current="page"{% endif %}>Neumáticos</a>
+            <a href="{{ routes.all_products_collection_url }}" class="custom-navbar__link{% if current_path == routes.all_products_collection_url or current_path == '/collections/all' or current_path == routes.collections_url or current_path == '/collections' %} custom-navbar__link--active{% endif %}"{% if current_path == routes.all_products_collection_url or current_path == '/collections/all' or current_path == routes.collections_url or current_path == '/collections' %} aria-current="page"{% endif %}>Neumáticos</a>
           </li>
           <li class="custom-navbar__item">
             <a href="/pages/servicios" class="custom-navbar__link{% if current_path == '/pages/servicios' %} custom-navbar__link--active{% endif %}"{% if current_path == '/pages/servicios' %} aria-current="page"{% endif %}>Servicios</a>

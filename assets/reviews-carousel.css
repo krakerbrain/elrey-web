@@ -363,3 +363,59 @@
   opacity: 1;
   transform: scale(1.15);
 }
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE MÓVIL
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 749px) {
+  .reviews-carousel {
+    padding-top: calc(var(--reviews-pt, 7rem) * 0.7);
+    padding-bottom: calc(var(--reviews-pb, 8rem) * 0.7);
+  }
+
+  .reviews-carousel__inner {
+    padding: 0 1.6rem;
+  }
+
+  .reviews-carousel__layout {
+    gap: 3.2rem;
+  }
+
+  .reviews-carousel__title {
+    margin-bottom: 2rem;
+  }
+
+  .reviews-carousel__summary-stars {
+    margin-bottom: 2.2rem;
+  }
+
+  .reviews-carousel__viewport,
+  .reviews-card {
+    border-radius: 2rem;
+  }
+
+  .reviews-card {
+    padding: 2.4rem 2rem 2.8rem;
+    min-height: 20rem;
+  }
+
+  .reviews-card__avatar-wrap {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+
+  .reviews-card__author-name {
+    font-size: 1.6rem;
+  }
+
+  .reviews-card__crown {
+    width: 2.6rem;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .reviews-carousel__btn {
+    width: 100%;
+    text-align: center;
+  }
+}

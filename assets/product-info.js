@@ -217,6 +217,12 @@ if (!customElements.get('product-info')) {
             window.variantStrings.soldOut
           );
 
+          const sourceWaBtn = html.querySelector('.product-elrey__btn-whatsapp-soldout');
+          const destWaBtn = this.querySelector('.product-elrey__btn-whatsapp-soldout');
+          if (sourceWaBtn && destWaBtn) {
+            destWaBtn.href = sourceWaBtn.href;
+          }
+
           publish(PUB_SUB_EVENTS.variantChange, {
             data: {
               sectionId: this.sectionId,

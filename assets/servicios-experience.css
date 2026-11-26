@@ -1,0 +1,937 @@
+/* ==========================================================================
+   Servicios Experience Section (Neumáticos El Rey)
+   Cumple estrictamente con CSS_GUIDELINES.md y .gemini/rules.md:
+   - CERO !important
+   - Escala REM 1rem = 10px (Dawn standard)
+   - Variables de color del sistema (--elrey-red, --elrey-black, etc.)
+   - Estilos estrictamente acotados a .servicios-exp
+   ========================================================================== */
+
+.servicios-exp {
+  position: relative;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding-top: var(--servicios-pt, 6.4rem);
+  padding-bottom: var(--servicios-pb, 7.2rem);
+  font-family: var(--font-body-family, sans-serif);
+  overflow: hidden;
+}
+
+.servicios-exp--light {
+  background-color: #ffffff;
+  color: var(--elrey-text-dark, #1e293b);
+}
+
+/* Textura sutil de grilla técnica de taller */
+.servicios-exp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 4.8rem 4.8rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.servicios-exp--light::before {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+.servicios-exp__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   HEADER: Cinta diagonal El Rey + Título + Telemetría del Taller
+   -------------------------------------------------------------------------- */
+.servicios-exp__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.2rem;
+  align-items: end;
+  margin-bottom: 4.4rem;
+}
+
+@media screen and (min-width: 960px) {
+  .servicios-exp__top {
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 4.8rem;
+  }
+}
+
+.servicios-exp__header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.servicios-exp__ribbon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.servicios-exp__ribbon-red {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: calc(100% + 0.4rem);
+  height: calc(100% + 0.4rem);
+  background-color: var(--elrey-red, #e31c24);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
+  z-index: 1;
+}
+
+.servicios-exp__ribbon-black {
+  position: relative;
+  background-color: var(--elrey-black, #000000);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
+  padding: 1rem 4.2rem 1rem 2.2rem;
+  z-index: 2;
+}
+
+.servicios-exp__eyebrow {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.servicios-exp__heading {
+  margin: 0;
+  font-size: clamp(2.8rem, 3.8vw, 4.4rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.servicios-exp--light .servicios-exp__heading {
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__heading-accent {
+  color: var(--elrey-red, #e31c24);
+}
+
+.servicios-exp__lead {
+  margin: 1.6rem 0 0;
+  font-size: 1.6rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 62rem;
+}
+
+.servicios-exp--light .servicios-exp__lead {
+  color: #475569;
+}
+
+.servicios-exp__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.servicios-exp__metric-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 0.3rem solid var(--elrey-red, #e31c24);
+  border-radius: 0.6rem;
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.servicios-exp--light .servicios-exp__metric-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.servicios-exp__metric-value {
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.servicios-exp--light .servicios-exp__metric-value {
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__metric-label {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.3;
+}
+
+.servicios-exp--light .servicios-exp__metric-label {
+  color: #475569;
+}
+
+/* --------------------------------------------------------------------------
+   SELECTOR DE BOXES (3 Servicios principales de la página inicial)
+   -------------------------------------------------------------------------- */
+.servicios-exp__bays {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+  margin-bottom: 2.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .servicios-exp__bays {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.8rem;
+  }
+}
+
+.servicios-exp__bay-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  width: 100%;
+  text-align: left;
+  padding: 1.8rem 2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.8rem;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.servicios-exp--light .servicios-exp__bay-btn {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__bay-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(227, 28, 36, 0.6);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.servicios-exp--light .servicios-exp__bay-btn:hover {
+  background: #ffffff;
+  border-color: var(--elrey-red, #e31c24);
+}
+
+.servicios-exp__bay-btn.is-active {
+  background: linear-gradient(135deg, rgba(227, 28, 36, 0.18) 0%, rgba(17, 17, 17, 0.95) 100%);
+  border-color: var(--elrey-red, #e31c24);
+  box-shadow: 0 1rem 2.4rem rgba(227, 28, 36, 0.18);
+}
+
+.servicios-exp--light .servicios-exp__bay-btn.is-active {
+  background: linear-gradient(135deg, rgba(227, 28, 36, 0.08) 0%, #ffffff 100%);
+  border-color: var(--elrey-red, #e31c24);
+  box-shadow: 0 1rem 2.4rem rgba(227, 28, 36, 0.12);
+}
+
+.servicios-exp__bay-icon {
+  flex-shrink: 0;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 0.6rem;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.servicios-exp--light .servicios-exp__bay-icon {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__bay-btn.is-active .servicios-exp__bay-icon {
+  background-color: var(--elrey-red, #e31c24);
+  border-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+}
+
+.servicios-exp__bay-icon svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.servicios-exp__bay-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.servicios-exp__bay-code {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--elrey-red, #e31c24);
+}
+
+.servicios-exp__bay-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.servicios-exp__bay-short {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.35;
+}
+
+.servicios-exp--light .servicios-exp__bay-short {
+  color: #475569;
+}
+
+/* --------------------------------------------------------------------------
+   CONSOLA PRINCIPAL DEL SERVICIO ACTIVO (Media + Ficha Técnica + Síntomas)
+   -------------------------------------------------------------------------- */
+.servicios-exp__console {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2rem 4.8rem rgba(0, 0, 0, 0.45);
+}
+
+.servicios-exp--light .servicios-exp__console {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 1.6rem 4rem rgba(15, 23, 42, 0.08);
+}
+
+.servicios-exp__panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  animation: serviciosPanelIn 0.32s ease;
+}
+
+.servicios-exp__panel[hidden] {
+  display: none;
+}
+
+@media screen and (min-width: 900px) {
+  .servicios-exp__panel {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+}
+
+@keyframes serviciosPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Columna Izquierda: Visual + Indicadores de Diagnóstico ("¿Cuándo revisarlo?") */
+.servicios-exp__visual-col {
+  display: flex;
+  flex-direction: column;
+  background: #0e0e0e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media screen and (min-width: 900px) {
+  .servicios-exp__visual-col {
+    border-bottom: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+.servicios-exp--light .servicios-exp__visual-col {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.servicios-exp__media-frame {
+  position: relative;
+  min-height: 26rem;
+  flex: 1 1 auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.servicios-exp__media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.servicios-exp__placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 26rem;
+  padding: 3.2rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.2rem;
+  background: radial-gradient(circle at 50% 35%, rgba(227, 28, 36, 0.14), rgba(14, 14, 14, 0.96) 70%);
+}
+
+.servicios-exp--light .servicios-exp__placeholder {
+  background: radial-gradient(circle at 50% 35%, rgba(227, 28, 36, 0.08), #f1f5f9 75%);
+}
+
+.servicios-exp__placeholder-icon {
+  width: 5.2rem;
+  height: 5.2rem;
+  color: var(--elrey-red, #e31c24);
+}
+
+.servicios-exp__placeholder-tag {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--elrey-red, #e31c24);
+}
+
+.servicios-exp__placeholder-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 34rem;
+  line-height: 1.4;
+}
+
+.servicios-exp--light .servicios-exp__placeholder-text {
+  color: #334155;
+}
+
+.servicios-exp__media-badge {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 1.6rem;
+  background: rgba(0, 0, 0, 0.86);
+  border-left: 0.4rem solid var(--elrey-red, #e31c24);
+  padding: 0.8rem 1.4rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 100%, 0 100%);
+}
+
+.servicios-exp__media-badge-text {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Bloque de Síntomas / Señales de Alerta */
+.servicios-exp__symptoms {
+  padding: 2rem 2.4rem 2.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.servicios-exp--light .servicios-exp__symptoms {
+  border-top-color: #e2e8f0;
+}
+
+.servicios-exp__symptoms-label {
+  margin: 0 0 1.2rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.servicios-exp--light .servicios-exp__symptoms-label {
+  color: #64748b;
+}
+
+.servicios-exp__symptoms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servicios-exp__symptom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.3;
+}
+
+.servicios-exp--light .servicios-exp__symptom-chip {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.servicios-exp__symptom-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--elrey-red, #e31c24);
+  flex-shrink: 0;
+}
+
+/* Columna Derecha: Ficha Técnica y Acción */
+.servicios-exp__spec-col {
+  position: relative;
+  padding: 3.2rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4rem;
+}
+
+@media screen and (min-width: 960px) {
+  .servicios-exp__spec-col {
+    padding: 4rem 4.2rem;
+  }
+}
+
+.servicios-exp__watermark {
+  position: absolute;
+  top: 1.6rem;
+  right: 2.4rem;
+  font-size: 9.6rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+.servicios-exp--light .servicios-exp__watermark {
+  color: rgba(15, 23, 42, 0.05);
+}
+
+.servicios-exp__spec-kicker {
+  margin: 0 0 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--elrey-red, #e31c24);
+}
+
+.servicios-exp__spec-title {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2.4rem, 2.8vw, 3.2rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.servicios-exp--light .servicios-exp__spec-title {
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__spec-desc {
+  margin: 0 0 2.2rem;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.servicios-exp--light .servicios-exp__spec-desc {
+  color: #334155;
+}
+
+.servicios-exp__includes-title {
+  margin: 0 0 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.servicios-exp--light .servicios-exp__includes-title {
+  color: #64748b;
+}
+
+.servicios-exp__includes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.servicios-exp__includes-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+.servicios-exp--light .servicios-exp__includes-item {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.servicios-exp__includes-check {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  color: var(--elrey-red, #e31c24);
+  margin-top: 0.1rem;
+}
+
+.servicios-exp__highlight-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: 0.6rem;
+  background: rgba(227, 28, 36, 0.12);
+  border-left: 0.4rem solid var(--elrey-red, #e31c24);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+.servicios-exp--light .servicios-exp__highlight-bar {
+  background: rgba(227, 28, 36, 0.08);
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__spec-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.servicios-exp--light .servicios-exp__spec-footer {
+  border-top-color: #e2e8f0;
+}
+
+.servicios-exp__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.3rem 2.4rem;
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 100%, 0 100%);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.servicios-exp__cta-btn:hover {
+  background-color: #c2141b;
+  transform: translateY(-2px);
+}
+
+.servicios-exp__cta-btn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.servicios-exp__nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.servicios-exp__nav-counter {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.servicios-exp--light .servicios-exp__nav-counter {
+  color: #475569;
+}
+
+.servicios-exp__arrow-btn {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.servicios-exp--light .servicios-exp__arrow-btn {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__arrow-btn:hover {
+  background: var(--elrey-red, #e31c24);
+  border-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+}
+
+.servicios-exp__arrow-btn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   FLUJO PIT-STOP (3 Pasos) + BANNER DE TALLER EN QUILPUÉ
+   -------------------------------------------------------------------------- */
+.servicios-exp__bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+  margin-top: 3.6rem;
+}
+
+@media screen and (min-width: 900px) {
+  .servicios-exp__bottom-grid {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.servicios-exp__pitstop {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 2.8rem;
+}
+
+.servicios-exp--light .servicios-exp__pitstop {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.servicios-exp__pitstop-eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--elrey-red, #e31c24);
+}
+
+.servicios-exp__pitstop-heading {
+  margin: 0 0 2.2rem;
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.servicios-exp--light .servicios-exp__pitstop-heading {
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 640px) {
+  .servicios-exp__steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.servicios-exp__step {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.7rem;
+  padding: 1.8rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.servicios-exp--light .servicios-exp__step {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.servicios-exp__step-num {
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--elrey-red, #e31c24);
+  letter-spacing: 0.06em;
+}
+
+.servicios-exp__step-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.servicios-exp--light .servicios-exp__step-title {
+  color: var(--elrey-black, #000000);
+}
+
+.servicios-exp__step-text {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.servicios-exp--light .servicios-exp__step-text {
+  color: #475569;
+}
+
+/* Tarjeta de Taller Directo */
+.servicios-exp__workshop-card {
+  background: linear-gradient(155deg, #1b0b0c 0%, #111111 100%);
+  border: 1px solid rgba(227, 28, 36, 0.38);
+  border-radius: 1rem;
+  padding: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.servicios-exp--light .servicios-exp__workshop-card {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.servicios-exp__workshop-tag {
+  display: inline-block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--elrey-red, #e31c24);
+  margin-bottom: 0.8rem;
+}
+
+.servicios-exp__workshop-title {
+  margin: 0 0 1rem;
+  font-size: 2.2rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.servicios-exp__workshop-info {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.servicios-exp__workshop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.servicios-exp__workshop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 2rem;
+  border-radius: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.servicios-exp__workshop-link--primary {
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+}
+
+.servicios-exp__workshop-link--primary:hover {
+  background-color: #c2141b;
+  transform: translateY(-2px);
+}
+
+.servicios-exp__workshop-link--secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.servicios-exp__workshop-link--secondary:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}

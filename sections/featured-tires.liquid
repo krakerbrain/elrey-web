@@ -22,7 +22,7 @@
       </div>
 
       {%- if collection != blank -%}
-        <a href="{{ collection.url }}" class="featured-tires__catalog-link">
+        <a href="{{ routes.collections_url }}" class="featured-tires__catalog-link">
           <span>Ver catálogo completo</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
         </a>
@@ -33,14 +33,36 @@
     {%- if collection != blank and collection.products_count > 0 -%}
       <div class="featured-tires__slider-wrapper">
         <ul id="FeaturedTiresSlider-{{ section.id }}" class="featured-tires__slider" role="list" data-slider>
-          {%- for product in collection.products limit: products_limit -%}
-            <li class="featured-tires__item" data-slide-index="{{ forloop.index0 }}">
-              {% render 'card-product',
-                card_product: product,
-                section_id: section.id
-              %}
-            </li>
+          {%- assign rendered_count = 0 -%}
+          {%- comment -%} 1. Primero neumáticos disponibles {%- endcomment -%}
+          {%- for product in collection.products -%}
+            {%- if product.available and rendered_count < products_limit -%}
+              <li class="featured-tires__item" data-slide-index="{{ rendered_count }}">
+                {% render 'card-product',
+                  card_product: product,
+                  section_id: section.id
+                %}
+              </li>
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+            {%- endif -%}
           {%- endfor -%}
+
+          {%- comment -%} 2. Si aún no se alcanza el límite, mostrar agotados al final {%- endcomment -%}
+          {%- if rendered_count < products_limit -%}
+            {%- for product in collection.products -%}
+              {%- unless product.available -%}
+                {%- if rendered_count < products_limit -%}
+                  <li class="featured-tires__item" data-slide-index="{{ rendered_count }}">
+                    {% render 'card-product',
+                      card_product: product,
+                      section_id: section.id
+                    %}
+                  </li>
+                  {%- assign rendered_count = rendered_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
         </ul>
 
         <!-- Dots de Navegación en la parte inferior -->

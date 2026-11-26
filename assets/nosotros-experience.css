@@ -1,0 +1,795 @@
+/* ==========================================================================
+   Nosotros Experience Section (Neumáticos El Rey)
+   Cumple estrictamente con CSS_GUIDELINES.md y .gemini/rules.md:
+   - CERO !important
+   - Escala REM 1rem = 10px (Dawn standard)
+   - Variables de color del sistema (--elrey-red, --elrey-black, etc.)
+   - Estilos estrictamente acotados a .nosotros-exp
+   ========================================================================== */
+
+.nosotros-exp {
+  position: relative;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding-top: var(--nosotros-pt, 6.4rem);
+  padding-bottom: var(--nosotros-pb, 7.2rem);
+  font-family: var(--font-body-family, sans-serif);
+  overflow: hidden;
+}
+
+.nosotros-exp--light {
+  background-color: #ffffff;
+  color: var(--elrey-text-dark, #1e293b);
+}
+
+/* Textura sutil de grilla técnica de fondo */
+.nosotros-exp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 4.8rem 4.8rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nosotros-exp--light::before {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+.nosotros-exp__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   HEADER: Cinta diagonal El Rey + Título + Métricas tipo Telemetría
+   -------------------------------------------------------------------------- */
+.nosotros-exp__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.2rem;
+  align-items: end;
+  margin-bottom: 4.4rem;
+}
+
+@media screen and (min-width: 960px) {
+  .nosotros-exp__top {
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 4.8rem;
+  }
+}
+
+.nosotros-exp__header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.nosotros-exp__ribbon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.nosotros-exp__ribbon-red {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: calc(100% + 0.4rem);
+  height: calc(100% + 0.4rem);
+  background-color: var(--elrey-red, #e31c24);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
+  z-index: 1;
+}
+
+.nosotros-exp__ribbon-black {
+  position: relative;
+  background-color: var(--elrey-black, #000000);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
+  padding: 1rem 4.2rem 1rem 2.2rem;
+  z-index: 2;
+}
+
+.nosotros-exp__eyebrow {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.nosotros-exp__heading {
+  margin: 0;
+  font-size: clamp(2.8rem, 3.8vw, 4.4rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.nosotros-exp--light .nosotros-exp__heading {
+  color: var(--elrey-black, #000000);
+}
+
+.nosotros-exp__heading-accent {
+  color: var(--elrey-red, #e31c24);
+}
+
+/* Métricas / Odómetro */
+.nosotros-exp__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.nosotros-exp__metric-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid var(--elrey-red, #e31c24);
+  border-radius: 0.6rem;
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nosotros-exp--light .nosotros-exp__metric-card {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  border-top-color: var(--elrey-red, #e31c24);
+}
+
+.nosotros-exp__metric-value {
+  font-size: clamp(2.2rem, 2.5vw, 3rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.nosotros-exp--light .nosotros-exp__metric-value {
+  color: var(--elrey-black, #000000);
+}
+
+.nosotros-exp__metric-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+.nosotros-exp--light .nosotros-exp__metric-label {
+  color: var(--elrey-text-muted, #64748b);
+}
+
+/* --------------------------------------------------------------------------
+   STAGE INTERACTIVO: Selector de Capítulos + Visor de Imagen + Relato
+   -------------------------------------------------------------------------- */
+.nosotros-exp__stage {
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.45);
+  margin-bottom: 2.8rem;
+}
+
+.nosotros-exp--light .nosotros-exp__stage {
+  background-color: #0b0b0b;
+  color: #ffffff;
+  box-shadow: 0 2rem 4.8rem rgba(15, 23, 42, 0.14);
+}
+
+/* Barra superior de capítulos (Tabs tipo Pit-Stop) */
+.nosotros-exp__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #0d0d0d;
+}
+
+@media screen and (min-width: 750px) {
+  .nosotros-exp__tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.nosotros-exp__tab {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.8rem 2rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: #94a3b8;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media screen and (min-width: 750px) {
+  .nosotros-exp__tab {
+    border-bottom: 0;
+  }
+}
+
+.nosotros-exp__tab:last-child {
+  border-right: 0;
+}
+
+.nosotros-exp__tab:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.nosotros-exp__tab.is-active {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.nosotros-exp__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.3rem;
+  background-color: var(--elrey-red, #e31c24);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nosotros-exp__tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.nosotros-exp__tab-num {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--elrey-red, #e31c24);
+}
+
+.nosotros-exp__tab-label {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+/* Contenido del Stage: Visor de Imagen + Panel de Historia */
+.nosotros-exp__stage-body {
+  position: relative;
+}
+
+.nosotros-exp__panel {
+  display: none;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  animation: nosotrosPanelFade 0.35s ease;
+}
+
+.nosotros-exp__panel.is-active {
+  display: grid;
+}
+
+@media screen and (min-width: 900px) {
+  .nosotros-exp__panel.is-active {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+@keyframes nosotrosPanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Visor de Imagen del Capítulo */
+.nosotros-exp__media-frame {
+  position: relative;
+  min-height: 30rem;
+  background-color: #090909;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 900px) {
+  .nosotros-exp__media-frame {
+    min-height: 44rem;
+  }
+}
+
+.nosotros-exp__media-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.nosotros-exp__stage:hover .nosotros-exp__media-img {
+  transform: scale(1.03);
+}
+
+/* Placeholder técnico cuando aún no hay imagen */
+.nosotros-exp__placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 30rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 3.2rem 2.4rem;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(227, 28, 36, 0.14), transparent 55%),
+    linear-gradient(135deg, #16181d 0%, #0b0c10 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media screen and (min-width: 900px) {
+  .nosotros-exp__placeholder {
+    min-height: 44rem;
+  }
+}
+
+.nosotros-exp__placeholder-icon {
+  width: 4.8rem;
+  height: 4.8rem;
+  stroke: #94a3b8;
+  opacity: 0.8;
+}
+
+.nosotros-exp__placeholder-tag {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--elrey-red, #e31c24);
+}
+
+.nosotros-exp__placeholder-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  text-align: center;
+  max-width: 32rem;
+}
+
+/* Overlay diagonal sobre la imagen del visor */
+.nosotros-exp__media-badge {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+  background-color: rgba(0, 0, 0, 0.85);
+  border-left: 4px solid var(--elrey-red, #e31c24);
+  padding: 0.9rem 1.8rem;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.nosotros-exp__media-badge-text {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Panel de Información del Capítulo */
+.nosotros-exp__panel-content {
+  position: relative;
+  padding: 3.6rem 3.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(180deg, #161616 0%, #101010 100%);
+}
+
+@media screen and (min-width: 900px) {
+  .nosotros-exp__panel-content {
+    padding: 4.8rem 4.4rem;
+  }
+}
+
+.nosotros-exp__watermark {
+  position: absolute;
+  top: 1.6rem;
+  right: 2.4rem;
+  font-size: 8.8rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+.nosotros-exp__panel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--elrey-red, #e31c24);
+  margin: 0 0 1.2rem;
+}
+
+.nosotros-exp__panel-title {
+  margin: 0 0 1.6rem;
+  font-size: clamp(2.4rem, 2.8vw, 3.2rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.nosotros-exp__panel-text {
+  margin: 0 0 2.4rem;
+  font-size: 1.6rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.nosotros-exp__panel-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.4rem 1.6rem;
+  background-color: rgba(227, 28, 36, 0.1);
+  border: 1px solid rgba(227, 28, 36, 0.3);
+  border-radius: 0.6rem;
+  margin-bottom: 2.4rem;
+}
+
+.nosotros-exp__panel-highlight-icon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  color: var(--elrey-red, #e31c24);
+  margin-top: 0.2rem;
+}
+
+.nosotros-exp__panel-highlight-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.45;
+}
+
+.nosotros-exp__panel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nosotros-exp__nav-hint {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.nosotros-exp__nav-arrows {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.nosotros-exp__arrow-btn {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nosotros-exp__arrow-btn:hover {
+  background-color: var(--elrey-red, #e31c24);
+  border-color: var(--elrey-red, #e31c24);
+}
+
+.nosotros-exp__arrow-btn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   BENTO GRID SECUNDARIO: 2 Espacios de Imagen + Tarjeta Manifiesto / CTA
+   -------------------------------------------------------------------------- */
+.nosotros-exp__bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+}
+
+@media screen and (min-width: 900px) {
+  .nosotros-exp__bento {
+    grid-template-columns: 1.1fr 0.9fr 1fr;
+    gap: 2.4rem;
+  }
+}
+
+.nosotros-exp__bento-photo {
+  position: relative;
+  min-height: 28rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nosotros-exp--light .nosotros-exp__bento-photo {
+  border-color: #e2e8f0;
+  box-shadow: 0 1rem 2.8rem rgba(15, 23, 42, 0.08);
+}
+
+.nosotros-exp__bento-img {
+  width: 100%;
+  height: 100%;
+  min-height: 28rem;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.nosotros-exp__bento-photo:hover .nosotros-exp__bento-img {
+  transform: scale(1.04);
+}
+
+.nosotros-exp__bento-placeholder {
+  min-height: 28rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2.4rem;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #1a1c22 0%, #0d0e12 100%);
+}
+
+.nosotros-exp__bento-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3.2rem 2rem 1.8rem;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nosotros-exp__bento-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 1.2rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+}
+
+.nosotros-exp__bento-title {
+  margin: 0.4rem 0 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+/* Tarjeta Manifiesto + CTA */
+.nosotros-exp__manifesto {
+  background: linear-gradient(155deg, #1b1b1b 0%, #0b0b0b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--elrey-red, #e31c24);
+  border-radius: 1rem;
+  padding: 2.8rem 2.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  color: #ffffff;
+}
+
+.nosotros-exp__manifesto-eyebrow {
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--elrey-red, #e31c24);
+  margin: 0 0 0.8rem;
+}
+
+.nosotros-exp__manifesto-quote {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.nosotros-exp__manifesto-sub {
+  margin: 1rem 0 0;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.nosotros-exp__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 1.4rem 2rem;
+  border-radius: 0.6rem;
+  text-decoration: none;
+  box-shadow: 0 0.6rem 1.8rem rgba(227, 28, 36, 0.3);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nosotros-exp__cta-btn:hover {
+  background-color: var(--elrey-red-dark, #c5161d);
+  transform: translateY(-0.2rem);
+}
+
+.nosotros-exp__cta-btn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+@media screen and (max-width: 749px) {
+  .nosotros-exp {
+    padding-top: calc(var(--nosotros-pt, 6.4rem) * 0.75);
+    padding-bottom: calc(var(--nosotros-pb, 7.2rem) * 0.75);
+  }
+
+  .nosotros-exp__inner {
+    padding: 0 1.6rem;
+  }
+
+  .nosotros-exp__top {
+    gap: 2.2rem;
+    margin-bottom: 2.8rem;
+  }
+
+  /* KPIs iniciales en carrusel horizontal de una sola línea */
+  .nosotros-exp__metrics {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .nosotros-exp__metrics::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nosotros-exp__metric-card {
+    flex: 0 0 44%;
+    min-width: 14.5rem;
+    scroll-snap-align: start;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .nosotros-exp__metric-value {
+    font-size: 2rem;
+  }
+
+  /* Tabs Origen / Taller / Valores / Garantía en carrusel de una línea */
+  .nosotros-exp__tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nosotros-exp__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nosotros-exp__tab {
+    flex: 0 0 auto;
+    min-width: 14rem;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 0;
+    scroll-snap-align: start;
+  }
+
+  .nosotros-exp__tab-label {
+    font-size: 1.3rem;
+  }
+
+  /* Foco en imagen + texto al seleccionar capítulo */
+  .nosotros-exp__media-frame,
+  .nosotros-exp__placeholder {
+    min-height: 22rem;
+    max-height: 26rem;
+  }
+
+  .nosotros-exp__panel-content {
+    padding: 2.2rem 1.8rem;
+  }
+
+  .nosotros-exp__panel-title {
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .nosotros-exp__panel-text {
+    font-size: 1.4rem;
+    line-height: 1.55;
+    margin-bottom: 1.8rem;
+  }
+
+  .nosotros-exp__watermark {
+    font-size: 5.6rem;
+  }
+}

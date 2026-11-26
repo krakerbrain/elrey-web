@@ -1,0 +1,527 @@
+{{ 'servicios-experience.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'servicios-experience.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign exp_id = exp_id | default: 'servicios-default'
+  assign color_scheme = exp_settings.color_scheme | default: 'dark'
+  assign pt = exp_settings.padding_top | default: 64
+  assign pb = exp_settings.padding_bottom | default: 72
+  assign eyebrow = exp_settings.eyebrow | default: 'NUESTROS SERVICIOS EN TALLER'
+  assign heading_before = exp_settings.heading_before | default: 'PRECISIÓN MECÁNICA PARA '
+  assign heading_accent = exp_settings.heading_accent | default: 'TU SEGURIDAD'
+  assign heading_after = exp_settings.heading_after | default: ' EN RUTA'
+  assign lead_text = exp_settings.lead_text | default: 'Selecciona cada especialidad para conocer qué incluye, cuándo revisarla y cotizar atención directa en nuestro taller de Quilpué.'
+
+  assign metric_1_value = exp_settings.metric_1_value | default: '3 BOXES'
+  assign metric_1_label = exp_settings.metric_1_label | default: 'Especialidades clave'
+  assign metric_2_value = exp_settings.metric_2_value | default: 'INCLUIDO'
+  assign metric_2_label = exp_settings.metric_2_label | default: 'Montaje al comprar'
+  assign metric_3_value = exp_settings.metric_3_value | default: 'LUN - SÁB'
+  assign metric_3_label = exp_settings.metric_3_label | default: 'Cumming 1564, Quilpué'
+
+  assign whatsapp_phone = exp_settings.whatsapp_phone | default: '56927078803'
+  assign pitstop_eyebrow = exp_settings.pitstop_eyebrow | default: 'ATENCIÓN SIN VUELTAS'
+  assign pitstop_heading = exp_settings.pitstop_heading | default: 'TU AUTO LISTO EN 3 PASOS'
+
+  assign step_1_title = exp_settings.step_1_title | default: 'Elige o cotiza'
+  assign step_1_text = exp_settings.step_1_text | default: 'Selecciona tus neumáticos online o escríbenos por el servicio de suspensión o frenos.'
+  assign step_2_title = exp_settings.step_2_title | default: 'Llega a Cumming 1564'
+  assign step_2_text = exp_settings.step_2_text | default: 'Te atendemos en Quilpué con diagnóstico honesto y equipamiento profesional.'
+  assign step_3_title = exp_settings.step_3_title | default: 'Sal rodando seguro'
+  assign step_3_text = exp_settings.step_3_text | default: 'Montaje, balanceo de precisión y revisión preventiva con garantía real.'
+
+  assign workshop_tag = exp_settings.workshop_tag | default: 'TALLER EN QUILPUÉ'
+  assign workshop_title = exp_settings.workshop_title | default: 'VISÍTANOS EN CUMMING 1564'
+  assign workshop_info = exp_settings.workshop_info | default: 'Lunes a Viernes 9:00 - 19:00 · Sábado 9:00 - 14:00. Atención directa y sin letra chica.'
+  assign cta_primary_label = exp_settings.cta_primary_label | default: 'VER NEUMÁTICOS'
+  assign cta_primary_link = exp_settings.cta_primary_link | default: routes.all_products_collection_url
+  assign cta_secondary_label = exp_settings.cta_secondary_label | default: '¿CÓMO LLEGAR?'
+  assign cta_secondary_link = exp_settings.cta_secondary_link | default: 'https://www.google.com/maps/dir/?api=1&destination=Cumming+1564%2C+Quilpu%C3%A9%2C+Valpara%C3%ADso%2C+Chile'
+-%}
+
+{%- style -%}
+  #ServiciosExp-{{ exp_id }} {
+    --servicios-pt: {{ pt }}px;
+    --servicios-pb: {{ pb }}px;
+  }
+{%- endstyle -%}
+
+<section
+  id="ServiciosExp-{{ exp_id }}"
+  class="servicios-exp{% if color_scheme == 'light' %} servicios-exp--light{% endif %}"
+  data-section-id="{{ exp_id }}"
+  data-servicios-section
+>
+  <div class="servicios-exp__inner">
+
+    <!-- HEADER: Cinta El Rey + Título + Telemetría -->
+    <div class="servicios-exp__top">
+      <div class="servicios-exp__header-left">
+        {%- if eyebrow != blank -%}
+          <div class="servicios-exp__ribbon-wrapper">
+            <div class="servicios-exp__ribbon-red" aria-hidden="true"></div>
+            <div class="servicios-exp__ribbon-black">
+              <p class="servicios-exp__eyebrow">{{ eyebrow }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <h1 class="servicios-exp__heading">
+          {{ heading_before }}
+          {%- if heading_accent != blank -%}
+            <span class="servicios-exp__heading-accent">{{ heading_accent }}</span>
+          {%- endif -%}
+          {{ heading_after }}
+        </h1>
+
+        {%- if lead_text != blank -%}
+          <p class="servicios-exp__lead">{{ lead_text }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="servicios-exp__metrics" aria-label="Indicadores del taller">
+        {%- if metric_1_value != blank -%}
+          <div class="servicios-exp__metric-card">
+            <span class="servicios-exp__metric-value">{{ metric_1_value }}</span>
+            <span class="servicios-exp__metric-label">{{ metric_1_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if metric_2_value != blank -%}
+          <div class="servicios-exp__metric-card">
+            <span class="servicios-exp__metric-value">{{ metric_2_value }}</span>
+            <span class="servicios-exp__metric-label">{{ metric_2_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if metric_3_value != blank -%}
+          <div class="servicios-exp__metric-card">
+            <span class="servicios-exp__metric-value">{{ metric_3_value }}</span>
+            <span class="servicios-exp__metric-label">{{ metric_3_label }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if exp_blocks != blank and exp_blocks.size > 0 -%}
+      <!-- SELECTOR DE BOXES (Desde bloques configurados) -->
+      <div class="servicios-exp__bays" role="tablist" aria-label="Especialidades de servicio">
+        {%- for block in exp_blocks -%}
+          {%- assign bay_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+          <button
+            type="button"
+            id="ServiciosTab-{{ exp_id }}-{{ forloop.index0 }}"
+            class="servicios-exp__bay-btn{% if forloop.first %} is-active{% endif %}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="ServiciosPanel-{{ exp_id }}-{{ forloop.index0 }}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            data-servicios-tab
+          >
+            <span class="servicios-exp__bay-icon" aria-hidden="true">
+              {%- case block.settings.icon -%}
+                {%- when 'suspension' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v2"></path>
+                    <path d="M7 6h10"></path>
+                    <path d="M16 6 8 9.5 16 13 8 16.5 16 20"></path>
+                    <path d="M7 20h10"></path>
+                    <path d="M12 20v2"></path>
+                  </svg>
+                {%- when 'brakes' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="3.5"></circle>
+                    <circle cx="12" cy="6" r="1" fill="currentColor"></circle>
+                    <circle cx="12" cy="18" r="1" fill="currentColor"></circle>
+                    <circle cx="6" cy="12" r="1" fill="currentColor"></circle>
+                    <circle cx="18" cy="12" r="1" fill="currentColor"></circle>
+                    <path d="M15.5 3.5a9.5 9.5 0 0 1 5 5"></path>
+                  </svg>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                    <line x1="12" y1="3" x2="12" y2="8"></line>
+                    <line x1="12" y1="16" x2="12" y2="21"></line>
+                    <line x1="3" y1="12" x2="8" y2="12"></line>
+                    <line x1="16" y1="12" x2="21" y2="12"></line>
+                  </svg>
+              {%- endcase -%}
+            </span>
+            <span class="servicios-exp__bay-meta">
+              <span class="servicios-exp__bay-code">BOX {{ bay_num }} · {{ block.settings.bay_code | default: 'ESPECIALIDAD' }}</span>
+              <span class="servicios-exp__bay-title">{{ block.settings.title }}</span>
+              <span class="servicios-exp__bay-short">{{ block.settings.short_desc }}</span>
+            </span>
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <!-- CONSOLA DE SERVICIO ACTIVO -->
+      <div class="servicios-exp__console">
+        {%- for block in exp_blocks -%}
+          {%- assign bay_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+          {%- assign wa_msg = 'Hola Neumáticos El Rey, quiero cotizar el servicio de ' | append: block.settings.title | url_encode -%}
+          <div
+            id="ServiciosPanel-{{ exp_id }}-{{ forloop.index0 }}"
+            class="servicios-exp__panel{% if forloop.first %} is-active{% endif %}"
+            role="tabpanel"
+            aria-labelledby="ServiciosTab-{{ exp_id }}-{{ forloop.index0 }}"
+            {% unless forloop.first %}hidden{% endunless %}
+            data-servicios-panel
+            data-service-index="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="servicios-exp__visual-col">
+              <div class="servicios-exp__media-frame">
+                {% render 'service-image',
+                  image: block.settings.image,
+                  icon: block.settings.icon,
+                  alt: block.settings.title,
+                  img_class: 'servicios-exp__media-img',
+                  img_width: 1200,
+                  placeholder_mode: 'console',
+                  bay_num: bay_num,
+                  hint: block.settings.image_hint
+                %}
+
+                {%- if block.settings.image_badge != blank -%}
+                  <div class="servicios-exp__media-badge">
+                    <span class="servicios-exp__media-badge-text">{{ block.settings.image_badge }}</span>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.symptoms != blank -%}
+                <div class="servicios-exp__symptoms">
+                  <p class="servicios-exp__symptoms-label">¿CUÁNDO REVISARLO? · SEÑALES DE ALERTA</p>
+                  <ul class="servicios-exp__symptoms-list">
+                    {%- assign symptom_items = block.settings.symptoms | split: '|' -%}
+                    {%- for item in symptom_items -%}
+                      {%- assign clean_item = item | strip -%}
+                      {%- if clean_item != blank -%}
+                        <li class="servicios-exp__symptom-chip">
+                          <span class="servicios-exp__symptom-dot" aria-hidden="true"></span>
+                          <span>{{ clean_item }}</span>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="servicios-exp__spec-col">
+              <span class="servicios-exp__watermark" aria-hidden="true">{{ bay_num }}</span>
+
+              <div>
+                {%- if block.settings.kicker != blank -%}
+                  <p class="servicios-exp__spec-kicker">{{ block.settings.kicker }}</p>
+                {%- endif -%}
+                <h2 class="servicios-exp__spec-title">{{ block.settings.title }}</h2>
+                <p class="servicios-exp__spec-desc">{{ block.settings.description }}</p>
+
+                {%- if block.settings.includes != blank -%}
+                  <p class="servicios-exp__includes-title">QUÉ INCLUYE EN NUESTRO TALLER</p>
+                  <ul class="servicios-exp__includes-list">
+                    {%- assign include_items = block.settings.includes | split: '|' -%}
+                    {%- for inc in include_items -%}
+                      {%- assign clean_inc = inc | strip -%}
+                      {%- if clean_inc != blank -%}
+                        <li class="servicios-exp__includes-item">
+                          <svg class="servicios-exp__includes-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                          </svg>
+                          <span>{{ clean_inc }}</span>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.highlight != blank -%}
+                <div class="servicios-exp__highlight-bar">
+                  <span>{{ block.settings.highlight }}</span>
+                </div>
+              {%- endif -%}
+
+              <div class="servicios-exp__spec-footer">
+                <a
+                  href="https://wa.me/{{ whatsapp_phone }}?text={{ wa_msg }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="servicios-exp__cta-btn"
+                >
+                  <span>{{ block.settings.cta_label | default: 'COTIZAR POR WHATSAPP' }}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+
+                <div class="servicios-exp__nav-controls">
+                  <span class="servicios-exp__nav-counter" data-servicios-counter>01 / {{ exp_blocks.size | prepend: '0' | slice: -2, 2 }}</span>
+                  <button type="button" class="servicios-exp__arrow-btn" aria-label="Servicio anterior" data-servicios-prev>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="servicios-exp__arrow-btn" aria-label="Siguiente servicio" data-servicios-next>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <!-- FALLBACK POR DEFECTO (Cuando se renderiza vía page.json con los 3 servicios de la página inicial) -->
+      <div class="servicios-exp__bays" role="tablist" aria-label="Especialidades de servicio">
+        <button type="button" id="ServiciosTab-{{ exp_id }}-0" class="servicios-exp__bay-btn is-active" role="tab" aria-selected="true" aria-controls="ServiciosPanel-{{ exp_id }}-0" tabindex="0" data-servicios-tab>
+          <span class="servicios-exp__bay-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v2"></path>
+              <path d="M7 6h10"></path>
+              <path d="M16 6 8 9.5 16 13 8 16.5 16 20"></path>
+              <path d="M7 20h10"></path>
+              <path d="M12 20v2"></path>
+            </svg>
+          </span>
+          <span class="servicios-exp__bay-meta">
+            <span class="servicios-exp__bay-code">BOX 01 · ESTABILIDAD</span>
+            <span class="servicios-exp__bay-title">SUSPENSIÓN</span>
+            <span class="servicios-exp__bay-short">Amortiguadores, espirales y reparación</span>
+          </span>
+        </button>
+
+        <button type="button" id="ServiciosTab-{{ exp_id }}-1" class="servicios-exp__bay-btn" role="tab" aria-selected="false" aria-controls="ServiciosPanel-{{ exp_id }}-1" tabindex="-1" data-servicios-tab>
+          <span class="servicios-exp__bay-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <circle cx="12" cy="6" r="1" fill="currentColor"></circle>
+              <circle cx="12" cy="18" r="1" fill="currentColor"></circle>
+              <circle cx="6" cy="12" r="1" fill="currentColor"></circle>
+              <circle cx="18" cy="12" r="1" fill="currentColor"></circle>
+              <path d="M15.5 3.5a9.5 9.5 0 0 1 5 5"></path>
+            </svg>
+          </span>
+          <span class="servicios-exp__bay-meta">
+            <span class="servicios-exp__bay-code">BOX 02 · DETENCIÓN SEGURA</span>
+            <span class="servicios-exp__bay-title">FRENOS</span>
+            <span class="servicios-exp__bay-short">Pastillas, discos y mantención completa</span>
+          </span>
+        </button>
+
+        <button type="button" id="ServiciosTab-{{ exp_id }}-2" class="servicios-exp__bay-btn" role="tab" aria-selected="false" aria-controls="ServiciosPanel-{{ exp_id }}-2" tabindex="-1" data-servicios-tab>
+          <span class="servicios-exp__bay-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              <line x1="12" y1="3" x2="12" y2="8"></line>
+              <line x1="12" y1="16" x2="12" y2="21"></line>
+              <line x1="3" y1="12" x2="8" y2="12"></line>
+              <line x1="16" y1="12" x2="21" y2="12"></line>
+            </svg>
+          </span>
+          <span class="servicios-exp__bay-meta">
+            <span class="servicios-exp__bay-code">BOX 03 · RODADO PERFECTO</span>
+            <span class="servicios-exp__bay-title">INSTALACIÓN Y BALANCEO</span>
+            <span class="servicios-exp__bay-short">Montaje, balanceo y válvulas incluidas en la compra</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="servicios-exp__console">
+        {%- for idx in (0..2) -%}
+          {%- liquid
+            case idx
+              when 0
+                assign s_num = '01'
+                assign s_icon = 'suspension'
+                assign s_kicker = 'BOX 01 · TREN DELANTERO Y TRASERO'
+                assign s_title = 'SUSPENSIÓN'
+                assign s_badge = 'AMORTIGUADORES Y ESPIRALES'
+                assign s_hint = 'Foto realizando cambio o revisión de amortiguadores y suspensión'
+                assign s_desc = 'Amortiguadores, espirales y reparación integral para recuperar la estabilidad, el confort y la adherencia de tus neumáticos en ciudad y carretera.'
+                assign s_symptoms = 'Golpes secos en baches|Rebote excesivo al pasar lomos|Desgaste irregular en neumáticos|Inestabilidad en curvas'
+                assign s_includes = 'Revisión y reemplazo de amortiguadores y espirales|Inspección de bujes, rótulas y terminales de dirección|Diagnóstico honesto de tren delantero y trasero'
+                assign s_high = 'Una suspensión en buen estado alarga la vida útil de tus neumáticos y acorta la distancia de frenado.'
+              when 1
+                assign s_num = '02'
+                assign s_icon = 'brakes'
+                assign s_kicker = 'BOX 02 · SEGURIDAD ACTIVA'
+                assign s_title = 'FRENOS'
+                assign s_badge = 'PASTILLAS Y DISCOS'
+                assign s_hint = 'Foto de mantención de frenos, pastillas o discos en taller'
+                assign s_desc = 'Pastillas, discos y mantención completa del sistema de frenado para que tengas respuesta firme, silenciosa y confiable en cada detención.'
+                assign s_symptoms = 'Chirrido o roce metálico al frenar|Vibración en el pedal o volante|Pedal esponjoso o recorrido largo|Mayor distancia para detenerse'
+                assign s_includes = 'Cambio de pastillas y revisión o reemplazo de discos|Limpieza de cáliper y chequeo de líquido de frenos|Prueba de respuesta antes de entregar tu vehículo'
+                assign s_high = 'Revisamos el desgaste real frente a ti: solo cambiamos lo que tu vehículo necesita.'
+              when 2
+                assign s_num = '03'
+                assign s_icon = 'balance'
+                assign s_kicker = 'BOX 03 · INCLUIDO AL COMPRAR TUS NEUMÁTICOS'
+                assign s_title = 'INSTALACIÓN Y BALANCEO'
+                assign s_badge = 'MONTAJE + BALANCEO + VÁLVULAS'
+                assign s_hint = 'Foto de montaje y balanceo computarizado de neumáticos'
+                assign s_desc = 'Montaje, balanceo y válvulas incluidas en la compra de tus neumáticos. Equipamiento de precisión en nuestro taller de Quilpué para salir rodando sin vibraciones.'
+                assign s_symptoms = 'Compra de neumáticos nuevos|Vibración en el volante desde 80 km/h|Desgaste disparejo por falta de rotación|Válvulas resecas o pérdida lenta de aire'
+                assign s_includes = 'Montaje profesional cuidando llantas originales y deportivas|Balanceo computarizado de alta precisión|Válvulas nuevas incluidas en la compra de tus neumáticos'
+                assign s_high = 'Compra online en nuestra tienda y agenda tu instalación directa en Cumming 1564, Quilpué.'
+            endcase
+            assign wa_msg = 'Hola Neumáticos El Rey, quiero cotizar el servicio de ' | append: s_title | url_encode
+          -%}
+          <div
+            id="ServiciosPanel-{{ exp_id }}-{{ idx }}"
+            class="servicios-exp__panel{% if idx == 0 %} is-active{% endif %}"
+            role="tabpanel"
+            aria-labelledby="ServiciosTab-{{ exp_id }}-{{ idx }}"
+            {% unless idx == 0 %}hidden{% endunless %}
+            data-servicios-panel
+            data-service-index="{{ idx }}"
+          >
+            <div class="servicios-exp__visual-col">
+              <div class="servicios-exp__media-frame">
+                {% render 'service-image',
+                  icon: s_icon,
+                  alt: s_title,
+                  img_class: 'servicios-exp__media-img',
+                  img_width: 1200,
+                  placeholder_mode: 'console',
+                  bay_num: s_num,
+                  hint: s_hint
+                %}
+                <div class="servicios-exp__media-badge">
+                  <span class="servicios-exp__media-badge-text">{{ s_badge }}</span>
+                </div>
+              </div>
+
+              <div class="servicios-exp__symptoms">
+                <p class="servicios-exp__symptoms-label">¿CUÁNDO REVISARLO? · SEÑALES DE ALERTA</p>
+                <ul class="servicios-exp__symptoms-list">
+                  {%- assign symptom_items = s_symptoms | split: '|' -%}
+                  {%- for item in symptom_items -%}
+                    <li class="servicios-exp__symptom-chip">
+                      <span class="servicios-exp__symptom-dot" aria-hidden="true"></span>
+                      <span>{{ item }}</span>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </div>
+
+            <div class="servicios-exp__spec-col">
+              <span class="servicios-exp__watermark" aria-hidden="true">{{ s_num }}</span>
+
+              <div>
+                <p class="servicios-exp__spec-kicker">{{ s_kicker }}</p>
+                <h2 class="servicios-exp__spec-title">{{ s_title }}</h2>
+                <p class="servicios-exp__spec-desc">{{ s_desc }}</p>
+
+                <p class="servicios-exp__includes-title">QUÉ INCLUYE EN NUESTRO TALLER</p>
+                <ul class="servicios-exp__includes-list">
+                  {%- assign include_items = s_includes | split: '|' -%}
+                  {%- for inc in include_items -%}
+                    <li class="servicios-exp__includes-item">
+                      <svg class="servicios-exp__includes-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span>{{ inc }}</span>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+
+              <div class="servicios-exp__highlight-bar">
+                <span>{{ s_high }}</span>
+              </div>
+
+              <div class="servicios-exp__spec-footer">
+                <a
+                  href="https://wa.me/{{ whatsapp_phone }}?text={{ wa_msg }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="servicios-exp__cta-btn"
+                >
+                  <span>COTIZAR POR WHATSAPP</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+
+                <div class="servicios-exp__nav-controls">
+                  <span class="servicios-exp__nav-counter" data-servicios-counter>01 / 03</span>
+                  <button type="button" class="servicios-exp__arrow-btn" aria-label="Servicio anterior" data-servicios-prev>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="servicios-exp__arrow-btn" aria-label="Siguiente servicio" data-servicios-next>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <!-- BLOQUE INFERIOR: Flujo Pit-Stop en 3 pasos + Tarjeta Taller Quilpué -->
+    <div class="servicios-exp__bottom-grid">
+      <div class="servicios-exp__pitstop">
+        <p class="servicios-exp__pitstop-eyebrow">{{ pitstop_eyebrow }}</p>
+        <h2 class="servicios-exp__pitstop-heading">{{ pitstop_heading }}</h2>
+
+        <div class="servicios-exp__steps">
+          <div class="servicios-exp__step">
+            <span class="servicios-exp__step-num">PASO 01</span>
+            <h3 class="servicios-exp__step-title">{{ step_1_title }}</h3>
+            <p class="servicios-exp__step-text">{{ step_1_text }}</p>
+          </div>
+          <div class="servicios-exp__step">
+            <span class="servicios-exp__step-num">PASO 02</span>
+            <h3 class="servicios-exp__step-title">{{ step_2_title }}</h3>
+            <p class="servicios-exp__step-text">{{ step_2_text }}</p>
+          </div>
+          <div class="servicios-exp__step">
+            <span class="servicios-exp__step-num">PASO 03</span>
+            <h3 class="servicios-exp__step-title">{{ step_3_title }}</h3>
+            <p class="servicios-exp__step-text">{{ step_3_text }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="servicios-exp__workshop-card">
+        <div>
+          <span class="servicios-exp__workshop-tag">{{ workshop_tag }}</span>
+          <h2 class="servicios-exp__workshop-title">{{ workshop_title }}</h2>
+          <p class="servicios-exp__workshop-info">{{ workshop_info }}</p>
+        </div>
+
+        <div class="servicios-exp__workshop-actions">
+          {%- if cta_primary_label != blank -%}
+            <a href="{{ cta_primary_link }}" class="servicios-exp__workshop-link servicios-exp__workshop-link--primary">
+              {{ cta_primary_label }}
+            </a>
+          {%- endif -%}
+          {%- if cta_secondary_label != blank -%}
+            <a href="{{ cta_secondary_link }}" target="_blank" rel="noopener noreferrer" class="servicios-exp__workshop-link servicios-exp__workshop-link--secondary">
+              {{ cta_secondary_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

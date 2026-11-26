@@ -1,0 +1,452 @@
+{{ 'nosotros-experience.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nosotros-experience.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign exp_id = exp_id | default: 'nosotros-default'
+  assign color_scheme = exp_settings.color_scheme | default: 'dark'
+  assign pt = exp_settings.padding_top | default: 64
+  assign pb = exp_settings.padding_bottom | default: 72
+  assign eyebrow = exp_settings.eyebrow | default: 'SOMOS NEUMÁTICOS EL REY'
+  assign heading_before = exp_settings.heading_before | default: 'MÁS QUE UN TALLER, '
+  assign heading_accent = exp_settings.heading_accent | default: 'TU EQUIPO DE CONFIANZA'
+  assign heading_after = exp_settings.heading_after | default: ' EN QUILPUÉ'
+
+  assign metric_1_value = exp_settings.metric_1_value | default: '+3 AÑOS'
+  assign metric_1_label = exp_settings.metric_1_label | default: 'Creciendo junto a ti'
+  assign metric_2_value = exp_settings.metric_2_value | default: '4.8★'
+  assign metric_2_label = exp_settings.metric_2_label | default: 'Reseñas en Google'
+  assign metric_3_value = exp_settings.metric_3_value | default: '100%'
+  assign metric_3_label = exp_settings.metric_3_label | default: 'Asesoría honesta'
+
+  assign bento_tag_1 = exp_settings.bento_tag_1 | default: 'NUESTRO EQUIPO'
+  assign bento_title_1 = exp_settings.bento_title_1 | default: 'Especialistas que cuidan tu vehículo'
+  assign bento_tag_2 = exp_settings.bento_tag_2 | default: 'TALLER EN QUILPUÉ'
+  assign bento_title_2 = exp_settings.bento_title_2 | default: 'Montaje, balanceo y precisión'
+
+  assign manifesto_eyebrow = exp_settings.manifesto_eyebrow | default: 'NUESTRO COMPROMISO'
+  assign manifesto_quote = exp_settings.manifesto_quote | default: 'Te recomendamos solo lo que tu auto realmente necesita, al precio justo.'
+  assign manifesto_sub = exp_settings.manifesto_sub | default: 'Cumming 1564, Quilpué. Atención directa de lunes a sábado.'
+  assign cta_label = exp_settings.cta_label | default: 'VER NEUMÁTICOS'
+  assign cta_link = exp_settings.cta_link | default: routes.all_products_collection_url
+-%}
+
+{%- style -%}
+  #NosotrosExp-{{ exp_id }} {
+    --nosotros-pt: {{ pt }}px;
+    --nosotros-pb: {{ pb }}px;
+  }
+{%- endstyle -%}
+
+<section
+  id="NosotrosExp-{{ exp_id }}"
+  class="nosotros-exp{% if color_scheme == 'light' %} nosotros-exp--light{% endif %}"
+  data-section-id="{{ exp_id }}"
+  data-nosotros-section
+>
+  <div class="nosotros-exp__inner">
+
+    <!-- BLOQUE SUPERIOR: Cinta El Rey + Título + Métricas tipo Telemetría -->
+    <div class="nosotros-exp__top">
+      <div class="nosotros-exp__header-left">
+        {%- if eyebrow != blank -%}
+          <div class="nosotros-exp__ribbon-wrapper">
+            <div class="nosotros-exp__ribbon-red" aria-hidden="true"></div>
+            <div class="nosotros-exp__ribbon-black">
+              <p class="nosotros-exp__eyebrow">{{ eyebrow }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <h2 class="nosotros-exp__heading">
+          {{ heading_before }}
+          {%- if heading_accent != blank -%}
+            <span class="nosotros-exp__heading-accent">{{ heading_accent }}</span>
+          {%- endif -%}
+          {{ heading_after }}
+        </h2>
+      </div>
+
+      <div class="nosotros-exp__metrics" aria-label="Indicadores de trayectoria">
+        {%- if metric_1_value != blank -%}
+          <div class="nosotros-exp__metric-card">
+            <span class="nosotros-exp__metric-value">{{ metric_1_value }}</span>
+            <span class="nosotros-exp__metric-label">{{ metric_1_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if metric_2_value != blank -%}
+          <div class="nosotros-exp__metric-card">
+            <span class="nosotros-exp__metric-value">{{ metric_2_value }}</span>
+            <span class="nosotros-exp__metric-label">{{ metric_2_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if metric_3_value != blank -%}
+          <div class="nosotros-exp__metric-card">
+            <span class="nosotros-exp__metric-value">{{ metric_3_value }}</span>
+            <span class="nosotros-exp__metric-label">{{ metric_3_label }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- STAGE INTERACTIVO: Selector de Capítulos + Visor de Imagen + Relato -->
+    {%- if exp_blocks != blank and exp_blocks.size > 0 -%}
+      <div class="nosotros-exp__stage">
+        <div class="nosotros-exp__tabs" role="tablist" aria-label="Capítulos de nuestra historia">
+          {%- for block in exp_blocks -%}
+            {%- assign chapter_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+            <button
+              type="button"
+              id="NosotrosTab-{{ exp_id }}-{{ forloop.index0 }}"
+              class="nosotros-exp__tab{% if forloop.first %} is-active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="NosotrosPanel-{{ exp_id }}-{{ forloop.index0 }}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              data-nosotros-tab
+            >
+              <span class="nosotros-exp__tab-num">{{ chapter_num }} // {{ block.settings.tab_tag | default: 'ETAPA' }}</span>
+              <span class="nosotros-exp__tab-label">{{ block.settings.tab_title }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div class="nosotros-exp__stage-body">
+          {%- for block in exp_blocks -%}
+            {%- assign chapter_num = forloop.index | prepend: '0' | slice: -2, 2 -%}
+            {%- liquid
+              assign default_asset = ''
+              assign default_w = 1360
+              assign default_h = 768
+              assign tag_up = block.settings.tab_tag | upcase | strip
+              case tag_up
+                when 'ORIGEN'
+                  assign default_asset = 'nosotros-fachada.png'
+                  assign default_w = 1168
+                  assign default_h = 880
+                when 'TALLER'
+                  assign default_asset = 'nosotros-balanceo.png'
+                when 'VALORES'
+                  assign default_asset = 'nosotros-atencion-clientes.png'
+                when 'GARANTÍA', 'GARANTIA'
+                  assign default_asset = 'nosotros-taller.png'
+                else
+                  case forloop.index0
+                    when 0
+                      assign default_asset = 'nosotros-fachada.png'
+                      assign default_w = 1168
+                      assign default_h = 880
+                    when 1
+                      assign default_asset = 'nosotros-balanceo.png'
+                    when 2
+                      assign default_asset = 'nosotros-atencion-clientes.png'
+                    when 3
+                      assign default_asset = 'nosotros-taller.png'
+                  endcase
+              endcase
+            -%}
+            <div
+              id="NosotrosPanel-{{ exp_id }}-{{ forloop.index0 }}"
+              class="nosotros-exp__panel{% if forloop.first %} is-active{% endif %}"
+              role="tabpanel"
+              aria-labelledby="NosotrosTab-{{ exp_id }}-{{ forloop.index0 }}"
+              {% unless forloop.first %}hidden{% endunless %}
+              data-nosotros-panel
+              data-chapter-index="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <div class="nosotros-exp__media-frame">
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'nosotros-exp__media-img',
+                      alt: block.settings.title | escape
+                  }}
+                {%- elsif default_asset != blank -%}
+                  <img
+                    src="{{ default_asset | asset_url }}"
+                    alt="{{ block.settings.title | escape }}"
+                    loading="lazy"
+                    width="{{ default_w }}"
+                    height="{{ default_h }}"
+                    class="nosotros-exp__media-img"
+                  >
+                {%- else -%}
+                  <div class="nosotros-exp__placeholder" aria-label="Espacio reservado para imagen">
+                    <svg class="nosotros-exp__placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span class="nosotros-exp__placeholder-tag">ESPACIO PARA IMAGEN {{ chapter_num }}</span>
+                    <span class="nosotros-exp__placeholder-text">{{ block.settings.image_hint | default: block.settings.tab_title }}</span>
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.image_badge != blank -%}
+                  <div class="nosotros-exp__media-badge">
+                    <span class="nosotros-exp__media-badge-text">{{ block.settings.image_badge }}</span>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="nosotros-exp__panel-content">
+                <span class="nosotros-exp__watermark" aria-hidden="true">{{ chapter_num }}</span>
+
+                {%- if block.settings.kicker != blank -%}
+                  <p class="nosotros-exp__panel-kicker">{{ block.settings.kicker }}</p>
+                {%- endif -%}
+
+                <h3 class="nosotros-exp__panel-title">{{ block.settings.title }}</h3>
+                <p class="nosotros-exp__panel-text">{{ block.settings.description }}</p>
+
+                {%- if block.settings.highlight != blank -%}
+                  <div class="nosotros-exp__panel-highlight">
+                    <svg class="nosotros-exp__panel-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="nosotros-exp__panel-highlight-text">{{ block.settings.highlight }}</span>
+                  </div>
+                {%- endif -%}
+
+                <div class="nosotros-exp__panel-nav">
+                  <span class="nosotros-exp__nav-hint">
+                    CAPÍTULO <span data-nosotros-counter>01 / {{ exp_blocks.size | prepend: '0' | slice: -2, 2 }}</span>
+                  </span>
+                  <div class="nosotros-exp__nav-arrows">
+                    <button type="button" class="nosotros-exp__arrow-btn" aria-label="Capítulo anterior" data-nosotros-prev>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
+                    </button>
+                    <button type="button" class="nosotros-exp__arrow-btn" aria-label="Siguiente capítulo" data-nosotros-next>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+      {%- comment -%} Capítulos por defecto cuando se renderiza vía page.json sin plantilla publicada {%- endcomment -%}
+      <div class="nosotros-exp__stage">
+        <div class="nosotros-exp__tabs" role="tablist" aria-label="Capítulos de nuestra historia">
+          <button type="button" id="NosotrosTab-{{ exp_id }}-0" class="nosotros-exp__tab is-active" role="tab" aria-selected="true" aria-controls="NosotrosPanel-{{ exp_id }}-0" tabindex="0" data-nosotros-tab>
+            <span class="nosotros-exp__tab-num">01 // ORIGEN</span>
+            <span class="nosotros-exp__tab-label">Nuestra Historia</span>
+          </button>
+          <button type="button" id="NosotrosTab-{{ exp_id }}-1" class="nosotros-exp__tab" role="tab" aria-selected="false" aria-controls="NosotrosPanel-{{ exp_id }}-1" tabindex="-1" data-nosotros-tab>
+            <span class="nosotros-exp__tab-num">02 // TALLER</span>
+            <span class="nosotros-exp__tab-label">Precisión en Boxes</span>
+          </button>
+          <button type="button" id="NosotrosTab-{{ exp_id }}-2" class="nosotros-exp__tab" role="tab" aria-selected="false" aria-controls="NosotrosPanel-{{ exp_id }}-2" tabindex="-1" data-nosotros-tab>
+            <span class="nosotros-exp__tab-num">03 // VALORES</span>
+            <span class="nosotros-exp__tab-label">Asesoría Honesta</span>
+          </button>
+          <button type="button" id="NosotrosTab-{{ exp_id }}-3" class="nosotros-exp__tab" role="tab" aria-selected="false" aria-controls="NosotrosPanel-{{ exp_id }}-3" tabindex="-1" data-nosotros-tab>
+            <span class="nosotros-exp__tab-num">04 // GARANTÍA</span>
+            <span class="nosotros-exp__tab-label">Respaldo Real</span>
+          </button>
+        </div>
+
+        <div class="nosotros-exp__stage-body">
+          {%- for idx in (0..3) -%}
+            {%- liquid
+              assign c_w = 1360
+              assign c_h = 768
+              case idx
+                when 0
+                  assign c_num = '01'
+                  assign c_img = 'nosotros-fachada.png'
+                  assign c_w = 1168
+                  assign c_h = 880
+                  assign c_badge = 'CUMMING 1564 · QUILPUÉ'
+                  assign c_kicker = '01 · DESDE EL PRIMER DÍA'
+                  assign c_title = 'NACIMOS CON UNA IDEA CLARA: CERO VUELTAS Y TRATO DIRECTO'
+                  assign c_desc = 'En Neumáticos El Rey construimos nuestra reputación en la V Región combinando stock real, precios justos y una atención cercana donde entiendes exactamente qué necesita tu vehículo.'
+                  assign c_high = '3 años creciendo gracias a la recomendación directa de nuestros clientes.'
+                when 1
+                  assign c_num = '02'
+                  assign c_img = 'nosotros-balanceo.png'
+                  assign c_badge = 'EQUIPAMIENTO PROFESIONAL'
+                  assign c_kicker = '02 · EN EL TALLER'
+                  assign c_title = 'COMPRA ONLINE Y SAL RODANDO EN MINUTOS'
+                  assign c_desc = 'No solo vendemos neumáticos: nos encargamos de todo el proceso. Compras desde tu teléfono, agendas tu llegada y nuestro equipo deja tu vehículo listo con balanceo de precisión.'
+                  assign c_high = 'Instalación, balanceo y revisión preventiva en un solo lugar.'
+                when 2
+                  assign c_num = '03'
+                  assign c_img = 'nosotros-atencion-clientes.png'
+                  assign c_badge = 'TRANSPARENCIA TOTAL'
+                  assign c_kicker = '03 · NUESTRO SELLO'
+                  assign c_title = 'TE DECIMOS LA VERDAD SOBRE TUS NEUMÁTICOS Y FRENOS'
+                  assign c_desc = 'Si un neumático aún tiene vida útil o solo requiere rotación y balanceo, te lo decimos. Preferimos ganar un cliente de por vida antes que hacer una venta innecesaria.'
+                  assign c_high = 'Calificación 4.8/5 respaldada por más de 140 reseñas reales.'
+                when 3
+                  assign c_num = '04'
+                  assign c_img = 'nosotros-taller.png'
+                  assign c_badge = 'GARANTÍA OFICIAL'
+                  assign c_kicker = '04 · SEGURIDAD EN RUTA'
+                  assign c_title = 'MARCAS SELECCIONADAS PARA LAS CALLES DE CHILE'
+                  assign c_desc = 'Trabajamos con marcas probadas en ciudad, carretera y terrenos exigentes, asegurando durabilidad, agarre en lluvia y garantía oficial de fábrica.'
+                  assign c_high = 'Stock disponible para entrega e instalación inmediata en Quilpué.'
+              endcase
+            -%}
+            <div
+              id="NosotrosPanel-{{ exp_id }}-{{ idx }}"
+              class="nosotros-exp__panel{% if idx == 0 %} is-active{% endif %}"
+              role="tabpanel"
+              aria-labelledby="NosotrosTab-{{ exp_id }}-{{ idx }}"
+              {% unless idx == 0 %}hidden{% endunless %}
+              data-nosotros-panel
+              data-chapter-index="{{ idx }}"
+            >
+              <div class="nosotros-exp__media-frame">
+                <img
+                  src="{{ c_img | asset_url }}"
+                  alt="{{ c_title | escape }}"
+                  loading="lazy"
+                  width="{{ c_w }}"
+                  height="{{ c_h }}"
+                  class="nosotros-exp__media-img"
+                >
+                <div class="nosotros-exp__media-badge">
+                  <span class="nosotros-exp__media-badge-text">{{ c_badge }}</span>
+                </div>
+              </div>
+
+              <div class="nosotros-exp__panel-content">
+                <span class="nosotros-exp__watermark" aria-hidden="true">{{ c_num }}</span>
+                <p class="nosotros-exp__panel-kicker">{{ c_kicker }}</p>
+                <h3 class="nosotros-exp__panel-title">{{ c_title }}</h3>
+                <p class="nosotros-exp__panel-text">{{ c_desc }}</p>
+
+                <div class="nosotros-exp__panel-highlight">
+                  <svg class="nosotros-exp__panel-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span class="nosotros-exp__panel-highlight-text">{{ c_high }}</span>
+                </div>
+
+                <div class="nosotros-exp__panel-nav">
+                  <span class="nosotros-exp__nav-hint">
+                    CAPÍTULO <span data-nosotros-counter>01 / 04</span>
+                  </span>
+                  <div class="nosotros-exp__nav-arrows">
+                    <button type="button" class="nosotros-exp__arrow-btn" aria-label="Capítulo anterior" data-nosotros-prev>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
+                    </button>
+                    <button type="button" class="nosotros-exp__arrow-btn" aria-label="Siguiente capítulo" data-nosotros-next>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- BENTO GRID INFERIOR: 2 Espacios de Imagen siempre visibles + Manifiesto/CTA -->
+    <div class="nosotros-exp__bento">
+      <div class="nosotros-exp__bento-photo">
+        {%- if exp_settings.bento_image_1 != blank -%}
+          {{
+            exp_settings.bento_image_1
+            | image_url: width: 900
+            | image_tag:
+              loading: 'lazy',
+              class: 'nosotros-exp__bento-img',
+              alt: bento_title_1 | escape
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'nosotros-atencion-clientes.png' | asset_url }}"
+            alt="{{ bento_title_1 | escape }}"
+            loading="lazy"
+            width="1360"
+            height="768"
+            class="nosotros-exp__bento-img"
+          >
+        {%- endif -%}
+
+        {%- if bento_tag_1 != blank or bento_title_1 != blank -%}
+          <div class="nosotros-exp__bento-caption">
+            {%- if bento_tag_1 != blank -%}
+              <span class="nosotros-exp__bento-tag">{{ bento_tag_1 }}</span>
+            {%- endif -%}
+            {%- if bento_title_1 != blank -%}
+              <h3 class="nosotros-exp__bento-title">{{ bento_title_1 }}</h3>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="nosotros-exp__bento-photo">
+        {%- if exp_settings.bento_image_2 != blank -%}
+          {{
+            exp_settings.bento_image_2
+            | image_url: width: 800
+            | image_tag:
+              loading: 'lazy',
+              class: 'nosotros-exp__bento-img',
+              alt: bento_title_2 | escape
+          }}
+        {%- else -%}
+          <img
+            src="{{ 'nosotros-balanceo.png' | asset_url }}"
+            alt="{{ bento_title_2 | escape }}"
+            loading="lazy"
+            width="1360"
+            height="768"
+            class="nosotros-exp__bento-img"
+          >
+        {%- endif -%}
+
+        {%- if bento_tag_2 != blank or bento_title_2 != blank -%}
+          <div class="nosotros-exp__bento-caption">
+            {%- if bento_tag_2 != blank -%}
+              <span class="nosotros-exp__bento-tag">{{ bento_tag_2 }}</span>
+            {%- endif -%}
+            {%- if bento_title_2 != blank -%}
+              <h3 class="nosotros-exp__bento-title">{{ bento_title_2 }}</h3>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="nosotros-exp__manifesto">
+        <div>
+          {%- if manifesto_eyebrow != blank -%}
+            <p class="nosotros-exp__manifesto-eyebrow">{{ manifesto_eyebrow }}</p>
+          {%- endif -%}
+          <p class="nosotros-exp__manifesto-quote">“{{ manifesto_quote }}”</p>
+          {%- if manifesto_sub != blank -%}
+            <p class="nosotros-exp__manifesto-sub">{{ manifesto_sub }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if cta_label != blank -%}
+          <a href="{{ cta_link }}" class="nosotros-exp__cta-btn">
+            <span>{{ cta_label }}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>

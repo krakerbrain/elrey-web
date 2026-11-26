@@ -563,7 +563,7 @@ class HeaderDrawer extends MenuDrawer {
   openMenuDrawer(summaryElement) {
     this.header = this.header || document.querySelector('.section-header');
     this.borderOffset =
-      this.borderOffset || this.closest('.header-wrapper').classList.contains('header-wrapper--border-bottom') ? 1 : 0;
+      this.borderOffset || this.closest('.header-wrapper')?.classList.contains('header-wrapper--border-bottom') ? 1 : 0;
     document.documentElement.style.setProperty(
       '--header-bottom-position',
       `${parseInt(this.header.getBoundingClientRect().bottom - this.borderOffset)}px`
@@ -1464,7 +1464,7 @@ function updateActiveNavLinks() {
   const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
   const currentHash = window.location.hash;
 
-  const links = document.querySelectorAll('.tire-finder-hero__nav-link, .menu-drawer__navigation a, .header__inline-menu a');
+  const links = document.querySelectorAll('.tire-finder-hero__nav-link, .menu-drawer__navigation a, .header__inline-menu a, .elrey-nav__link');
   if (!links.length) return;
 
   links.forEach((link) => {
@@ -1472,28 +1472,41 @@ function updateActiveNavLinks() {
 
     // Ignore empty, anchor-only, or javascript dummy links
     if (!rawHref || rawHref === '#' || rawHref.startsWith('javascript:')) {
-      link.classList.remove('tire-finder-hero__nav-link--active', 'menu-drawer__menu-item--active', 'mega-menu__link--active', 'list-menu__item--active');
+      link.classList.remove('tire-finder-hero__nav-link--active', 'menu-drawer__menu-item--active', 'mega-menu__link--active', 'list-menu__item--active', 'elrey-nav__link--active');
       link.removeAttribute('aria-current');
       return;
     }
 
     let isActive = false;
+    let isRootOrHashLink = false;
 
     if (rawHref.startsWith('#')) {
       // Anchor link on current page (e.g. #servicios)
+      isRootOrHashLink = true;
       isActive = (currentHash === rawHref);
     } else {
       let linkPath = '';
+      let linkHash = '';
       try {
         const parsed = new URL(rawHref, window.location.origin);
         linkPath = parsed.pathname.replace(/\/$/, '') || '/';
+        linkHash = parsed.hash || '';
       } catch (e) {
-        linkPath = rawHref.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
+        const [pathPart, hashPart] = rawHref.split('#');
+        linkPath = pathPart.split('?')[0].replace(/\/$/, '') || '/';
+        linkHash = hashPart ? `#${hashPart}` : '';
       }
 
-      if (linkPath === '/') {
-        // Root path ("/") is ONLY active on index page with no secondary section hash
-        isActive = (currentPath === '/' && (!currentHash || currentHash === '#'));
+      if (linkHash && linkHash !== '#') {
+        // Path with section hash (e.g. /#nuestros-servicios) only activates when that hash is active
+        isRootOrHashLink = true;
+        isActive = (currentPath === linkPath && currentHash === linkHash);
+      } else if (linkPath === '/') {
+        // Root path ("/") is ONLY active for the Home/Inicio link on index page with no section hash
+        isRootOrHashLink = true;
+        const linkText = (link.textContent || '').trim().toUpperCase();
+        const isHomeLink = linkText.includes('INICIO') || linkText.includes('HOME');
+        isActive = (currentPath === '/' && (!currentHash || currentHash === '#') && isHomeLink);
       } else {
         // Non-root path matches exactly
         isActive = (currentPath === linkPath);
@@ -1502,6 +1515,14 @@ function updateActiveNavLinks() {
 
     if (link.classList.contains('tire-finder-hero__nav-link')) {
       link.classList.toggle('tire-finder-hero__nav-link--active', isActive);
+    }
+
+    if (link.classList.contains('elrey-nav__link')) {
+      if (isActive) {
+        link.classList.add('elrey-nav__link--active');
+      } else if (isRootOrHashLink) {
+        link.classList.remove('elrey-nav__link--active');
+      }
     }
 
     if (link.classList.contains('menu-drawer__menu-item')) {
