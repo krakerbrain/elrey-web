@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Shared Tire Card Component (Neumáticos El Rey)
+   Cumple estrictamente con CSS_GUIDELINES.md:
+   - CERO !important
+   - Escala REM 1rem = 10px
+   - Variables de color del tema
+   ========================================================================== */
+
+.card-wrapper.product-card-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-wrapper.product-card-wrapper .tire-card {
+  height: 100%;
+}
+
+/* Card con Sombra Inferior Izquierda Corta y Sólida */
+.tire-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.6rem;
+  box-shadow: -0.5rem 0.6rem 0.8rem rgba(0, 0, 0, 0.22), -0.2rem 0.2rem 0.3rem rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tire-card:hover {
+  transform: translateY(-0.4rem);
+  box-shadow: -0.7rem 0.9rem 1.2rem rgba(0, 0, 0, 0.3), -0.3rem 0.3rem 0.4rem rgba(0, 0, 0, 0.18);
+  border-color: #cbd5e1;
+}
+
+/* Badge de Descuento: Esquina superior izquierda tomando la forma */
+.tire-card__badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  padding: 0.6rem 1.4rem;
+  border-radius: 1.6rem 0 1.2rem 0;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+/* Badge de Agotado en Card */
+.tire-card__badge.tire-card__badge--soldout {
+  background-color: #64748b;
+  color: #ffffff;
+}
+
+/* Card cuando el neumático está Agotado */
+.tire-card--soldout {
+  opacity: 0.88;
+  filter: grayscale(12%);
+}
+
+.tire-card--soldout:hover {
+  opacity: 1;
+  filter: none;
+}
+
+/* Botón Corazón Favoritos: Esquina superior derecha */
+.tire-card__wishlist-btn {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 5;
+  width: 3.6rem;
+  height: 3.6rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #64748b;
+  padding: 0;
+  transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.08);
+}
+
+.tire-card__wishlist-btn:hover {
+  color: var(--elrey-red, #e31c24);
+  transform: scale(1.1);
+  background-color: #ffffff;
+}
+
+.tire-card__wishlist-btn.is-active svg {
+  fill: var(--elrey-red, #e31c24);
+  stroke: var(--elrey-red, #e31c24);
+}
+
+.tire-card__wishlist-btn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  stroke: currentColor;
+}
+
+/* Área de Imagen: Fondo 100% blanco sin bordes grises */
+.tire-card__media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-bottom: none;
+  padding: 1.2rem;
+  box-sizing: border-box;
+}
+
+.tire-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.tire-card:hover .tire-card__img {
+  transform: scale(1.06);
+}
+
+.tire-card__img-placeholder {
+  width: 70%;
+  opacity: 0.7;
+}
+
+.tire-card__img-placeholder svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Línea separadora con logo o badge de la marca montado a la derecha */
+.tire-card__divider-wrap {
+  position: relative;
+  width: calc(100% - 4rem);
+  margin: 0 auto 0.8rem auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 4rem;
+}
+
+.tire-card__divider-wrap::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  background-color: #e2e8f0;
+  z-index: 0;
+}
+
+/* Logo de la marca montado sobre la línea */
+.tire-card__vendor-logo {
+  position: relative;
+  z-index: 1;
+  margin-right: 0.6rem;
+  height: 4rem;
+  max-width: min(15rem, 75%);
+  width: auto;
+  object-fit: contain;
+  display: block;
+  padding: 0.2rem 0.8rem;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px #ffffff;
+  border-radius: 0.4rem;
+}
+
+/* Badge de texto (respaldo si la marca no tiene archivo de logo) */
+.tire-card__vendor-badge {
+  position: relative;
+  z-index: 1;
+  margin-right: 0.6rem;
+  background-color: var(--elrey-dark-bg, #0f172a);
+  color: #f8fafc;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 0.4rem;
+  line-height: 1.2;
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+/* Ocultar texto duplicado de la marca si ya está en la línea separadora */
+.tire-card__divider-wrap + .tire-card__info .tire-card__vendor {
+  display: none;
+}
+
+/* Información de la Tarjeta */
+.tire-card__info {
+  padding: 0 2rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+/* Marca: en negro, más grueso y un poco más grande */
+.tire-card__vendor {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+/* Medida: fuente más fina / sin peso */
+.tire-card__model {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.tire-card__model a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: inherit;
+  transition: color 0.2s ease;
+}
+
+.tire-card__model a:hover {
+  color: var(--elrey-red, #e31c24);
+}
+
+/* Modelo debajo de la medida */
+.tire-card__submodel {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #64748b;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+}
+
+.tire-card__submodel-label {
+  color: #64748b;
+  font-weight: 500;
+  margin-right: 0.4rem;
+}
+
+/* Tags como texto plano */
+.tire-card__tags-text {
+  margin: 0.15rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.25;
+}
+
+.tire-card__tag-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tire-card__tag-sep {
+  color: #94a3b8;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Precios y texto por unidad */
+.tire-card__price-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  width: 100%;
+}
+
+.tire-card__price-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.8rem;
+}
+
+.tire-card__price {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #000000;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.tire-card__price--sale {
+  color: #000000;
+}
+
+.tire-card__compare-price {
+  font-size: 1.35rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.tire-card__unit-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+/* Botones de Acción */
+.tire-card__actions {
+  padding: 0.8rem 2rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tire-card__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.85rem 1.4rem;
+  border-radius: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+
+.tire-card__btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Botón Rojo: Ver producto */
+.tire-card__btn--red,
+.tire-card__btn--view {
+  background-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+  border: 1px solid var(--elrey-red, #e31c24);
+  box-shadow: 0 0.4rem 1.2rem rgba(227, 28, 36, 0.22);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.tire-card__btn--red:hover,
+.tire-card__btn--view:hover {
+  background-color: #c8161d;
+  border-color: #c8161d;
+  color: #ffffff;
+  box-shadow: 0 0.6rem 1.6rem rgba(227, 28, 36, 0.32);
+}
+
+.tire-card__btn--red svg,
+.tire-card__btn--view svg {
+  width: 1.9rem;
+  height: 1.9rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* Botón Negro: Montaje y balanceo */
+.tire-card__btn--black,
+.tire-card__btn--service,
+.tire-card__btn--cart {
+  background-color: var(--elrey-dark-bg, #0f172a);
+  color: #ffffff;
+  border: 1px solid var(--elrey-dark-bg, #0f172a);
+}
+
+.tire-card__btn--black:hover,
+.tire-card__btn--service:hover,
+.tire-card__btn--cart:hover {
+  background-color: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+}
+
+.tire-card__btn--black svg,
+.tire-card__btn--service svg,
+.tire-card__btn--cart svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+/* Botón Gris: Agotado - Consultar */
+.tire-card__btn--soldout {
+  background-color: #64748b;
+  color: #ffffff;
+  border: 1px solid #64748b;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tire-card__btn--soldout:hover {
+  background-color: #475569;
+  border-color: #475569;
+  color: #ffffff;
+  box-shadow: 0 0.6rem 1.6rem rgba(100, 116, 139, 0.32);
+}
+
+.tire-card__btn--soldout svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+/* Orden de Catálogo y Búsqueda: Disponibles primero, Agotados al final */
+.collection .product-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.product-grid .product-grid__item--available {
+  order: 1;
+}
+
+.product-grid .product-grid__item--soldout {
+  order: 2;
+}

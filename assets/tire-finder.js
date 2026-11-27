@@ -103,11 +103,28 @@ if (!customElements.get('tire-finder')) {
       this.submitBtn = this.querySelector('.tire-finder-btn');
       this.helpBtn = this.querySelector('.tire-finder-card__help-btn');
       this.modal = document.getElementById('TireHelperModal');
+      this.collectionUrl = '/collections/all';
 
       if (!this.anchoSelect || !this.perfilSelect || !this.aroSelect) return;
 
+      const dataEl = document.getElementById('ElreyHeaderTireData');
+      if (dataEl?.dataset.collectionUrl) {
+        this.collectionUrl = dataEl.dataset.collectionUrl.split('?')[0] || '/collections/all';
+      }
+
+      if (window.ElreyTireMatrix && Object.keys(window.ElreyTireMatrix).length) {
+        this.tireData = window.ElreyTireMatrix;
+      }
+
       this.initEvents();
       this.populateAncho();
+
+      window.addEventListener('elrey:tire-data-updated', (e) => {
+        if (e.detail?.matrix && Object.keys(e.detail.matrix).length) {
+          this.tireData = e.detail.matrix;
+          this.populateAncho();
+        }
+      });
     }
 
     initEvents() {
@@ -172,11 +189,15 @@ if (!customElements.get('tire-finder')) {
       this.resetSelect(this.aroSelect, 'Selecciona Aro', !selectedPerfil);
 
       if (selectedAncho && selectedPerfil && this.tireData[selectedAncho]?.[selectedPerfil]) {
-        const aros = this.tireData[selectedAncho][selectedPerfil];
+        const rawAros = this.tireData[selectedAncho][selectedPerfil];
+        const aros = Array.isArray(rawAros)
+          ? rawAros
+          : Object.keys(rawAros).sort((a, b) => parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10));
         aros.forEach(aro => {
           const option = document.createElement('option');
           option.value = aro;
-          option.textContent = aro;
+          const isAvail = Array.isArray(rawAros) ? true : Boolean(rawAros[aro]);
+          option.textContent = isAvail ? aro : `${aro} (Sin stock)`;
           this.aroSelect.appendChild(option);
         });
       }
@@ -207,12 +228,9 @@ if (!customElements.get('tire-finder')) {
 
       if (!ancho || !perfil || !aro) return;
 
-      // Clean tire query string format (e.g. 205 55 R16)
-      const searchQuery = `${ancho} ${perfil} ${aro}`;
-      
-      // Redirect to Shopify Search or Collection search
-      const searchUrl = `/search?type=product&options%5Bprefix%5D=last&q=${encodeURIComponent(searchQuery)}`;
-      window.location.href = searchUrl;
+      const cleanAro = aro.startsWith('R') ? aro : `R${aro}`;
+      const params = new URLSearchParams({ ancho, perfil, aro: cleanAro });
+      window.location.href = `${this.collectionUrl}?${params.toString()}`;
     }
 
     openModal() {

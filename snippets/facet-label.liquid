@@ -1,0 +1,51 @@
+{%- comment -%}
+  Centralizes Spanish display labels for native Shopify facet filters, availability values, and sort options.
+  Accepts:
+  - kind: {String} 'filter' | 'value' | 'sort'
+  - text: {String} Original label/name
+  - value: {String} Optional option.value when kind == 'sort'
+{%- endcomment -%}
+{%- liquid
+  assign result = text
+  case kind
+    when 'filter'
+      assign key = text | downcase | strip
+      case key
+        when 'availability'
+          assign result = 'Disponibilidad'
+        when 'price'
+          assign result = 'Precio'
+        when 'product type', 'product_type'
+          assign result = 'Tipo de producto'
+        when 'vendor', 'brand'
+          assign result = 'Marca'
+      endcase
+    when 'value'
+      assign key = text | downcase | strip
+      if key == 'in stock'
+        assign result = 'En stock'
+      elsif key == 'out of stock'
+        assign result = 'Agotado'
+      endif
+    when 'sort'
+      case value
+        when 'manual'
+          assign result = 'Destacados'
+        when 'best-selling'
+          assign result = 'Más vendidos'
+        when 'title-ascending'
+          assign result = 'Alfabéticamente, A-Z'
+        when 'title-descending'
+          assign result = 'Alfabéticamente, Z-A'
+        when 'price-ascending'
+          assign result = 'Precio: de menor a mayor'
+        when 'price-descending'
+          assign result = 'Precio: de mayor a menor'
+        when 'created-ascending'
+          assign result = 'Fecha: de antiguo a reciente'
+        when 'created-descending'
+          assign result = 'Fecha: de reciente a antiguo'
+      endcase
+  endcase
+-%}
+{{- result -}}

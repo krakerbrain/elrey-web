@@ -1459,7 +1459,10 @@ class CartPerformance {
   }
 }
 
-/* --- Dynamic Active Navigation Link Updater --- */
+/* --- Dynamic Hash Anchor Navigation Link Updater ---
+ * Server-side Liquid (snippets/nav-link-resolve.liquid) handles path & collection
+ * active states. Client JS only updates hash-anchor links on hashchange/popstate.
+ */
 function updateActiveNavLinks() {
   const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
   const currentHash = window.location.hash;
@@ -1469,24 +1472,14 @@ function updateActiveNavLinks() {
 
   links.forEach((link) => {
     const rawHref = link.getAttribute('href');
+    if (!rawHref || rawHref === '#' || rawHref.startsWith('javascript:')) return;
 
-    // Ignore empty, anchor-only, or javascript dummy links
-    if (!rawHref || rawHref === '#' || rawHref.startsWith('javascript:')) {
-      link.classList.remove('tire-finder-hero__nav-link--active', 'menu-drawer__menu-item--active', 'mega-menu__link--active', 'list-menu__item--active', 'elrey-nav__link--active');
-      link.removeAttribute('aria-current');
-      return;
-    }
-
-    let isActive = false;
-    let isRootOrHashLink = false;
-
+    let linkPath = '';
+    let linkHash = '';
     if (rawHref.startsWith('#')) {
-      // Anchor link on current page (e.g. #servicios)
-      isRootOrHashLink = true;
-      isActive = (currentHash === rawHref);
+      linkPath = currentPath;
+      linkHash = rawHref;
     } else {
-      let linkPath = '';
-      let linkHash = '';
       try {
         const parsed = new URL(rawHref, window.location.origin);
         linkPath = parsed.pathname.replace(/\/$/, '') || '/';
@@ -1496,69 +1489,24 @@ function updateActiveNavLinks() {
         linkPath = pathPart.split('?')[0].replace(/\/$/, '') || '/';
         linkHash = hashPart ? `#${hashPart}` : '';
       }
-
-      if (linkHash && linkHash !== '#') {
-        // Path with section hash (e.g. /#nuestros-servicios) only activates when that hash is active
-        isRootOrHashLink = true;
-        isActive = (currentPath === linkPath && currentHash === linkHash);
-      } else if (linkPath === '/') {
-        // Root path ("/") is ONLY active for the Home/Inicio link on index page with no section hash
-        isRootOrHashLink = true;
-        const linkText = (link.textContent || '').trim().toUpperCase();
-        const isHomeLink = linkText.includes('INICIO') || linkText.includes('HOME');
-        isActive = (currentPath === '/' && (!currentHash || currentHash === '#') && isHomeLink);
-      } else {
-        // Non-root path matches exactly
-        isActive = (currentPath === linkPath);
-      }
     }
 
+    if (!linkHash || linkHash === '#') return;
+
+    const isActive = currentPath === linkPath && currentHash === linkHash;
     if (link.classList.contains('tire-finder-hero__nav-link')) {
       link.classList.toggle('tire-finder-hero__nav-link--active', isActive);
     }
-
     if (link.classList.contains('elrey-nav__link')) {
-      if (isActive) {
-        link.classList.add('elrey-nav__link--active');
-      } else if (isRootOrHashLink) {
-        link.classList.remove('elrey-nav__link--active');
-      }
+      link.classList.toggle('elrey-nav__link--active', isActive);
     }
-
     if (link.classList.contains('menu-drawer__menu-item')) {
       link.classList.toggle('menu-drawer__menu-item--active', isActive);
     }
-
-    if (link.classList.contains('mega-menu__link')) {
-      link.classList.toggle('mega-menu__link--active', isActive);
-    }
-
-    if (link.classList.contains('header__menu-item')) {
-      link.classList.toggle('list-menu__item--active', isActive);
-      const span = link.querySelector('span');
-      if (span) {
-        span.classList.toggle('header__active-menu-item', isActive);
-      }
-    }
-
     if (isActive) {
       link.setAttribute('aria-current', 'page');
     } else {
       link.removeAttribute('aria-current');
-    }
-
-    if (isActive) {
-      const headerMenu = link.closest('header-menu');
-      if (headerMenu) {
-        const summarySpan = headerMenu.querySelector('summary span');
-        if (summarySpan) summarySpan.classList.add('header__active-menu-item');
-      }
-
-      const drawerDetails = link.closest('details');
-      if (drawerDetails) {
-        const drawerSummary = drawerDetails.querySelector('summary.menu-drawer__menu-item');
-        if (drawerSummary) drawerSummary.classList.add('menu-drawer__menu-item--active');
-      }
     }
   });
 }

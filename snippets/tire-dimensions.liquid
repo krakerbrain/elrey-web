@@ -1,0 +1,100 @@
+{%- comment -%}
+  Extracts normalized tire dimensions from product metafields, tags, or title.
+  Outputs pipe-delimited string: ancho|perfil|aro_formatted
+{%- endcomment -%}
+{%- liquid
+  assign ancho = ''
+  assign perfil = ''
+  assign aro = ''
+
+  if product.metafields.custom.ancho != blank
+    assign ancho = product.metafields.custom.ancho | strip
+  endif
+  if product.metafields.custom.perfil != blank
+    assign perfil = product.metafields.custom.perfil | strip
+  endif
+  if product.metafields.custom.aro != blank
+    assign aro = product.metafields.custom.aro | strip
+  endif
+
+  if ancho == blank or perfil == blank or aro == blank
+    for tag in product.tags
+      assign t_down = tag | downcase
+      if t_down contains 'ancho-' or t_down contains 'ancho:'
+        if ancho == blank
+          assign ancho = tag | split: '-' | last | split: ':' | last | strip
+        endif
+      elsif t_down contains 'perfil-' or t_down contains 'perfil:'
+        if perfil == blank
+          assign perfil = tag | split: '-' | last | split: ':' | last | strip
+        endif
+      elsif t_down contains 'aro-' or t_down contains 'aro:' or t_down contains 'rin-' or t_down contains 'rin:'
+        if aro == blank
+          assign aro = tag | split: '-' | last | split: ':' | last | strip
+        endif
+      endif
+    endfor
+  endif
+
+  if ancho == blank or perfil == blank or aro == blank
+    assign title_for_parse = product.title | upcase | replace: 'NEUMÁTICO', '' | replace: 'NEUMATICO', ''
+    if title_for_parse contains '/'
+      assign slash_parts = title_for_parse | split: '/'
+      assign p_before = slash_parts[0] | split: ' ' | last | strip
+      assign p_after = slash_parts[1] | strip
+      assign p_after_words = p_after | split: ' '
+
+      if ancho == blank and p_before != blank
+        assign ancho = p_before
+      endif
+
+      if p_after_words.size > 0
+        if p_after_words[0] contains 'R'
+          assign r_split = p_after_words[0] | split: 'R'
+          if perfil == blank
+            assign perfil = r_split[0] | remove: 'Z' | strip
+          endif
+          if aro == blank and r_split.size > 1
+            assign aro = r_split[1] | strip
+          endif
+        elsif perfil == blank
+          assign perfil = p_after_words[0] | remove: 'Z' | strip
+        endif
+      endif
+
+      if aro == blank
+        for w in p_after_words
+          if w contains 'R' or w contains 'r'
+            assign aro = w | remove: 'ZR' | remove: 'R' | remove: 'r' | strip
+            break
+          endif
+        endfor
+      endif
+    elsif title_for_parse contains 'X'
+      assign x_parts = title_for_parse | split: 'X'
+      if ancho == blank
+        assign ancho = x_parts[0] | split: ' ' | last | strip
+      endif
+      assign rest_x = x_parts[1] | strip | split: ' '
+      if perfil == blank and rest_x.size > 0
+        assign perfil = rest_x[0] | strip
+      endif
+      if aro == blank
+        for w in rest_x
+          if w contains 'R'
+            assign aro = w | remove: 'R' | strip
+            break
+          endif
+        endfor
+      endif
+    endif
+  endif
+
+  assign aro_clean = aro | upcase | remove: 'R' | strip
+  if aro_clean != blank
+    assign aro_formatted = 'R' | append: aro_clean
+  else
+    assign aro_formatted = ''
+  endif
+-%}
+{{- ancho }}|{{ perfil }}|{{ aro_formatted -}}

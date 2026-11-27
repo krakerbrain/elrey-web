@@ -122,23 +122,13 @@
                     </details>
                   {%- else -%}
                     {%- liquid
-                      assign drawer_link_url = link.url | strip
-                      assign drawer_link_lower = link.title | downcase | strip
-                      if drawer_link_url == '#' or drawer_link_url == '' or drawer_link_url contains '#' or drawer_link_url == '/' or drawer_link_url == routes.root_url
-                        if drawer_link_lower contains 'nosotros' or drawer_link_lower contains 'empresa'
-                          assign drawer_link_url = '/pages/nosotros'
-                        elsif drawer_link_lower contains 'servicio'
-                          assign drawer_link_url = '/pages/servicios'
-                        elsif drawer_link_lower contains 'contacto' and drawer_link_url != '/' and drawer_link_url != routes.root_url
-                          assign drawer_link_url = '/pages/contacto'
-                        endif
-                      endif
+                      capture nav_meta
+                        render 'nav-link-resolve', link: link, is_first: forloop.first
+                      endcapture
+                      assign nav_parts = nav_meta | strip | split: '|'
+                      assign drawer_link_url = nav_parts[0]
                       assign drawer_is_active = false
-                      if link.current or link.active
-                        assign drawer_is_active = true
-                      elsif drawer_link_url contains '/nosotros' and request.path contains '/nosotros'
-                        assign drawer_is_active = true
-                      elsif drawer_link_url contains '/servicios' and request.path contains '/servicios'
+                      if nav_parts[1] == 'true'
                         assign drawer_is_active = true
                       endif
                     -%}

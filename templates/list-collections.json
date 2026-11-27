@@ -12,11 +12,14 @@
     "main": {
       "type": "main-list-collections",
       "settings": {
-        "title": "",
-        "sort": "alphabetical",
-        "image_ratio": "square",
+        "title": "Todos los Neumáticos",
+        "products_per_page": 24,
         "columns_desktop": 3,
-        "columns_mobile": "2"
+        "columns_mobile": "1",
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "padding_top": 36,
+        "padding_bottom": 64
       }
     }
   },

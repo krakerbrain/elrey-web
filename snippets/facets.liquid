@@ -78,29 +78,15 @@
                   </facet-remove>
                 </div>
                 {%- for filter in results.filters -%}
-                  {% liquid
-                    assign filter_label = filter.label
-                    assign filter_label_downcase = filter_label | downcase
-                    if filter_label_downcase == 'availability'
-                      assign filter_label = 'Disponibilidad'
-                    elsif filter_label_downcase == 'price'
-                      assign filter_label = 'Precio'
-                    elsif filter_label_downcase == 'product type' or filter_label_downcase == 'product_type'
-                      assign filter_label = 'Tipo de producto'
-                    elsif filter_label_downcase == 'vendor' or filter_label_downcase == 'brand'
-                      assign filter_label = 'Marca'
-                    endif
-                  %}
+                  {%- capture filter_label -%}
+                    {%- render 'facet-label', kind: 'filter', text: filter.label -%}
+                  {%- endcapture -%}
+                  {%- assign filter_label = filter_label | strip -%}
                   {%- for value in filter.active_values -%}
-                    {% liquid
-                      assign value_label = value.label
-                      assign value_label_downcase = value_label | downcase
-                      if value_label_downcase == 'in stock'
-                        assign value_label = 'En stock'
-                      elsif value_label_downcase == 'out of stock'
-                        assign value_label = 'Agotado'
-                      endif
-                    %}
+                    {%- capture value_label -%}
+                      {%- render 'facet-label', kind: 'value', text: value.label -%}
+                    {%- endcapture -%}
+                    {%- assign value_label = value_label | strip -%}
                     <facet-remove>
                       <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                         <span class="active-facets__button-inner button button--tertiary">
@@ -137,19 +123,11 @@
             <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
             {% comment %} Filters for both horizontal and vertical filter {% endcomment %}
             {%- for filter in results.filters -%}
+              {%- capture filter_label -%}
+                {%- render 'facet-label', kind: 'filter', text: filter.label -%}
+              {%- endcapture -%}
+              {%- assign filter_label = filter_label | strip -%}
               {% liquid
-                assign filter_label = filter.label
-                assign filter_label_downcase = filter_label | downcase
-                if filter_label_downcase == 'availability'
-                  assign filter_label = 'Disponibilidad'
-                elsif filter_label_downcase == 'price'
-                  assign filter_label = 'Precio'
-                elsif filter_label_downcase == 'product type' or filter_label_downcase == 'product_type'
-                  assign filter_label = 'Tipo de producto'
-                elsif filter_label_downcase == 'vendor' or filter_label_downcase == 'brand'
-                  assign filter_label = 'Marca'
-                endif
-
                 assign total_active_values = total_active_values | plus: filter.active_values.size
                 assign presentation = filter.presentation | default: default_presentation
 
@@ -232,15 +210,11 @@
                           role="list"
                         >
                           {%- for value in sorted_values -%}
+                            {%- capture value_label -%}
+                              {%- render 'facet-label', kind: 'value', text: value.label -%}
+                            {%- endcapture -%}
+                            {%- assign value_label = value_label | strip -%}
                             {% liquid
-                              assign value_label = value.label
-                              assign value_label_downcase = value_label | downcase
-                              if value_label_downcase == 'in stock'
-                                assign value_label = 'En stock'
-                              elsif value_label_downcase == 'out of stock'
-                                assign value_label = 'Agotado'
-                              endif
-
                               assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index
                               assign is_disabled = false
                               if value.count == 0 and value.active == false
@@ -386,29 +360,15 @@
           {%- if filter_type == 'horizontal' -%}
             <div class="active-facets active-facets-desktop">
               {%- for filter in results.filters -%}
-                {% liquid
-                  assign filter_label = filter.label
-                  assign filter_label_downcase = filter_label | downcase
-                  if filter_label_downcase == 'availability'
-                    assign filter_label = 'Disponibilidad'
-                  elsif filter_label_downcase == 'price'
-                    assign filter_label = 'Precio'
-                  elsif filter_label_downcase == 'product type' or filter_label_downcase == 'product_type'
-                    assign filter_label = 'Tipo de producto'
-                  elsif filter_label_downcase == 'vendor' or filter_label_downcase == 'brand'
-                    assign filter_label = 'Marca'
-                  endif
-                %}
+                {%- capture filter_label -%}
+                  {%- render 'facet-label', kind: 'filter', text: filter.label -%}
+                {%- endcapture -%}
+                {%- assign filter_label = filter_label | strip -%}
                 {%- for value in filter.active_values -%}
-                  {% liquid
-                    assign value_label = value.label
-                    assign value_label_downcase = value_label | downcase
-                    if value_label_downcase == 'in stock'
-                      assign value_label = 'En stock'
-                    elsif value_label_downcase == 'out of stock'
-                      assign value_label = 'Agotado'
-                    endif
-                  %}
+                  {%- capture value_label -%}
+                    {%- render 'facet-label', kind: 'value', text: value.label -%}
+                  {%- endcapture -%}
+                  {%- assign value_label = value_label | strip -%}
                   <facet-remove>
                     <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                       <span class="active-facets__button-inner button button--tertiary">
@@ -469,34 +429,16 @@
                     aria-describedby="a11y-refresh-page-message"
                   >
                     {%- for option in results.sort_options -%}
-                      {% liquid
-                        assign option_name = option.name
-                        case option.value
-                          when 'manual'
-                            assign option_name = 'Destacados'
-                          when 'best-selling'
-                            assign option_name = 'Más vendidos'
-                          when 'title-ascending'
-                            assign option_name = 'Alfabéticamente, A-Z'
-                          when 'title-descending'
-                            assign option_name = 'Alfabéticamente, Z-A'
-                          when 'price-ascending'
-                            assign option_name = 'Precio: de menor a mayor'
-                          when 'price-descending'
-                            assign option_name = 'Precio: de mayor a menor'
-                          when 'created-ascending'
-                            assign option_name = 'Fecha: de antiguo a reciente'
-                          when 'created-descending'
-                            assign option_name = 'Fecha: de reciente a antiguo'
-                        endcase
-                      %}
+                      {%- capture option_name -%}
+                        {%- render 'facet-label', kind: 'sort', value: option.value, text: option.name -%}
+                      {%- endcapture -%}
                       <option
                         value="{{ option.value | escape }}"
                         {% if option.value == sort_by %}
                           selected="selected"
                         {% endif %}
                       >
-                        {{ option_name | escape }}
+                        {{ option_name | strip | escape }}
                       </option>
                     {%- endfor -%}
                   </select>
@@ -599,19 +541,11 @@
             >
               {%- if enable_filtering -%}
                 {%- for filter in results.filters -%}
+                  {%- capture filter_label -%}
+                    {%- render 'facet-label', kind: 'filter', text: filter.label -%}
+                  {%- endcapture -%}
+                  {%- assign filter_label = filter_label | strip -%}
                   {% liquid
-                    assign filter_label = filter.label
-                    assign filter_label_downcase = filter_label | downcase
-                    if filter_label_downcase == 'availability'
-                      assign filter_label = 'Disponibilidad'
-                    elsif filter_label_downcase == 'price'
-                      assign filter_label = 'Precio'
-                    elsif filter_label_downcase == 'product type' or filter_label_downcase == 'product_type'
-                      assign filter_label = 'Tipo de producto'
-                    elsif filter_label_downcase == 'vendor' or filter_label_downcase == 'brand'
-                      assign filter_label = 'Marca'
-                    endif
-
                     assign presentation = filter.presentation | default: default_presentation
                     if presentation == 'image'
                       assign visual_layout_class = 'facets-layout facets-layout-grid facets-layout-grid--' | append: presentation
@@ -663,15 +597,11 @@
                               endif
                             -%}
                             {%- for value in sorted_values -%}
+                              {%- capture value_label -%}
+                                {%- render 'facet-label', kind: 'value', text: value.label -%}
+                              {%- endcapture -%}
+                              {%- assign value_label = value_label | strip -%}
                               {% liquid
-                                assign value_label = value.label
-                                assign value_label_downcase = value_label | downcase
-                                if value_label_downcase == 'in stock'
-                                  assign value_label = 'En stock'
-                                elsif value_label_downcase == 'out of stock'
-                                  assign value_label = 'Agotado'
-                                endif
-
                                 assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-mobile-' | append: forloop.index
                                 assign is_disabled = false
                                 if value.count == 0 and value.active == false
@@ -843,34 +773,16 @@
                           aria-describedby="a11y-refresh-page-message"
                         >
                           {%- for option in results.sort_options -%}
-                            {% liquid
-                              assign option_name = option.name
-                              case option.value
-                                when 'manual'
-                                  assign option_name = 'Destacados'
-                                when 'best-selling'
-                                  assign option_name = 'Más vendidos'
-                                when 'title-ascending'
-                                  assign option_name = 'Alfabéticamente, A-Z'
-                                when 'title-descending'
-                                  assign option_name = 'Alfabéticamente, Z-A'
-                                when 'price-ascending'
-                                  assign option_name = 'Precio: de menor a mayor'
-                                when 'price-descending'
-                                  assign option_name = 'Precio: de mayor a menor'
-                                when 'created-ascending'
-                                  assign option_name = 'Fecha: de antiguo a reciente'
-                                when 'created-descending'
-                                  assign option_name = 'Fecha: de reciente a antiguo'
-                              endcase
-                            %}
+                            {%- capture option_name -%}
+                              {%- render 'facet-label', kind: 'sort', value: option.value, text: option.name -%}
+                            {%- endcapture -%}
                             <option
                               value="{{ option.value | escape }}"
                               {% if option.value == sort_by %}
                                 selected="selected"
                               {% endif %}
                             >
-                              {{ option_name | escape }}
+                              {{ option_name | strip | escape }}
                             </option>
                           {%- endfor -%}
                         </select>
@@ -915,29 +827,15 @@
 
   <div class="active-facets active-facets-mobile medium-hide large-up-hide">
     {%- for filter in results.filters -%}
-      {% liquid
-        assign filter_label = filter.label
-        assign filter_label_downcase = filter_label | downcase
-        if filter_label_downcase == 'availability'
-          assign filter_label = 'Disponibilidad'
-        elsif filter_label_downcase == 'price'
-          assign filter_label = 'Precio'
-        elsif filter_label_downcase == 'product type' or filter_label_downcase == 'product_type'
-          assign filter_label = 'Tipo de producto'
-        elsif filter_label_downcase == 'vendor' or filter_label_downcase == 'brand'
-          assign filter_label = 'Marca'
-        endif
-      %}
+      {%- capture filter_label -%}
+        {%- render 'facet-label', kind: 'filter', text: filter.label -%}
+      {%- endcapture -%}
+      {%- assign filter_label = filter_label | strip -%}
       {%- for value in filter.active_values -%}
-        {% liquid
-          assign value_label = value.label
-          assign value_label_downcase = value_label | downcase
-          if value_label_downcase == 'in stock'
-            assign value_label = 'En stock'
-          elsif value_label_downcase == 'out of stock'
-            assign value_label = 'Agotado'
-          endif
-        %}
+        {%- capture value_label -%}
+          {%- render 'facet-label', kind: 'value', text: value.label -%}
+        {%- endcapture -%}
+        {%- assign value_label = value_label | strip -%}
         <facet-remove>
           <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
             <span class="active-facets__button-inner button button--tertiary">
@@ -993,34 +891,16 @@
                 aria-describedby="a11y-refresh-page-message"
               >
                 {%- for option in results.sort_options -%}
-                  {% liquid
-                    assign option_name = option.name
-                    case option.value
-                      when 'manual'
-                        assign option_name = 'Destacados'
-                      when 'best-selling'
-                        assign option_name = 'Más vendidos'
-                      when 'title-ascending'
-                        assign option_name = 'Alfabéticamente, A-Z'
-                      when 'title-descending'
-                        assign option_name = 'Alfabéticamente, Z-A'
-                      when 'price-ascending'
-                        assign option_name = 'Precio: de menor a mayor'
-                      when 'price-descending'
-                        assign option_name = 'Precio: de mayor a menor'
-                      when 'created-ascending'
-                        assign option_name = 'Fecha: de antiguo a reciente'
-                      when 'created-descending'
-                        assign option_name = 'Fecha: de reciente a antiguo'
-                    endcase
-                  %}
+                  {%- capture option_name -%}
+                    {%- render 'facet-label', kind: 'sort', value: option.value, text: option.name -%}
+                  {%- endcapture -%}
                   <option
                     value="{{ option.value | escape }}"
                     {% if option.value == sort_by %}
                       selected="selected"
                     {% endif %}
                   >
-                    {{ option_name | escape }}
+                    {{ option_name | strip | escape }}
                   </option>
                 {%- endfor -%}
               </select>
@@ -1071,29 +951,15 @@
       <form id="FacetFiltersPillsForm" class="facets__form">
         <div class="active-facets active-facets-desktop">
           {%- for filter in results.filters -%}
-            {% liquid
-              assign filter_label = filter.label
-              assign filter_label_downcase = filter_label | downcase
-              if filter_label_downcase == 'availability'
-                assign filter_label = 'Disponibilidad'
-              elsif filter_label_downcase == 'price'
-                assign filter_label = 'Precio'
-              elsif filter_label_downcase == 'product type' or filter_label_downcase == 'product_type'
-                assign filter_label = 'Tipo de producto'
-              elsif filter_label_downcase == 'vendor' or filter_label_downcase == 'brand'
-                assign filter_label = 'Marca'
-              endif
-            %}
+            {%- capture filter_label -%}
+              {%- render 'facet-label', kind: 'filter', text: filter.label -%}
+            {%- endcapture -%}
+            {%- assign filter_label = filter_label | strip -%}
             {%- for value in filter.active_values -%}
-              {% liquid
-                assign value_label = value.label
-                assign value_label_downcase = value_label | downcase
-                if value_label_downcase == 'in stock'
-                  assign value_label = 'En stock'
-                elsif value_label_downcase == 'out of stock'
-                  assign value_label = 'Agotado'
-                endif
-              %}
+              {%- capture value_label -%}
+                {%- render 'facet-label', kind: 'value', text: value.label -%}
+              {%- endcapture -%}
+              {%- assign value_label = value_label | strip -%}
               <facet-remove>
                 <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                   <span class="active-facets__button-inner button button--tertiary">

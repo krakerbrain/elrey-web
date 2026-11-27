@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Shared Experience Styles (Nosotros + Servicios - Neumáticos El Rey)
+   Cumple estrictamente con CSS_GUIDELINES.md:
+   - CERO !important
+   - Escala REM 1rem = 10px
+   - Variables de color del sistema
+   ========================================================================== */
+
+.nosotros-exp,
+.servicios-exp {
+  position: relative;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  font-family: var(--font-body-family, sans-serif);
+  overflow: hidden;
+}
+
+.nosotros-exp--light,
+.servicios-exp--light {
+  background-color: #ffffff;
+  color: var(--elrey-text-dark, #1e293b);
+}
+
+.nosotros-exp::before,
+.servicios-exp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 4.8rem 4.8rem;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nosotros-exp--light::before,
+.servicios-exp--light::before {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+.nosotros-exp__inner,
+.servicios-exp__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 2.4rem;
+}
+
+.nosotros-exp__top,
+.servicios-exp__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.2rem;
+  align-items: end;
+  margin-bottom: 4.4rem;
+}
+
+.nosotros-exp__header-left,
+.servicios-exp__header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.nosotros-exp__ribbon-wrapper,
+.servicios-exp__ribbon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.nosotros-exp__ribbon-red,
+.servicios-exp__ribbon-red {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  width: calc(100% + 0.4rem);
+  height: calc(100% + 0.4rem);
+  background-color: var(--elrey-red, #e31c24);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
+  z-index: 1;
+}
+
+.nosotros-exp__ribbon-black,
+.servicios-exp__ribbon-black {
+  position: relative;
+  background-color: var(--elrey-black, #000000);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.8rem) 100%, 0 100%);
+  padding: 1rem 4.2rem 1rem 2.2rem;
+  z-index: 2;
+}
+
+.nosotros-exp__eyebrow,
+.servicios-exp__eyebrow {
+  margin: 0;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.nosotros-exp__heading,
+.servicios-exp__heading {
+  margin: 0;
+  font-size: clamp(2.8rem, 3.8vw, 4.4rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1.08;
+  color: #ffffff;
+}
+
+.nosotros-exp--light .nosotros-exp__heading,
+.servicios-exp--light .servicios-exp__heading {
+  color: var(--elrey-black, #000000);
+}
+
+.nosotros-exp__heading-accent,
+.servicios-exp__heading-accent {
+  color: var(--elrey-red, #e31c24);
+}
+
+.nosotros-exp__metrics,
+.servicios-exp__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.nosotros-exp__metric-card,
+.servicios-exp__metric-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 0.3rem solid var(--elrey-red, #e31c24);
+  border-radius: 0.6rem;
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nosotros-exp--light .nosotros-exp__metric-card,
+.servicios-exp--light .servicios-exp__metric-card {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  border-top-color: var(--elrey-red, #e31c24);
+}
+
+.nosotros-exp__metric-value,
+.servicios-exp__metric-value {
+  font-weight: 900;
+  font-style: italic;
+  color: #ffffff;
+}
+
+.nosotros-exp--light .nosotros-exp__metric-value,
+.servicios-exp--light .servicios-exp__metric-value {
+  color: var(--elrey-black, #000000);
+}
+
+.nosotros-exp__watermark,
+.servicios-exp__watermark {
+  position: absolute;
+  top: 1.6rem;
+  right: 2.4rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+.nosotros-exp__arrow-btn,
+.servicios-exp__arrow-btn {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nosotros-exp__arrow-btn:hover,
+.servicios-exp__arrow-btn:hover {
+  background-color: var(--elrey-red, #e31c24);
+  border-color: var(--elrey-red, #e31c24);
+  color: #ffffff;
+}
+
+.nosotros-exp__arrow-btn svg,
+.servicios-exp__arrow-btn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}

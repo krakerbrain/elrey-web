@@ -9,7 +9,7 @@
 .tires-catalog {
   background-color: #ffffff;
   color: #0f172a;
-  padding: 3.6rem 0 6.4rem;
+  padding: var(--tires-pt, 3.6rem) 0 var(--tires-pb, 6.4rem);
   min-height: 70vh;
 }
 
@@ -197,6 +197,14 @@
     gap: 3.2rem;
   }
 
+  .tires-catalog__layout--no-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tires-catalog__layout--no-filters .tires-catalog__main {
+    grid-column: 1;
+  }
+
   .tires-catalog__main {
     grid-column: 2;
     grid-row: 1;
@@ -209,7 +217,7 @@
 
 .tires-catalog__grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(var(--tires-cols-mobile, 1), minmax(0, 1fr));
   gap: 2.2rem;
   list-style: none;
   margin: 0;
@@ -225,7 +233,7 @@
 
 @media screen and (min-width: 990px) {
   .tires-catalog__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--tires-cols-desktop, 3), minmax(0, 1fr));
     gap: 2.2rem;
   }
 }
@@ -266,9 +274,49 @@
 }
 
 .tires-catalog__empty-text {
-  margin: 0 0 2rem;
+  margin: 0 auto 2.4rem;
+  max-width: 56rem;
   font-size: 1.5rem;
+  line-height: 1.55;
   color: #64748b;
+}
+
+.tires-catalog__empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.tires-catalog__empty-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  background-color: #16a34a;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 0.8rem;
+  padding: 1.2rem 2.2rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.tires-catalog__empty-whatsapp svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex-shrink: 0;
+}
+
+.tires-catalog__empty-whatsapp:hover {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.tires-catalog__empty-whatsapp[hidden] {
+  display: none;
 }
 
 .tires-catalog__empty-btn {
@@ -568,6 +616,10 @@
   display: none;
 }
 
+.tires-filter-option.is-zero-count {
+  opacity: 0.48;
+}
+
 .tires-filter-option__left {
   display: flex;
   align-items: center;
@@ -654,6 +706,11 @@
 .tires-filter-pill__input:focus-visible + .tires-filter-pill__label {
   outline: 2px solid var(--elrey-red, #e31c24);
   outline-offset: 2px;
+}
+
+.tires-filter-pill.is-zero-count .tires-filter-pill__label {
+  opacity: 0.45;
+  border-style: dashed;
 }
 
 .tires-filter-empty-msg {

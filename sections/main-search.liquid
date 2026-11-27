@@ -1,5 +1,6 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-tire-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-search.css' | asset_url | stylesheet_tag }}
 
@@ -166,34 +167,16 @@
                     aria-describedby="a11y-refresh-page-message"
                   >
                     {%- for option in search.sort_options -%}
-                      {% liquid
-                        assign option_name = option.name
-                        case option.value
-                          when 'manual'
-                            assign option_name = 'Destacados'
-                          when 'best-selling'
-                            assign option_name = 'Más vendidos'
-                          when 'title-ascending'
-                            assign option_name = 'Alfabéticamente, A-Z'
-                          when 'title-descending'
-                            assign option_name = 'Alfabéticamente, Z-A'
-                          when 'price-ascending'
-                            assign option_name = 'Precio: de menor a mayor'
-                          when 'price-descending'
-                            assign option_name = 'Precio: de mayor a menor'
-                          when 'created-ascending'
-                            assign option_name = 'Fecha: de antiguo a reciente'
-                          when 'created-descending'
-                            assign option_name = 'Fecha: de reciente a antiguo'
-                        endcase
-                      %}
+                      {%- capture option_name -%}
+                        {%- render 'facet-label', kind: 'sort', value: option.value, text: option.name -%}
+                      {%- endcapture -%}
                       <option
                         value="{{ option.value | escape }}"
                         {% if option.value == sort_by %}
                           selected="selected"
                         {% endif %}
                       >
-                        {{ option_name | escape }}
+                        {{ option_name | strip | escape }}
                       </option>
                     {%- endfor -%}
                   </select>
@@ -271,6 +254,9 @@
               class="template-search__results collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
               id="product-grid"
               data-id="{{ section.id }}"
+              data-total-pages="{{ paginate.pages }}"
+              data-current-page="{{ paginate.current_page }}"
+              data-page-size="24"
             >
               <div class="loading-overlay gradient"></div>
               <ul

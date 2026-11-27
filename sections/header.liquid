@@ -127,6 +127,32 @@
             </svg>
           </button>
         </form>
+
+        {%- assign all_tires_col = collections['all'] -%}
+        <script
+          type="application/json"
+          id="ElreyHeaderTireData"
+          data-collection-url="{{ routes.all_products_collection_url }}"
+          data-total-count="{{ all_tires_col.all_products_count | default: 0 }}"
+        >
+          [
+          {%- if all_tires_col != blank -%}
+            {%- assign has_tire_item = false -%}
+            {%- for product in all_tires_col.products limit: 50 -%}
+              {%- capture raw_dims -%}{%- render 'tire-dimensions', product: product -%}{%- endcapture -%}
+              {%- assign dims = raw_dims | strip | split: '|' -%}
+              {%- assign d_ancho = dims[0] | strip -%}
+              {%- assign d_perfil = dims[1] | strip -%}
+              {%- assign d_aro = dims[2] | strip -%}
+              {%- if d_ancho != blank and d_perfil != blank and d_aro != blank -%}
+                {%- if has_tire_item -%},{%- endif -%}
+                {"w":{{ d_ancho | json }},"p":{{ d_perfil | json }},"r":{{ d_aro | json }},"a":{% if product.available %}true{% else %}false{% endif %}}
+                {%- assign has_tire_item = true -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          ]
+        </script>
       </div>
 
       <!-- Iconos de Cuenta y Carrito -->
@@ -188,63 +214,14 @@
             {%- for link in nav_menu.links -%}
               {%- liquid
                 assign link_title_upper = link.title | upcase | strip
-                assign link_url = link.url | strip
-
-                if link_url == '#' or link_url == '' or link_url contains '#'
-                  if link_title_upper contains 'NOSOTROS' or link_title_upper contains 'EMPRESA'
-                    assign link_url = '/pages/nosotros'
-                  elsif link_title_upper contains 'SERVICIO'
-                    assign link_url = '/pages/servicios'
-                  elsif link_title_upper contains 'CONTACTO'
-                    assign link_url = '/pages/contacto'
-                  endif
-                elsif link_url == '/' or link_url == routes.root_url
-                  if link_title_upper contains 'NOSOTROS' or link_title_upper contains 'EMPRESA'
-                    assign link_url = '/pages/nosotros'
-                  elsif link_title_upper contains 'SERVICIO'
-                    assign link_url = '/pages/servicios'
-                  endif
-                endif
-
-                assign is_oferta_link = false
-                if link_title_upper contains 'OFERTA' or link_url contains 'oferta'
-                  assign is_oferta_link = true
-                endif
-
+                capture nav_meta
+                  render 'nav-link-resolve', link: link, is_first: forloop.first, is_ofertas_path: is_ofertas_path
+                endcapture
+                assign nav_parts = nav_meta | strip | split: '|'
+                assign link_url = nav_parts[0]
                 assign is_active = false
-                if request.page_type == 'index' or current_path == '/' or current_path == routes.root_url
-                  # En la página de inicio, únicamente activar el enlace de Inicio
-                  if link_url == '/' or link_url == routes.root_url
-                    if link_title_upper contains 'INICIO' or link_title_upper contains 'HOME' or forloop.first
-                      assign is_active = true
-                    endif
-                  endif
-                elsif is_ofertas_path
-                  # Si estamos en cualquier página o colección de ofertas:
-                  # ÚNICAMENTE se activa el enlace de Ofertas
-                  if is_oferta_link
-                    assign is_active = true
-                  endif
-                else
-                  # Si estamos en catálogo general, aros o páginas secundarias:
-                  # El enlace de Ofertas NUNCA debe marcarse activo
-                  unless is_oferta_link
-                    if link.current or current_path == link_url
-                      assign is_active = true
-                    elsif link_url contains '/nosotros' and current_path contains '/nosotros'
-                      assign is_active = true
-                    elsif link_url contains '/servicios' and current_path contains '/servicios'
-                      assign is_active = true
-                    elsif link_url contains '/contacto' and current_path contains '/contacto'
-                      assign is_active = true
-                    elsif link_url == routes.collections_url or link_url == '/collections' or link_url == '/collections/all'
-                      if request.page_type == 'collection'
-                        assign is_active = true
-                      endif
-                    elsif link.active
-                      assign is_active = true
-                    endif
-                  endunless
+                if nav_parts[1] == 'true'
+                  assign is_active = true
                 endif
               -%}
               <li class="elrey-nav__item{% if link.links != blank %} elrey-nav__item--has-dropdown{% endif %}">

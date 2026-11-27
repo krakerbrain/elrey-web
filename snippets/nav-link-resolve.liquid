@@ -1,0 +1,75 @@
+{%- comment -%}
+  Normalizes navigation link URLs and computes strict active state.
+  Accepts:
+  - link: {Object} Menu link object
+  - is_first: {Boolean} Whether this is the first item in the menu
+  - is_ofertas_path: {Boolean} Optional precomputed ofertas path flag
+
+  Outputs: resolved_url|is_active
+{%- endcomment -%}
+{%- liquid
+  assign link_title_upper = link.title | upcase | strip
+  assign resolved_url = link.url | strip
+  assign current_path = request.path | default: '/'
+
+  assign ofertas_active = is_ofertas_path
+  if ofertas_active == nil
+    assign ofertas_active = false
+    if current_path contains 'oferta' or collection.handle contains 'oferta'
+      assign ofertas_active = true
+    endif
+  endif
+
+  if resolved_url == '#' or resolved_url == '' or resolved_url contains '#' or resolved_url == '/' or resolved_url == routes.root_url
+    if link_title_upper contains 'NOSOTROS' or link_title_upper contains 'EMPRESA'
+      assign resolved_url = '/pages/nosotros'
+    elsif link_title_upper contains 'SERVICIO'
+      assign resolved_url = '/pages/servicios'
+    elsif link_title_upper contains 'CONTACTO'
+      assign resolved_url = '/pages/contacto'
+    elsif link_title_upper contains 'NEUMATIC' or link_title_upper contains 'CATÁLOGO' or link_title_upper contains 'CATALOGO'
+      assign resolved_url = routes.all_products_collection_url
+    elsif link_title_upper contains 'OFERTA' and resolved_url != '/' and resolved_url != routes.root_url
+      assign resolved_url = '/collections/ofertas-del-mes'
+    elsif link_title_upper contains 'INICIO' or link_title_upper contains 'HOME'
+      assign resolved_url = routes.root_url
+    endif
+  endif
+
+  assign is_oferta_link = false
+  if link_title_upper contains 'OFERTA' or resolved_url contains 'oferta'
+    assign is_oferta_link = true
+  endif
+
+  assign is_active = false
+  if request.page_type == 'index' or current_path == '/' or current_path == routes.root_url
+    if resolved_url == '/' or resolved_url == routes.root_url
+      if link_title_upper contains 'INICIO' or link_title_upper contains 'HOME' or is_first
+        assign is_active = true
+      endif
+    endif
+  elsif ofertas_active
+    if is_oferta_link
+      assign is_active = true
+    endif
+  else
+    unless is_oferta_link
+      if link.current or current_path == resolved_url
+        assign is_active = true
+      elsif resolved_url contains '/nosotros' and current_path contains '/nosotros'
+        assign is_active = true
+      elsif resolved_url contains '/servicios' and current_path contains '/servicios'
+        assign is_active = true
+      elsif resolved_url contains '/contacto' and current_path contains '/contacto'
+        assign is_active = true
+      elsif resolved_url == routes.collections_url or resolved_url == '/collections' or resolved_url == '/collections/all'
+        if request.page_type == 'collection'
+          assign is_active = true
+        endif
+      elsif link.active
+        assign is_active = true
+      endif
+    endunless
+  endif
+-%}
+{{- resolved_url }}|{{ is_active -}}

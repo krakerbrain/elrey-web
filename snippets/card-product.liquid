@@ -62,38 +62,54 @@
         {%- endif -%}
 
         <!-- Procesamiento de formato: NEUMATICO {vendor} {model} {width}/{profile}R{diameter} -->
-        {%- assign clean_title = card_product.title | remove_first: 'NEUMÁTICO' | remove_first: 'NEUMATICO' | remove_first: 'Neumático' | remove_first: 'Neumatico' | remove_first: 'neumático' | remove_first: 'neumatico' | strip -%}
-        {%- assign after_vendor = clean_title -%}
-        {%- if card_product.vendor != blank -%}
-          {%- assign v_raw = card_product.vendor | strip -%}
-          {%- assign v_up = card_product.vendor | upcase | strip -%}
-          {%- assign v_down = card_product.vendor | downcase | strip -%}
-          {%- assign after_vendor = after_vendor | remove_first: v_raw | remove_first: v_up | remove_first: v_down | strip -%}
-        {%- endif -%}
-        {%- assign after_vendor = after_vendor | remove_first: '-' | remove_first: ':' | strip -%}
+        {%- liquid
+          assign v_up = ''
+          assign v_down = ''
+          if card_product.vendor != blank
+            assign v_raw = card_product.vendor | strip
+            assign v_up = card_product.vendor | upcase | strip
+            assign v_down = card_product.vendor | downcase | strip
+          endif
 
-        {%- assign words = after_vendor | split: ' ' -%}
-        {%- assign tire_medida = '' -%}
-        {%- assign tire_model = '' -%}
-        {%- assign found_measure = false -%}
-        {%- for w in words -%}
-          {%- if w contains '/' -%}
-            {%- assign found_measure = true -%}
-            {%- assign tire_medida = w -%}
-          {%- elsif found_measure -%}
-            {%- assign tire_medida = tire_medida | append: ' ' | append: w -%}
-          {%- else -%}
-            {%- if tire_model == '' -%}
-              {%- assign tire_model = w -%}
-            {%- else -%}
-              {%- assign tire_model = tire_model | append: ' ' | append: w -%}
-            {%- endif -%}
-          {%- endif -%}
-        {%- endfor -%}
+          if has_parsed_title
+            assign tire_medida = parsed_medida
+            assign tire_model = parsed_model
+          else
+            assign clean_title = card_product.title | remove_first: 'NEUMÁTICO' | remove_first: 'NEUMATICO' | remove_first: 'Neumático' | remove_first: 'Neumatico' | remove_first: 'neumático' | remove_first: 'neumatico' | strip
+            assign after_vendor = clean_title
+            if card_product.vendor != blank
+              assign after_vendor = after_vendor | remove_first: v_raw | remove_first: v_up | remove_first: v_down | strip
+            endif
+            assign after_vendor = after_vendor | remove_first: '-' | remove_first: ':' | strip
 
-        {%- if tire_medida == blank -%}
-          {%- assign tire_medida = after_vendor | default: card_product.title -%}
-        {%- endif -%}
+            assign words = after_vendor | split: ' '
+            assign tire_medida = ''
+            assign tire_model = ''
+            assign found_measure = false
+            for w in words
+              if w contains '/'
+                assign found_measure = true
+                assign tire_medida = w
+              elsif found_measure
+                assign tire_medida = tire_medida | append: ' ' | append: w
+              else
+                if tire_model == ''
+                  assign tire_model = w
+                else
+                  assign tire_model = tire_model | append: ' ' | append: w
+                endif
+              endif
+            endfor
+
+            if tire_medida == blank
+              assign tire_medida = after_vendor | default: card_product.title
+            endif
+
+            if card_product.metafields.custom.modelo != blank
+              assign tire_model = card_product.metafields.custom.modelo | strip
+            endif
+          endif
+        -%}
 
         <!-- Medida (NEUMATICO EN MAYUSCULA + medida, fuente más fina) -->
         <h3 class="tire-card__model">

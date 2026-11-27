@@ -1,269 +1,383 @@
 /**
  * Header Tire Search Component
  * Neumáticos El Rey - Quilpué
- * Formato estándar de búsqueda: {ancho}/{perfil}{aro} (ej: 205/55R16)
+ * Construye el árbol Ancho -> Perfil -> Aro desde el catálogo real de la tienda
+ * y redirige al filtro exacto del catálogo (/collections/all?ancho=...&perfil=...&aro=...).
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  const tireData = {
-    "155": {
-      "65": ["R13", "R14"],
-      "70": ["R13"],
-      "80": ["R12", "R13"]
-    },
-    "165": {
-      "60": ["R14", "R15"],
-      "65": ["R13", "R14"],
-      "70": ["R13", "R14"],
-      "80": ["R13", "R14"]
-    },
-    "175": {
-      "60": ["R14", "R15"],
-      "65": ["R14", "R15"],
-      "70": ["R13", "R14"],
-      "75": ["R14"],
-      "80": ["R14"]
-    },
-    "185": {
-      "55": ["R15", "R16"],
-      "60": ["R14", "R15"],
-      "65": ["R14", "R15"],
-      "70": ["R13", "R14"],
-      "75": ["R14", "R16"],
-      "80": ["R14"]
-    },
-    "195": {
-      "50": ["R15", "R16"],
-      "55": ["R15", "R16"],
-      "60": ["R15", "R16"],
-      "65": ["R15", "R16"],
-      "70": ["R14", "R15"],
-      "75": ["R16"],
-      "80": ["R14", "R15"]
-    },
-    "205": {
-      "40": ["R17"],
-      "45": ["R16", "R17", "R18"],
-      "50": ["R16", "R17"],
-      "55": ["R16", "R17"],
-      "60": ["R15", "R16"],
-      "65": ["R15", "R16"],
-      "70": ["R15", "R16"],
-      "75": ["R15", "R16"]
-    },
-    "215": {
-      "45": ["R17", "R18"],
-      "50": ["R17", "R18"],
-      "55": ["R16", "R17", "R18"],
-      "60": ["R16", "R17"],
-      "65": ["R15", "R16", "R17"],
-      "70": ["R15", "R16"],
-      "75": ["R15", "R16"]
-    },
-    "225": {
-      "40": ["R18", "R19"],
-      "45": ["R17", "R18", "R19"],
-      "50": ["R17", "R18"],
-      "55": ["R17", "R18", "R19"],
-      "60": ["R16", "R17", "R18"],
-      "65": ["R17"],
-      "70": ["R15", "R16"],
-      "75": ["R15", "R16"]
-    },
-    "235": {
-      "40": ["R18", "R19"],
-      "45": ["R18", "R19"],
-      "50": ["R18", "R19"],
-      "55": ["R17", "R18", "R19", "R20"],
-      "60": ["R16", "R17", "R18"],
-      "65": ["R16", "R17", "R18"],
-      "70": ["R16"],
-      "75": ["R15"],
-      "85": ["R16"]
-    },
-    "245": {
-      "40": ["R18", "R19", "R20"],
-      "45": ["R18", "R19", "R20"],
-      "50": ["R18", "R20"],
-      "65": ["R17"],
-      "70": ["R16", "R17"],
-      "75": ["R16"]
-    },
-    "255": {
-      "35": ["R19", "R20"],
-      "40": ["R19", "R20"],
-      "50": ["R19", "R20"],
-      "55": ["R18", "R19", "R20"],
-      "60": ["R18"],
-      "65": ["R17"],
-      "70": ["R15", "R16", "R17"]
-    },
-    "265": {
-      "35": ["R19", "R20"],
-      "40": ["R20", "R21"],
-      "60": ["R18"],
-      "65": ["R17", "R18"],
-      "70": ["R15", "R16", "R17"],
-      "75": ["R16"]
-    },
-    "275": {
-      "40": ["R20", "R21"],
-      "45": ["R20", "R21"],
-      "55": ["R20"],
-      "60": ["R20"],
-      "65": ["R18", "R20"],
-      "70": ["R16", "R17", "R18"]
-    },
-    "285": {
-      "50": ["R20"],
-      "60": ["R18"],
-      "65": ["R17", "R18"],
-      "70": ["R17"],
-      "75": ["R16"]
-    }
-  };
+(function () {
+  'use strict';
 
-  const form = document.getElementById('HeaderTireSearch');
-  if (!form) return;
+  const CACHE_KEY = 'elrey_tire_matrix_v1';
+  const CACHE_TTL_MS = 10 * 60 * 1000;
+  const FETCH_BATCH_SIZE = 4;
 
-  const anchoSelect = document.getElementById('HeaderSearchAncho');
-  const perfilSelect = document.getElementById('HeaderSearchPerfil');
-  const aroSelect = document.getElementById('HeaderSearchAro');
-  const perfilWrap = document.getElementById('HeaderSearchPerfilWrap');
-  const aroWrap = document.getElementById('HeaderSearchAroWrap');
-  const queryInput = document.getElementById('HeaderTireQuery');
+  function normalizeText(value) {
+    return (value || '').toString().trim();
+  }
 
-  if (!anchoSelect || !perfilSelect || !aroSelect) return;
+  function normalizeAro(value) {
+    const clean = normalizeText(value).toUpperCase().replace(/^R+/, '');
+    return clean ? `R${clean}` : '';
+  }
 
-  function resetSelect(select, placeholder, disabled, wrap) {
-    select.innerHTML = `<option value="">${placeholder}</option>`;
-    select.disabled = Boolean(disabled);
-    if (wrap) {
-      wrap.classList.toggle('is-disabled', Boolean(disabled));
+  function numericValue(value) {
+    const match = normalizeText(value).match(/(\d+(?:\.\d+)?)/);
+    return match ? parseFloat(match[1]) : Number.MAX_SAFE_INTEGER;
+  }
+
+  function buildMatrixFromItems(items) {
+    const matrix = {};
+    items.forEach((item) => {
+      const ancho = normalizeText(item.w);
+      const perfil = normalizeText(item.p);
+      const aro = normalizeAro(item.r);
+      if (!ancho || !perfil || !aro) return;
+
+      if (!matrix[ancho]) matrix[ancho] = {};
+      if (!matrix[ancho][perfil]) matrix[ancho][perfil] = {};
+      const prevAvail = Boolean(matrix[ancho][perfil][aro]);
+      matrix[ancho][perfil][aro] = prevAvail || Boolean(item.a);
+    });
+    return matrix;
+  }
+
+  function readCachedMatrix(expectedTotal) {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (
+        !parsed ||
+        !parsed.matrix ||
+        typeof parsed.ts !== 'number' ||
+        Date.now() - parsed.ts > CACHE_TTL_MS ||
+        (expectedTotal > 0 && parsed.totalCount !== expectedTotal)
+      ) {
+        return null;
+      }
+      return parsed.matrix;
+    } catch (err) {
+      return null;
     }
   }
 
-  function buildSearchQuery() {
-    const ancho = anchoSelect.value.trim();
-    const perfil = perfilSelect.value.trim();
-    const aro = aroSelect.value.trim();
-
-    if (ancho && perfil && aro) {
-      // Formato exacto estándar de medidas de neumáticos (ej: 205/55R16)
-      const cleanAro = aro.startsWith('R') ? aro : `R${aro}`;
-      return `${ancho}/${perfil}${cleanAro}`;
-    } else if (ancho && perfil) {
-      // Búsqueda por ancho y perfil (ej: 205/55)
-      return `${ancho}/${perfil}`;
-    } else if (ancho) {
-      // Búsqueda solo por ancho (ej: 205)
-      return ancho;
-    }
-    return '';
-  }
-
-  function updateHiddenQuery() {
-    if (queryInput) {
-      queryInput.value = buildSearchQuery();
+  function writeCachedMatrix(totalCount, matrix) {
+    try {
+      sessionStorage.setItem(
+        CACHE_KEY,
+        JSON.stringify({
+          totalCount,
+          ts: Date.now(),
+          matrix
+        })
+      );
+    } catch (err) {
+      // Ignore storage quota / private mode errors
     }
   }
 
-  // 1. Inicializar select de Ancho
-  const anchos = Object.keys(tireData).sort((a, b) => Number(a) - Number(b));
-  anchos.forEach(ancho => {
-    const opt = document.createElement('option');
-    opt.value = ancho;
-    opt.textContent = `${ancho} mm`;
-    anchoSelect.appendChild(opt);
-  });
+  function extractItemsFromDocument(doc) {
+    return Array.from(doc.querySelectorAll('.tires-catalog__item')).map((el) => ({
+      w: el.dataset.ancho,
+      p: el.dataset.perfil,
+      r: el.dataset.aro,
+      a: el.dataset.available === '1'
+    }));
+  }
 
-  // 2. Evento Cambio en Ancho
-  anchoSelect.addEventListener('change', () => {
-    const val = anchoSelect.value;
-    resetSelect(perfilSelect, 'Perfil', !val, perfilWrap);
-    resetSelect(aroSelect, 'Aro', true, aroWrap);
+  async function fetchAllCatalogMatrix(collectionUrl) {
+    const baseUrl = (collectionUrl || '/collections/all').split('?')[0];
+    const firstResp = await fetch(`${baseUrl}?page=1`);
+    if (!firstResp.ok) return null;
 
-    if (val && tireData[val]) {
-      const perfiles = Object.keys(tireData[val]).sort((a, b) => Number(a) - Number(b));
-      perfiles.forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p;
-        opt.textContent = p;
-        perfilSelect.appendChild(opt);
-      });
-      perfilSelect.disabled = false;
-      if (perfilWrap) perfilWrap.classList.remove('is-disabled');
+    const firstHtml = await firstResp.text();
+    const firstDoc = new DOMParser().parseFromString(firstHtml, 'text/html');
+    const catalogRoot = firstDoc.querySelector('[data-tires-catalog]');
+    const totalPages = parseInt(catalogRoot?.dataset.totalPages || '1', 10);
+    const items = extractItemsFromDocument(firstDoc);
+
+    for (let start = 2; start <= totalPages; start += FETCH_BATCH_SIZE) {
+      const pages = [];
+      for (let p = start; p < start + FETCH_BATCH_SIZE && p <= totalPages; p++) {
+        pages.push(p);
+      }
+
+      const batchItems = await Promise.all(
+        pages.map(async (page) => {
+          try {
+            const resp = await fetch(`${baseUrl}?page=${page}`);
+            if (!resp.ok) return [];
+            const html = await resp.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            return extractItemsFromDocument(doc);
+          } catch (err) {
+            return [];
+          }
+        })
+      );
+
+      batchItems.forEach((list) => items.push(...list));
     }
 
-    updateHiddenQuery();
-  });
+    return buildMatrixFromItems(items);
+  }
 
-  // 3. Evento Cambio en Perfil
-  perfilSelect.addEventListener('change', () => {
-    const anchoVal = anchoSelect.value;
-    const perfilVal = perfilSelect.value;
-    resetSelect(aroSelect, 'Aro', !perfilVal, aroWrap);
+  function parseUrlSelection() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const rawAncho = normalizeText(params.get('ancho'));
+      const rawPerfil = normalizeText(params.get('perfil'));
+      const rawAro = normalizeText(params.get('aro'));
 
-    if (anchoVal && perfilVal && tireData[anchoVal]?.[perfilVal]) {
-      const aros = tireData[anchoVal][perfilVal];
-      aros.forEach(aro => {
-        const opt = document.createElement('option');
-        opt.value = aro;
-        opt.textContent = aro;
-        aroSelect.appendChild(opt);
-      });
-      aroSelect.disabled = false;
-      if (aroWrap) aroWrap.classList.remove('is-disabled');
+      // Only restore exact single-measure selection from catalog URL params
+      if (rawAncho && !rawAncho.includes(',')) {
+        return {
+          ancho: rawAncho,
+          perfil: rawPerfil && !rawPerfil.includes(',') ? rawPerfil : '',
+          aro: rawAro && !rawAro.includes(',') ? normalizeAro(rawAro) : ''
+        };
+      }
+
+      // Backwards-compatible fallback for ?q=235/45R18
+      const q = params.get('q');
+      if (q) {
+        const decoded = decodeURIComponent(q).trim();
+        const match = decoded.match(/^(\d{3})(?:[\/\s-](\d{2}))?(?:[\/\s-]?[Rr]?(\d{2}))?/);
+        if (match) {
+          return {
+            ancho: match[1] || '',
+            perfil: match[2] || '',
+            aro: match[3] ? `R${match[3]}` : ''
+          };
+        }
+      }
+    } catch (err) {
+      // Fail silently
+    }
+    return { ancho: '', perfil: '', aro: '' };
+  }
+
+  function initHeaderTireSearch() {
+    const form = document.getElementById('HeaderTireSearch');
+    if (!form || form.dataset.initialized === 'true') return;
+    form.dataset.initialized = 'true';
+
+    const anchoSelect = document.getElementById('HeaderSearchAncho');
+    const perfilSelect = document.getElementById('HeaderSearchPerfil');
+    const aroSelect = document.getElementById('HeaderSearchAro');
+    const perfilWrap = document.getElementById('HeaderSearchPerfilWrap');
+    const aroWrap = document.getElementById('HeaderSearchAroWrap');
+    const queryInput = document.getElementById('HeaderTireQuery');
+
+    if (!anchoSelect || !perfilSelect || !aroSelect) return;
+
+    const dataEl = document.getElementById('ElreyHeaderTireData');
+    const collectionUrl = (dataEl?.dataset.collectionUrl || '/collections/all').split('?')[0];
+    const totalCount = parseInt(dataEl?.dataset.totalCount || '0', 10);
+
+    let initialItems = [];
+    if (dataEl) {
+      try {
+        initialItems = JSON.parse(dataEl.textContent || '[]');
+      } catch (err) {
+        initialItems = [];
+      }
     }
 
-    updateHiddenQuery();
-  });
+    let tireData = buildMatrixFromItems(initialItems);
+    let userInteracted = false;
 
-  // 4. Evento Cambio en Aro
-  aroSelect.addEventListener('change', () => {
-    updateHiddenQuery();
-  });
-
-  // 5. Enviar formulario
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const query = buildSearchQuery();
-
-    if (!query) {
-      window.location.href = '/collections/all';
-      return;
+    const cached = readCachedMatrix(totalCount);
+    if (cached) {
+      tireData = cached;
     }
 
-    window.location.href = `/search?type=product&options%5Bprefix%5D=last&q=${encodeURIComponent(query)}`;
-  });
+    window.ElreyTireMatrix = tireData;
 
-  // 6. Restaurar selección previa si estamos en la página de búsqueda
-  try {
-    const urlParams = new URLSearchParams(window.location.search);
-    const q = urlParams.get('q');
-    if (q) {
-      const decoded = decodeURIComponent(q).trim();
-      const match = decoded.match(/^(\d{3})(?:[\/\s-](\d{2}))?(?:[\/\s-]?[Rr]?(\d{2}))?/);
-      if (match) {
-        const [, matchedAncho, matchedPerfil, matchedAroNum] = match;
-        if (matchedAncho && tireData[matchedAncho]) {
-          anchoSelect.value = matchedAncho;
-          anchoSelect.dispatchEvent(new Event('change'));
+    function resetSelect(select, placeholder, disabled, wrap) {
+      select.innerHTML = `<option value="">${placeholder}</option>`;
+      select.disabled = Boolean(disabled);
+      if (wrap) {
+        wrap.classList.toggle('is-disabled', Boolean(disabled));
+      }
+    }
 
-          if (matchedPerfil && tireData[matchedAncho][matchedPerfil]) {
-            perfilSelect.value = matchedPerfil;
-            perfilSelect.dispatchEvent(new Event('change'));
+    function buildSearchQuery() {
+      const ancho = normalizeText(anchoSelect.value);
+      const perfil = normalizeText(perfilSelect.value);
+      const aro = normalizeAro(aroSelect.value);
 
-            const targetAro = `R${matchedAroNum}`;
-            if (matchedAroNum && tireData[matchedAncho][matchedPerfil].includes(targetAro)) {
-              aroSelect.value = targetAro;
-              aroSelect.dispatchEvent(new Event('change'));
-            }
+      if (ancho && perfil && aro) return `${ancho}/${perfil}${aro}`;
+      if (ancho && perfil) return `${ancho}/${perfil}`;
+      if (ancho) return ancho;
+      return '';
+    }
+
+    function updateHiddenQuery() {
+      if (queryInput) {
+        queryInput.value = buildSearchQuery();
+      }
+    }
+
+    function populatePerfiles(anchoVal) {
+      resetSelect(perfilSelect, 'Perfil', !anchoVal, perfilWrap);
+      resetSelect(aroSelect, 'Aro', true, aroWrap);
+
+      if (anchoVal && tireData[anchoVal]) {
+        const perfiles = Object.keys(tireData[anchoVal]).sort((a, b) => numericValue(a) - numericValue(b));
+        perfiles.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p;
+          opt.textContent = p;
+          perfilSelect.appendChild(opt);
+        });
+        perfilSelect.disabled = perfiles.length === 0;
+        if (perfilWrap) perfilWrap.classList.toggle('is-disabled', perfiles.length === 0);
+      }
+    }
+
+    function populateAros(anchoVal, perfilVal) {
+      resetSelect(aroSelect, 'Aro', !perfilVal, aroWrap);
+
+      const aroMap = anchoVal && perfilVal ? tireData[anchoVal]?.[perfilVal] : null;
+      if (aroMap) {
+        const aros = Object.keys(aroMap).sort((a, b) => numericValue(a) - numericValue(b));
+        aros.forEach((aro) => {
+          const opt = document.createElement('option');
+          opt.value = aro;
+          opt.textContent = aroMap[aro] ? aro : `${aro} (Sin stock)`;
+          aroSelect.appendChild(opt);
+        });
+        aroSelect.disabled = aros.length === 0;
+        if (aroWrap) aroWrap.classList.toggle('is-disabled', aros.length === 0);
+      }
+    }
+
+    function applySelection(sel) {
+      if (sel.ancho && tireData[sel.ancho]) {
+        anchoSelect.value = sel.ancho;
+        populatePerfiles(sel.ancho);
+
+        if (sel.perfil && tireData[sel.ancho][sel.perfil]) {
+          perfilSelect.value = sel.perfil;
+          populateAros(sel.ancho, sel.perfil);
+
+          const targetAro = normalizeAro(sel.aro);
+          if (targetAro && Object.prototype.hasOwnProperty.call(tireData[sel.ancho][sel.perfil], targetAro)) {
+            aroSelect.value = targetAro;
           }
         }
       }
+      updateHiddenQuery();
     }
-  } catch (err) {
-    // Fail silently
+
+    function renderAnchos(preserveCurrent) {
+      const current = preserveCurrent
+        ? {
+            ancho: normalizeText(anchoSelect.value),
+            perfil: normalizeText(perfilSelect.value),
+            aro: normalizeText(aroSelect.value)
+          }
+        : null;
+
+      resetSelect(anchoSelect, 'Ancho', false);
+      resetSelect(perfilSelect, 'Perfil', true, perfilWrap);
+      resetSelect(aroSelect, 'Aro', true, aroWrap);
+
+      const anchos = Object.keys(tireData).sort((a, b) => numericValue(a) - numericValue(b));
+      anchos.forEach((ancho) => {
+        const opt = document.createElement('option');
+        opt.value = ancho;
+        opt.textContent = `${ancho} mm`;
+        anchoSelect.appendChild(opt);
+      });
+
+      if (current && current.ancho) {
+        applySelection(current);
+      } else if (!userInteracted) {
+        applySelection(parseUrlSelection());
+      }
+    }
+
+    function updateMatrix(newMatrix) {
+      if (!newMatrix || !Object.keys(newMatrix).length) return;
+      tireData = newMatrix;
+      window.ElreyTireMatrix = tireData;
+      renderAnchos(userInteracted);
+      window.dispatchEvent(new CustomEvent('elrey:tire-data-updated', { detail: { matrix: tireData } }));
+    }
+
+    anchoSelect.addEventListener('change', () => {
+      userInteracted = true;
+      populatePerfiles(normalizeText(anchoSelect.value));
+      updateHiddenQuery();
+    });
+
+    perfilSelect.addEventListener('change', () => {
+      userInteracted = true;
+      populateAros(normalizeText(anchoSelect.value), normalizeText(perfilSelect.value));
+      updateHiddenQuery();
+    });
+
+    aroSelect.addEventListener('change', () => {
+      userInteracted = true;
+      updateHiddenQuery();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ancho = normalizeText(anchoSelect.value);
+      const perfil = normalizeText(perfilSelect.value);
+      const aro = normalizeAro(aroSelect.value);
+
+      const params = new URLSearchParams();
+      if (ancho) params.set('ancho', ancho);
+      if (perfil) params.set('perfil', perfil);
+      if (aro) params.set('aro', aro);
+
+      const qs = params.toString();
+      window.location.href = qs ? `${collectionUrl}?${qs}` : collectionUrl;
+    });
+
+    // Initial render from inline catalog seed (or session cache)
+    renderAnchos(false);
+
+    // If catalog has > 50 products and wasn't cached yet, hydrate complete matrix
+    if (!cached && totalCount > 50) {
+      const hasCatalogOnPage = Boolean(document.querySelector('[data-tires-catalog]'));
+
+      if (hasCatalogOnPage) {
+        document.addEventListener('tires-catalog:loaded', (e) => {
+          if (!e.detail?.isComplete || !Array.isArray(e.detail.records)) return;
+          const items = e.detail.records.map((rec) => ({
+            w: rec.ancho,
+            p: rec.perfil,
+            r: rec.aro,
+            a: rec.availability === '1'
+          }));
+          const fullMatrix = buildMatrixFromItems(items);
+          writeCachedMatrix(totalCount, fullMatrix);
+          updateMatrix(fullMatrix);
+        });
+      } else {
+        fetchAllCatalogMatrix(collectionUrl)
+          .then((fullMatrix) => {
+            if (!fullMatrix) return;
+            writeCachedMatrix(totalCount, fullMatrix);
+            updateMatrix(fullMatrix);
+          })
+          .catch(() => {
+            // Keep initial 50-item seed if background fetch fails
+          });
+      }
+    }
   }
-});
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeaderTireSearch);
+  } else {
+    initHeaderTireSearch();
+  }
+  document.addEventListener('shopify:section:load', initHeaderTireSearch);
+})();

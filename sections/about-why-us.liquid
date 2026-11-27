@@ -19,6 +19,8 @@
             | image_url: width: 1000
             | image_tag:
               loading: 'lazy',
+              widths: '480, 720, 1000',
+              sizes: '(min-width: 960px) 48vw, 100vw',
               class: 'about-why-us__image',
               alt: section.settings.top_heading | escape
           }}
@@ -99,6 +101,8 @@
               | image_url: width: 1400
               | image_tag:
                 loading: 'lazy',
+                widths: '400, 800, 1400',
+                sizes: '(min-width: 960px) 45vw, 80vw',
                 class: 'about-why-us__bg-logo',
                 alt: 'Neumáticos El Rey'
             }}

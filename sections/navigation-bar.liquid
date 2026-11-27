@@ -17,46 +17,14 @@
         {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
           {%- for link in nav_menu.links -%}
             {%- liquid
-              assign target_url = link.url | strip
-              assign link_title_lower = link.title | downcase | strip
-
-              # Mapeo explícito de rutas de navegación
-              if link_title_lower contains 'neumatic' or link_title_lower contains 'catálogo' or link_title_lower contains 'catalogo'
-                assign target_url = routes.all_products_collection_url
-              elsif target_url == '#' or target_url == '' or target_url contains '#'
-                if link_title_lower contains 'servicio'
-                  assign target_url = '/pages/servicios'
-                elsif link_title_lower contains 'nosotros' or link_title_lower contains 'empresa'
-                  assign target_url = '/pages/nosotros'
-                elsif link_title_lower contains 'contacto'
-                  assign target_url = '/pages/contacto'
-                elsif link_title_lower contains 'inicio' or link_title_lower contains 'home'
-                  assign target_url = routes.root_url
-                endif
-              elsif target_url == '/' or target_url == routes.root_url
-                if link_title_lower contains 'nosotros' or link_title_lower contains 'empresa'
-                  assign target_url = '/pages/nosotros'
-                elsif link_title_lower contains 'servicio'
-                  assign target_url = '/pages/servicios'
-                endif
-              endif
-
-              # Estado activo estricto sin falsos positivos
+              capture nav_meta
+                render 'nav-link-resolve', link: link, is_first: forloop.first
+              endcapture
+              assign nav_parts = nav_meta | strip | split: '|'
+              assign target_url = nav_parts[0]
               assign is_active = false
-              if is_index_page
-                if target_url == '/' or target_url == routes.root_url
-                  if forloop.first
-                    assign is_active = true
-                  endif
-                endif
-              else
-                if target_url != '/' and target_url != routes.root_url and target_url != '#' and target_url != ''
-                  if current_path == target_url
-                    assign is_active = true
-                  elsif target_url contains '/servicios' and current_path contains '/servicios'
-                    assign is_active = true
-                  endif
-                endif
+              if nav_parts[1] == 'true'
+                assign is_active = true
               endif
             -%}
             <li class="custom-navbar__item">

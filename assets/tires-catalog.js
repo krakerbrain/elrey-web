@@ -3,7 +3,8 @@
  * Neumáticos El Rey
  */
 (function () {
-  const PAGE_SIZE = 24;
+  const DEFAULT_PAGE_SIZE = 24;
+  const FILTER_GROUPS = ['type', 'vendor', 'model', 'availability', 'ancho', 'aro', 'perfil'];
 
   function normalizeText(value) {
     return (value || '').toString().trim();
@@ -33,6 +34,7 @@
       this.sectionId = root.dataset.sectionId || '';
       this.collectionUrl = root.dataset.collectionUrl || '/collections/all';
       this.totalPages = parseInt(root.dataset.totalPages || '1', 10);
+      this.pageSize = Math.max(1, parseInt(root.dataset.pageSize || String(DEFAULT_PAGE_SIZE), 10) || DEFAULT_PAGE_SIZE);
 
       this.gridEl = root.querySelector('[data-catalog-grid]');
       this.countEl = root.querySelector('[data-catalog-count]');
@@ -70,63 +72,129 @@
         page: 1
       };
 
-      this.items = [];
+      this.records = [];
+      this.seenIds = new Set();
+      this._searchDebounceTimer = null;
+      this.isLoadingPages = this.totalPages > 1;
+      this._lastTotalFiltered = 0;
+
+      this.emptyTitleEl = this.emptyEl ? this.emptyEl.querySelector('[data-empty-title]') : null;
+      this.emptyTextEl = this.emptyEl ? this.emptyEl.querySelector('[data-empty-text]') : null;
+      this.emptyWhatsappEl = this.emptyEl ? this.emptyEl.querySelector('[data-empty-whatsapp]') : null;
+      this.emptyWhatsappLabelEl = this.emptyEl ? this.emptyEl.querySelector('[data-empty-whatsapp-label]') : null;
+      this.whatsappPhone = (this.emptyEl && this.emptyEl.dataset.whatsappPhone) || '56927078803';
+
       this.collectInitialItems();
       this.readInitialUrlParams();
       this.bindEvents();
       this.renderFilterOptions();
-      this.applyFiltersAndRender();
+      this.applyFiltersAndRender({ skipUrlSync: true });
+      this.emitCatalogLoaded(this.totalPages <= 1);
 
       if (this.totalPages > 1) {
         this.loadRemainingPages();
       }
     }
 
+    emitCatalogLoaded(isComplete) {
+      if (typeof CustomEvent !== 'function' || typeof document.dispatchEvent !== 'function') return;
+      document.dispatchEvent(
+        new CustomEvent('tires-catalog:loaded', {
+          detail: {
+            collectionUrl: this.collectionUrl,
+            isComplete: Boolean(isComplete),
+            records: this.records
+          }
+        })
+      );
+    }
+
+    buildItemRecord(el, sortOrder) {
+      el.dataset.sortOrder = String(sortOrder);
+      const type = normalizeText(el.dataset.type);
+      const vendor = normalizeText(el.dataset.vendor);
+      const model = normalizeText(el.dataset.model);
+      const availability = el.dataset.available === '1' ? '1' : '0';
+      const ancho = normalizeText(el.dataset.ancho);
+      const aro = formatAroDisplay(el.dataset.aro);
+      const perfil = normalizeText(el.dataset.perfil);
+      const price = parseFloat(el.dataset.price || '0') || 0;
+      const title = normalizeText(el.dataset.title);
+      const haystack = normalizeLower(`${vendor} ${model} ${title}`);
+
+      return {
+        el,
+        type,
+        vendor,
+        model,
+        availability,
+        ancho,
+        aro,
+        perfil,
+        price,
+        title,
+        haystack,
+        sortOrder
+      };
+    }
+
     collectInitialItems() {
       if (!this.gridEl) return;
-      const seenIds = new Set();
       const domItems = Array.from(this.gridEl.querySelectorAll('.tires-catalog__item'));
       domItems.forEach((el, idx) => {
         const pid = el.dataset.productId || `idx-${idx}`;
-        if (seenIds.has(pid)) return;
-        seenIds.add(pid);
-        el.dataset.sortOrder = String(idx);
-        this.items.push(el);
+        if (this.seenIds.has(pid)) return;
+        this.seenIds.add(pid);
+        this.records.push(this.buildItemRecord(el, this.records.length));
       });
     }
 
-    async loadRemainingPages() {
-      const seenIds = new Set(this.items.map((el) => el.dataset.productId));
+    async fetchPageItems(page) {
       const baseUrl = this.collectionUrl.split('?')[0] || '/collections/all';
+      try {
+        const url = `${baseUrl}?page=${page}&section_id=${encodeURIComponent(this.sectionId)}`;
+        const response = await fetch(url);
+        if (!response.ok) return [];
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return Array.from(doc.querySelectorAll('.tires-catalog__item'));
+      } catch (err) {
+        return [];
+      }
+    }
 
-      for (let page = 2; page <= this.totalPages; page++) {
-        try {
-          const url = `${baseUrl}?page=${page}&section_id=${encodeURIComponent(this.sectionId)}`;
-          const response = await fetch(url);
-          if (!response.ok) continue;
-          const html = await response.text();
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          const newItems = Array.from(doc.querySelectorAll('.tires-catalog__item'));
+    async loadRemainingPages() {
+      const BATCH_SIZE = 4;
 
-          let added = false;
+      for (let start = 2; start <= this.totalPages; start += BATCH_SIZE) {
+        const pages = [];
+        for (let page = start; page < start + BATCH_SIZE && page <= this.totalPages; page++) {
+          pages.push(page);
+        }
+
+        const batchResults = await Promise.all(pages.map((page) => this.fetchPageItems(page)));
+        let added = false;
+
+        batchResults.forEach((newItems) => {
           newItems.forEach((el) => {
             const pid = el.dataset.productId;
-            if (pid && seenIds.has(pid)) return;
-            if (pid) seenIds.add(pid);
-            el.dataset.sortOrder = String(this.items.length);
+            if (pid && this.seenIds.has(pid)) return;
+            if (pid) this.seenIds.add(pid);
             const adopted = document.importNode(el, true);
-            this.items.push(adopted);
+            this.records.push(this.buildItemRecord(adopted, this.records.length));
             added = true;
           });
+        });
 
-          if (added) {
-            this.renderFilterOptions();
-            this.applyFiltersAndRender();
-          }
-        } catch (err) {
-          // Silently ignore background page fetch errors so initial page stays functional
+        if (added) {
+          this.renderFilterOptions();
+          this.applyFiltersAndRender({ skipUrlSync: true });
         }
       }
+
+      this.isLoadingPages = false;
+      this.applyFiltersAndRender({ skipUrlSync: true });
+      this.emitCatalogLoaded(true);
     }
 
     readInitialUrlParams() {
@@ -145,6 +213,8 @@
       mapParam('marca', 'vendor');
       mapParam('model', 'model');
       mapParam('modelo', 'model');
+      mapParam('availability', 'availability');
+      mapParam('disponibilidad', 'availability');
       mapParam('ancho', 'ancho');
       mapParam('perfil', 'perfil');
       mapParam('aro', 'aro', formatAroDisplay);
@@ -155,6 +225,69 @@
         if (this.brandModelSearchInput) {
           this.brandModelSearchInput.value = this.state.searchQuery;
         }
+      }
+
+      const sortParam = normalizeText(params.get('sort'));
+      const validSorts = new Set(['featured', 'price-asc', 'price-desc', 'title-asc', 'title-desc']);
+      if (sortParam && validSorts.has(sortParam)) {
+        this.state.sort = sortParam;
+        if (this.sortSelect) {
+          this.sortSelect.value = sortParam;
+        }
+      }
+
+      const pageParam = parseInt(params.get('pagina') || '1', 10);
+      if (Number.isFinite(pageParam) && pageParam > 1) {
+        this.state.page = pageParam;
+      }
+    }
+
+    syncUrlParams() {
+      if (typeof window === 'undefined' || !window.history || typeof window.history.replaceState !== 'function') {
+        return;
+      }
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const managedKeys = [
+          'type',
+          'vendor',
+          'marca',
+          'model',
+          'modelo',
+          'availability',
+          'disponibilidad',
+          'ancho',
+          'perfil',
+          'aro',
+          'q',
+          'sort',
+          'pagina'
+        ];
+        managedKeys.forEach((k) => params.delete(k));
+
+        FILTER_GROUPS.forEach((group) => {
+          if (this.state[group].size > 0) {
+            params.set(group, Array.from(this.state[group]).join(','));
+          }
+        });
+
+        if (this.state.searchQuery) {
+          params.set('q', this.state.searchQuery);
+        }
+        if (this.state.sort && this.state.sort !== 'featured') {
+          params.set('sort', this.state.sort);
+        }
+        if (this.state.page > 1) {
+          params.set('pagina', String(this.state.page));
+        }
+
+        const qs = params.toString();
+        const pathname = window.location.pathname || this.collectionUrl;
+        const hash = window.location.hash || '';
+        const nextUrl = qs ? `${pathname}?${qs}${hash}` : `${pathname}${hash}`;
+        window.history.replaceState(null, '', nextUrl);
+      } catch (err) {
+        // Ignore history API restrictions
       }
     }
 
@@ -188,7 +321,10 @@
           this.state.searchQuery = normalizeText(this.brandModelSearchInput.value);
           this.filterBrandModelOptionList();
           this.state.page = 1;
-          this.applyFiltersAndRender();
+          clearTimeout(this._searchDebounceTimer);
+          this._searchDebounceTimer = setTimeout(() => {
+            this.applyFiltersAndRender();
+          }, 180);
         });
       }
 
@@ -203,6 +339,7 @@
           const group = chip.dataset.removeGroup;
           const value = chip.dataset.removeValue;
           if (group === 'searchQuery') {
+            clearTimeout(this._searchDebounceTimer);
             this.state.searchQuery = '';
             if (this.brandModelSearchInput) this.brandModelSearchInput.value = '';
             this.filterBrandModelOptionList();
@@ -250,6 +387,7 @@
     }
 
     clearAllFilters() {
+      clearTimeout(this._searchDebounceTimer);
       Object.keys(this.state).forEach((key) => {
         if (this.state[key] instanceof Set) {
           this.state[key].clear();
@@ -267,22 +405,7 @@
       this.applyFiltersAndRender();
     }
 
-    getItemData(el) {
-      return {
-        type: normalizeText(el.dataset.type),
-        vendor: normalizeText(el.dataset.vendor),
-        model: normalizeText(el.dataset.model),
-        availability: el.dataset.available === '1' ? '1' : '0',
-        ancho: normalizeText(el.dataset.ancho),
-        aro: formatAroDisplay(el.dataset.aro),
-        perfil: normalizeText(el.dataset.perfil),
-        price: parseFloat(el.dataset.price || '0'),
-        title: normalizeText(el.dataset.title),
-        sortOrder: parseInt(el.dataset.sortOrder || '0', 10)
-      };
-    }
-
-    renderFilterOptions() {
+    computeCrossCounts() {
       const counts = {
         type: new Map(),
         vendor: new Map(),
@@ -296,16 +419,56 @@
         perfil: new Map()
       };
 
-      this.items.forEach((el) => {
-        const d = this.getItemData(el);
-        if (d.type) counts.type.set(d.type, (counts.type.get(d.type) || 0) + 1);
-        if (d.vendor) counts.vendor.set(d.vendor, (counts.vendor.get(d.vendor) || 0) + 1);
-        if (d.model) counts.model.set(d.model, (counts.model.get(d.model) || 0) + 1);
-        counts.availability.set(d.availability, (counts.availability.get(d.availability) || 0) + 1);
-        if (d.ancho) counts.ancho.set(d.ancho, (counts.ancho.get(d.ancho) || 0) + 1);
-        if (d.aro) counts.aro.set(d.aro, (counts.aro.get(d.aro) || 0) + 1);
-        if (d.perfil) counts.perfil.set(d.perfil, (counts.perfil.get(d.perfil) || 0) + 1);
+      // Seed all known option keys with 0 so options stay visible across selections
+      this.records.forEach((d) => {
+        if (d.type && !counts.type.has(d.type)) counts.type.set(d.type, 0);
+        if (d.vendor && !counts.vendor.has(d.vendor)) counts.vendor.set(d.vendor, 0);
+        if (d.model && !counts.model.has(d.model)) counts.model.set(d.model, 0);
+        if (d.ancho && !counts.ancho.has(d.ancho)) counts.ancho.set(d.ancho, 0);
+        if (d.aro && !counts.aro.has(d.aro)) counts.aro.set(d.aro, 0);
+        if (d.perfil && !counts.perfil.has(d.perfil)) counts.perfil.set(d.perfil, 0);
       });
+
+      const queryLower = normalizeLower(this.state.searchQuery);
+
+      this.records.forEach((d) => {
+        if (queryLower && !d.haystack.includes(queryLower)) return;
+
+        let failedGroup = null;
+        let failedCount = 0;
+
+        for (let i = 0; i < FILTER_GROUPS.length; i++) {
+          const g = FILTER_GROUPS[i];
+          if (this.state[g].size && !this.state[g].has(d[g])) {
+            failedCount += 1;
+            failedGroup = g;
+            if (failedCount > 1) break;
+          }
+        }
+
+        if (failedCount > 1) return;
+
+        if (failedCount === 0) {
+          if (d.type) counts.type.set(d.type, (counts.type.get(d.type) || 0) + 1);
+          if (d.vendor) counts.vendor.set(d.vendor, (counts.vendor.get(d.vendor) || 0) + 1);
+          if (d.model) counts.model.set(d.model, (counts.model.get(d.model) || 0) + 1);
+          counts.availability.set(d.availability, (counts.availability.get(d.availability) || 0) + 1);
+          if (d.ancho) counts.ancho.set(d.ancho, (counts.ancho.get(d.ancho) || 0) + 1);
+          if (d.aro) counts.aro.set(d.aro, (counts.aro.get(d.aro) || 0) + 1);
+          if (d.perfil) counts.perfil.set(d.perfil, (counts.perfil.get(d.perfil) || 0) + 1);
+        } else if (failedGroup) {
+          const val = d[failedGroup];
+          if (val) {
+            counts[failedGroup].set(val, (counts[failedGroup].get(val) || 0) + 1);
+          }
+        }
+      });
+
+      return counts;
+    }
+
+    renderFilterOptions() {
+      const counts = this.computeCrossCounts();
 
       this.renderCheckboxList('type', Array.from(counts.type.entries()).sort((a, b) => a[0].localeCompare(b[0])));
       this.renderCheckboxList('vendor', Array.from(counts.vendor.entries()).sort((a, b) => a[0].localeCompare(b[0])));
@@ -331,6 +494,37 @@
       this.filterBrandModelOptionList();
     }
 
+    updateFilterCounts() {
+      const counts = this.computeCrossCounts();
+
+      ['type', 'vendor', 'model', 'availability'].forEach((group) => {
+        const container = this.filterContainers[group];
+        if (!container) return;
+        container.querySelectorAll('.tires-filter-option').forEach((optEl) => {
+          const input = optEl.querySelector('[data-filter-group]');
+          const countEl = optEl.querySelector('.tires-filter-option__count');
+          if (!input || !countEl) return;
+          const val = input.value;
+          const count = counts[group].get(val) || 0;
+          countEl.textContent = String(count);
+          optEl.classList.toggle('is-zero-count', count === 0 && !input.checked);
+        });
+      });
+
+      ['ancho', 'aro', 'perfil'].forEach((group) => {
+        const container = this.filterContainers[group];
+        if (!container) return;
+        container.querySelectorAll('.tires-filter-pill').forEach((pillEl) => {
+          const input = pillEl.querySelector('[data-filter-group]');
+          if (!input) return;
+          const val = input.value;
+          const count = counts[group].get(val) || 0;
+          pillEl.title = `${val} (${count})`;
+          pillEl.classList.toggle('is-zero-count', count === 0 && !input.checked);
+        });
+      });
+    }
+
     renderCheckboxList(group, entries) {
       const container = this.filterContainers[group];
       if (!container) return;
@@ -343,11 +537,13 @@
       container.innerHTML = entries
         .map(([value, count, customLabel]) => {
           const label = customLabel || value;
-          const checked = this.state[group].has(value) ? 'checked' : '';
+          const isChecked = this.state[group].has(value);
+          const checked = isChecked ? 'checked' : '';
+          const zeroClass = count === 0 && !isChecked ? ' is-zero-count' : '';
           const escapedVal = this.escapeHtml(value);
           const escapedLabel = this.escapeHtml(label);
           return `
-            <label class="tires-filter-option" data-option-label="${this.escapeHtml(normalizeLower(label))}">
+            <label class="tires-filter-option${zeroClass}" data-option-label="${this.escapeHtml(normalizeLower(label))}">
               <span class="tires-filter-option__left">
                 <input
                   type="checkbox"
@@ -376,10 +572,12 @@
 
       container.innerHTML = entries
         .map(([value, count]) => {
-          const checked = this.state[group].has(value) ? 'checked' : '';
+          const isChecked = this.state[group].has(value);
+          const checked = isChecked ? 'checked' : '';
+          const zeroClass = count === 0 && !isChecked ? ' is-zero-count' : '';
           const escapedVal = this.escapeHtml(value);
           return `
-            <label class="tires-filter-pill" title="${escapedVal} (${count})">
+            <label class="tires-filter-pill${zeroClass}" title="${escapedVal} (${count})">
               <input
                 type="checkbox"
                 class="tires-filter-pill__input"
@@ -406,9 +604,7 @@
       });
     }
 
-    matchesFilters(el) {
-      const d = this.getItemData(el);
-
+    matchesFilters(d, queryLower) {
       if (this.state.type.size && !this.state.type.has(d.type)) return false;
       if (this.state.vendor.size && !this.state.vendor.has(d.vendor)) return false;
       if (this.state.model.size && !this.state.model.has(d.model)) return false;
@@ -417,24 +613,18 @@
       if (this.state.aro.size && !this.state.aro.has(d.aro)) return false;
       if (this.state.perfil.size && !this.state.perfil.has(d.perfil)) return false;
 
-      if (this.state.searchQuery) {
-        const q = normalizeLower(this.state.searchQuery);
-        const haystack = normalizeLower(`${d.vendor} ${d.model} ${d.title}`);
-        if (!haystack.includes(q)) return false;
-      }
+      if (queryLower && !d.haystack.includes(queryLower)) return false;
 
       return true;
     }
 
-    applyFiltersAndRender() {
+    applyFiltersAndRender(options = {}) {
       if (!this.gridEl) return;
 
-      const filtered = this.items.filter((el) => this.matchesFilters(el));
+      const queryLower = normalizeLower(this.state.searchQuery);
+      const filtered = this.records.filter((rec) => this.matchesFilters(rec, queryLower));
 
-      filtered.sort((a, b) => {
-        const da = this.getItemData(a);
-        const db = this.getItemData(b);
-
+      filtered.sort((da, db) => {
         switch (this.state.sort) {
           case 'price-asc':
             return da.price - db.price;
@@ -447,39 +637,39 @@
           default:
             // Disponibles primero, luego orden original
             if (da.availability !== db.availability) {
-              return db.availability.localeCompare(da.availability);
+              return da.availability === '1' ? -1 : 1;
             }
             return da.sortOrder - db.sortOrder;
         }
       });
 
       const totalFiltered = filtered.length;
-      const totalPages = Math.max(1, Math.ceil(totalFiltered / PAGE_SIZE));
-      if (this.state.page > totalPages) this.state.page = totalPages;
+      this._lastTotalFiltered = totalFiltered;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / this.pageSize));
+      const effectivePage = Math.min(this.state.page, totalPages);
+      if (!this.isLoadingPages) {
+        this.state.page = effectivePage;
+      }
 
-      const startIdx = (this.state.page - 1) * PAGE_SIZE;
-      const endIdx = startIdx + PAGE_SIZE;
+      const startIdx = (effectivePage - 1) * this.pageSize;
+      const endIdx = startIdx + this.pageSize;
       const pageItems = filtered.slice(startIdx, endIdx);
 
       // Reordenar y mostrar solo los items de la página actual
       const fragment = document.createDocumentFragment();
-      this.items.forEach((el) => {
-        el.hidden = true;
+      pageItems.forEach((rec) => {
+        rec.el.hidden = false;
+        fragment.appendChild(rec.el);
       });
-      pageItems.forEach((el) => {
-        el.hidden = false;
-        fragment.appendChild(el);
-      });
-      this.gridEl.innerHTML = '';
-      this.gridEl.appendChild(fragment);
+      this.gridEl.replaceChildren(fragment);
 
-      if (this.emptyEl) {
-        this.emptyEl.hidden = totalFiltered > 0;
-      }
+      this.updateEmptyState(totalFiltered);
 
       if (this.countEl) {
         if (totalFiltered === 0) {
-          this.countEl.textContent = '0 neumáticos encontrados';
+          this.countEl.textContent = this.isLoadingPages
+            ? 'Buscando neumáticos en el catálogo...'
+            : '0 neumáticos encontrados';
         } else {
           const from = startIdx + 1;
           const to = Math.min(endIdx, totalFiltered);
@@ -487,8 +677,92 @@
         }
       }
 
+      this.updateFilterCounts();
       this.renderActiveChips();
       this.renderPagination(totalPages);
+      if (!options.skipUrlSync) {
+        this.syncUrlParams();
+      }
+    }
+
+    formatSelectedMeasure() {
+      const anchos = Array.from(this.state.ancho);
+      const perfiles = Array.from(this.state.perfil);
+      const aros = Array.from(this.state.aro);
+
+      if (anchos.length === 1 && perfiles.length === 1 && aros.length === 1) {
+        return `${anchos[0]}/${perfiles[0]}${aros[0]}`;
+      }
+      if (anchos.length === 1 && perfiles.length === 1 && !aros.length) {
+        return `${anchos[0]}/${perfiles[0]}`;
+      }
+
+      const parts = [];
+      if (anchos.length) parts.push(`Ancho ${anchos.join(', ')} mm`);
+      if (perfiles.length) parts.push(`Perfil ${perfiles.join(', ')}`);
+      if (aros.length) parts.push(`Aro ${aros.join(', ')}`);
+      return parts.join(' · ');
+    }
+
+    updateEmptyState(totalFiltered) {
+      if (!this.emptyEl) return;
+
+      if (totalFiltered > 0) {
+        this.emptyEl.hidden = true;
+        return;
+      }
+
+      this.emptyEl.hidden = false;
+
+      if (this.isLoadingPages) {
+        if (this.emptyTitleEl) {
+          this.emptyTitleEl.textContent = 'Buscando en el catálogo...';
+        }
+        if (this.emptyTextEl) {
+          this.emptyTextEl.textContent = 'Estamos revisando todas las medidas disponibles en la tienda.';
+        }
+        if (this.emptyWhatsappEl) {
+          this.emptyWhatsappEl.hidden = true;
+        }
+        return;
+      }
+
+      const measureText = this.formatSelectedMeasure();
+      const phone = this.whatsappPhone.replace(/\D/g, '') || '56927078803';
+
+      if (measureText) {
+        if (this.emptyTitleEl) {
+          this.emptyTitleEl.textContent = `No tenemos existencias en ${measureText}`;
+        }
+        if (this.emptyTextEl) {
+          this.emptyTextEl.textContent =
+            'Actualmente no hay neumáticos disponibles con esa medida exacta en stock. Escríbenos por WhatsApp para cotizarla a pedido o limpia los filtros para explorar el catálogo.';
+        }
+        if (this.emptyWhatsappEl) {
+          const msg = `Hola, busco neumáticos en medida ${measureText}. ¿Tienen disponibilidad o posibilidad de encargo?`;
+          this.emptyWhatsappEl.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+          this.emptyWhatsappEl.hidden = false;
+        }
+        if (this.emptyWhatsappLabelEl) {
+          this.emptyWhatsappLabelEl.textContent = `Cotizar ${measureText} por WhatsApp`;
+        }
+      } else {
+        if (this.emptyTitleEl) {
+          this.emptyTitleEl.textContent = 'No encontramos neumáticos con esos filtros';
+        }
+        if (this.emptyTextEl) {
+          this.emptyTextEl.textContent =
+            'Prueba limpiando algunos filtros o consúltanos por WhatsApp si buscas una medida o modelo específico.';
+        }
+        if (this.emptyWhatsappEl) {
+          const msg = 'Hola, estoy buscando un neumático en su catálogo y necesito asesoría.';
+          this.emptyWhatsappEl.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+          this.emptyWhatsappEl.hidden = false;
+        }
+        if (this.emptyWhatsappLabelEl) {
+          this.emptyWhatsappLabelEl.textContent = 'Consultar por WhatsApp';
+        }
+      }
     }
 
     renderActiveChips() {
@@ -562,7 +836,7 @@
       }
 
       this.paginationEl.hidden = false;
-      const current = this.state.page;
+      const current = Math.min(this.state.page, totalPages);
       let html = `
         <button type="button" class="tires-catalog__page-btn" data-page-target="${current - 1}" ${current <= 1 ? 'disabled' : ''}>
           Anterior
